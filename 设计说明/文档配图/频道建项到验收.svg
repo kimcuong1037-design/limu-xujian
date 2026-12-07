@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="846" viewBox="0 0 800 846" role="img" aria-labelledby="name description" xml:lang="zh-CN">
+<title id="name">资料交接，从频道建项到验收</title>
+<desc id="description">按编号从上往下读。左侧为同事本人确认的动作，右侧为负责跟进的 Agent。第五步同事B试写失败时，返回第四步由同事A继续协调。只有两份资料都已提交，才交同事C验收。</desc>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="800" height="846" rx="14" fill="white"/><rect x="0.75" y="0.75" width="798.5" height="844.5" rx="13" fill="none" stroke="#dedee1" stroke-width="1.5"/>
+<text x="29" y="34" fill="#6541b6" font-size="15" font-weight="600">序间  /  协同流程</text>
+<text x="28" y="79" fill="#202124" font-size="32" font-weight="680">资料交接，从频道建项到验收</text>
+<text x="29" y="112" fill="#5d6469" font-size="17" font-weight="400">同事A对接客户，同事B交付资料，同事C负责验收。</text>
+<path d="M29 132H771" fill="none" stroke="#dedee1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="166" fill="#202124" font-size="18" font-weight="650">接手的人 · 需要本人确认的动作</text>
+<text x="434" y="166" fill="#6541b6" font-size="18" font-weight="650">跟进的 Agent · 它做什么</text>
+<path d="M36 219 V285" fill="none" stroke="#bdbfc5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32.6 281 L36 286 L39.4 281" fill="none" stroke="#94979f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 320 V386" fill="none" stroke="#bdbfc5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32.6 382 L36 387 L39.4 382" fill="none" stroke="#94979f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 421 V487" fill="none" stroke="#bdbfc5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32.6 483 L36 488 L39.4 483" fill="none" stroke="#94979f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 522 V588" fill="none" stroke="#bdbfc5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32.6 584 L36 589 L39.4 584" fill="none" stroke="#94979f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 623 V731" fill="none" stroke="#bdbfc5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32.6 727 L36 732 L39.4 727" fill="none" stroke="#94979f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 608 H17 Q11 608 11 602 V513 Q11 507 17 507 H21" fill="none" stroke="#176546" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<path d="M18 504 L22 507 L18 510" fill="none" stroke="#176546" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62" y="186" width="347" height="88" rx="9" fill="#f5f7f6"/>
+<rect x="427" y="186" width="346" height="88" rx="9" fill="#f7f5fc"/>
+<circle cx="36" cy="204" r="13" fill="white" stroke="#a6a9ae" stroke-width="1.3"/>
+<text x="31" y="210" fill="#202124" font-size="16" font-weight="650">1</text>
+<text x="75" y="211" fill="#202124" font-size="18" font-weight="650">同事A · 从频道原话建项</text>
+<text x="440" y="211" fill="#6541b6" font-size="17.5" font-weight="650">空间 Agent</text>
+<text x="75" y="238" fill="#3e444a" font-size="16" font-weight="400">在原话下 @空间 Agent，</text>
+<text x="75" y="261" fill="#3e444a" font-size="16" font-weight="400">点击发送建项指令。</text>
+<text x="440" y="238" fill="#3e444a" font-size="16" font-weight="400">同时建立事项和专属事项 Agent，</text>
+<text x="440" y="261" fill="#3e444a" font-size="16" font-weight="400">三位参与人都能看到。</text>
+<rect x="62" y="287" width="347" height="88" rx="9" fill="#f5f7f6"/>
+<rect x="427" y="287" width="346" height="88" rx="9" fill="#f7f5fc"/>
+<circle cx="36" cy="305" r="13" fill="white" stroke="#a6a9ae" stroke-width="1.3"/>
+<text x="31" y="311" fill="#202124" font-size="16" font-weight="650">2</text>
+<text x="75" y="312" fill="#202124" font-size="18" font-weight="650">同事B提方案，同事A确认</text>
+<text x="440" y="312" fill="#6541b6" font-size="17.5" font-weight="650">事项 Agent</text>
+<text x="75" y="339" fill="#3e444a" font-size="16" font-weight="400">同事B提出交付内容和时间，</text>
+<text x="75" y="362" fill="#3e444a" font-size="16" font-weight="400">同事A确认，两份齐后请同事C验收。</text>
+<text x="440" y="339" fill="#3e444a" font-size="16" font-weight="400">记录已确认的交付和验收条件，</text>
+<text x="440" y="362" fill="#3e444a" font-size="16" font-weight="400">接下来由同事B准备资料。</text>
+<rect x="62" y="388" width="347" height="88" rx="9" fill="#f5f7f6"/>
+<rect x="427" y="388" width="346" height="88" rx="9" fill="#f7f5fc"/>
+<circle cx="36" cy="406" r="13" fill="white" stroke="#a6a9ae" stroke-width="1.3"/>
+<text x="31" y="412" fill="#202124" font-size="16" font-weight="650">3</text>
+<text x="75" y="413" fill="#202124" font-size="18" font-weight="650">同事B · 报告进展和阻塞</text>
+<text x="440" y="413" fill="#6541b6" font-size="17.5" font-weight="650">事项 Agent</text>
+<text x="75" y="440" fill="#3e444a" font-size="16" font-weight="400">清单已发。资料目录只读，</text>
+<text x="75" y="463" fill="#3e444a" font-size="16" font-weight="400">范围说明暂时交不了。</text>
+<text x="440" y="440" fill="#3e444a" font-size="16" font-weight="400">标记还缺范围说明，请同事A协调权限。</text>
+<text x="440" y="463" fill="#3e444a" font-size="16" font-weight="400">双方没约定回执，无需追问「收到」。</text>
+<rect x="62" y="489" width="347" height="88" rx="9" fill="#f5f7f6"/>
+<rect x="427" y="489" width="346" height="88" rx="9" fill="#f7f5fc"/>
+<circle cx="36" cy="507" r="13" fill="white" stroke="#a6a9ae" stroke-width="1.3"/>
+<text x="31" y="513" fill="#202124" font-size="16" font-weight="650">4</text>
+<text x="75" y="514" fill="#202124" font-size="18" font-weight="650">同事A · 同步客户答复</text>
+<text x="440" y="514" fill="#6541b6" font-size="17.5" font-weight="650">同事A的个人 Agent → 事项 Agent</text>
+<text x="75" y="541" fill="#3e444a" font-size="16" font-weight="400">核对「权限已开」这条答复，</text>
+<text x="75" y="564" fill="#3e444a" font-size="16" font-weight="400">确认发送，并请同事B实测。</text>
+<text x="440" y="541" fill="#3e444a" font-size="16" font-weight="400">个人 Agent 查找获授权的来信、拟稿。</text>
+<text x="440" y="564" fill="#3e444a" font-size="16" font-weight="400">本人发送后，事项 Agent 通知同事B核验。</text>
+<rect x="62" y="590" width="347" height="88" rx="9" fill="#f5f7f6"/>
+<rect x="427" y="590" width="346" height="88" rx="9" fill="#f7f5fc"/>
+<circle cx="36" cy="608" r="13" fill="white" stroke="#a6a9ae" stroke-width="1.3"/>
+<text x="31" y="614" fill="#202124" font-size="16" font-weight="650">5</text>
+<text x="75" y="615" fill="#202124" font-size="18" font-weight="650">同事B · 实测并交付</text>
+<text x="440" y="615" fill="#6541b6" font-size="17.5" font-weight="650">事项 Agent</text>
+<text x="75" y="642" fill="#3e444a" font-size="16" font-weight="400">试写文件。能保存后，确认恢复，</text>
+<text x="75" y="665" fill="#3e444a" font-size="16" font-weight="400">记录实测依据并提交两份资料。</text>
+<text x="440" y="642" fill="#3e444a" font-size="16" font-weight="400">按实测结果更新阻塞状态。</text>
+<text x="440" y="665" fill="#3e444a" font-size="16" font-weight="400">两份资料都齐了，请同事C验收。</text>
+<rect x="62" y="686" width="711" height="33" rx="6" fill="#e8f4ed"/>
+<path d="M90 705 H79 V697 M76 700 L79 696 L82 700" fill="none" stroke="#176546" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="708" fill="#176546" font-size="15" font-weight="580">仍不能保存？同事B说明现象，回到第 4 步由同事A继续协调。</text>
+<rect x="62" y="733" width="347" height="88" rx="9" fill="#f5f7f6"/>
+<rect x="427" y="733" width="346" height="88" rx="9" fill="#f7f5fc"/>
+<circle cx="36" cy="751" r="13" fill="white" stroke="#a6a9ae" stroke-width="1.3"/>
+<text x="31" y="757" fill="#202124" font-size="16" font-weight="650">6</text>
+<text x="75" y="758" fill="#202124" font-size="18" font-weight="650">同事C · 确认验收</text>
+<text x="440" y="758" fill="#6541b6" font-size="17.5" font-weight="650">事项 Agent</text>
+<text x="75" y="785" fill="#3e444a" font-size="16" font-weight="400">逐项核对清单和范围说明，</text>
+<text x="75" y="808" fill="#3e444a" font-size="16" font-weight="400">两份都符合约定，再点击验收通过。</text>
+<text x="440" y="785" fill="#3e444a" font-size="16" font-weight="400">记录验收结论，结束事项，</text>
+<text x="440" y="808" fill="#3e444a" font-size="16" font-weight="400">停止日常催办。</text>
+</g></svg>

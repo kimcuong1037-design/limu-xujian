@@ -1,0 +1,41 @@
+/* The outlined row belongs to the writer; the posted line occupies the same anchor without another reveal. */
+.fw-viewport .fd-line{position:relative;min-height:42px}
+.fw-viewport .fd-line[data-phase=pending]{visibility:hidden}
+.fw-viewport .fd-line header{min-height:16px;align-items:center}
+.fw-viewport .fd-message{min-width:0}
+.fw-viewport .fd-line [data-dialogue-status]{font-size:9px;line-height:1.4;font-weight:590;letter-spacing:.02em;color:#8254b8}
+.fw-viewport .fd-line[data-phase=sent] [data-dialogue-status]{color:#17693e}
+.fw-viewport .fd-line .fd-editor{display:inline-block;max-width:100%;min-width:36px;margin-top:2px;vertical-align:top;padding:1px 6px;border:1px solid #dbcce9;border-radius:4px;background:#faf7fe}
+.fw-viewport .fd-line .fd-editor p{display:block;margin:0!important;color:#53306f;font-size:14px;line-height:1.45;min-height:19px}
+.fw-viewport .fd-line .fd-final p{margin:2px 0 0!important;line-height:1.5}
+.fw-viewport .fd-line[data-phase=ready] .fd-editor{border-color:#ad8ad1}
+.fw-viewport .fd-line[data-phase=sent] .fd-message{border-radius:4px;background:rgba(111,226,163,calc(var(--fd-pulse,0)*.17))}
+.fw-viewport .fd-caret,.fw-viewport [data-draft-copy]::after{display:inline-block;width:1.5px;height:.96em;margin:0 0 0 1px;vertical-align:-.08em;background:#8541c8;content:""}
+.fw-viewport [data-draft-copy]::after{opacity:var(--fd-caret,0);background:#17734c}
+.fw-viewport .fd-bot{flex:none;display:inline-grid;place-items:center;width:31px;height:31px;border-radius:8px;border:1px solid #e8def3;background:#f5edfc;color:#6d36ab}
+.fw-viewport .fw-ask .fd-line{margin:4px 0}
+.fw-viewport .fw-ask .fd-line .fd-bot{display:none}
+.fw-viewport .fw-ask [data-dialogue-public]{font-size:16px;font-weight:630}
+.fw-viewport .fw-ask [data-dialogue-public]::first-letter{color:#6836bd}
+.fw-viewport .fw-ask .fd-editor p{font-size:15px}
+.fw-viewport .fw-draftcopy [data-draft-copy]{min-height:56px}
+.fw-viewport .fw-delivery>.fd-line{min-height:40px}
+.fw-viewport .fw-channel .fd-line+.fd-line{margin-top:8px}
+.fw-viewport[data-layout=narrow] .fd-line{min-height:40px}
+.fw-viewport[data-layout=narrow] .fw-chat .fd-line+.fd-line{margin-top:5px}
+.fw-viewport .fd-history{display:flex;gap:7px;align-items:center;min-height:20px;margin-bottom:8px;padding:2px 6px;border-left:2px solid #c8c0d5;background:#f7f6f9;color:#66606f;font-size:10px;line-height:1.4}
+.fw-viewport .fd-history b{font-weight:650;white-space:nowrap;color:#665d73}
+
+.fw-viewport[data-layout=narrow] .fd-line header b{font-size:14px}
+.fw-viewport[data-layout=narrow] .fd-line [data-dialogue-status]{font-size:11px}
+.fw-viewport[data-layout=narrow] .fd-line .fd-editor p{font-size:16px}
+.fw-viewport[data-layout=narrow] .fw-channel .fw-panelhead>small{visibility:hidden}
+
+.fw-viewport .fw-composer[data-phase=sent]{border:0;border-top:1px solid #e6e3e9;border-radius:0;box-shadow:none;background:#fff;padding:9px 0 0}
+.fw-viewport .fd-command-post{display:flex;align-items:flex-start;gap:8px}
+.fw-viewport .fd-command-post header{display:flex;gap:7px;align-items:center;font-size:13px;line-height:18px}
+.fw-viewport .fd-command-post time,.fw-viewport .fd-command-post small,.fw-viewport .fd-command-post>div>span{font-size:10px;color:#766d80}
+.fw-viewport .fd-command-post small{display:inline-flex;align-items:center;gap:2px;color:#1a704a}
+.fw-viewport .fd-command-post p{font-size:15px;line-height:1.45;color:#39264e;margin:2px 0 3px!important}
+.fw-viewport .fw-send-public.fd-disabled{color:#79727e;background:#eeeef0;box-shadow:none}
+

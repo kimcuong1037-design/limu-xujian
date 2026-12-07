@@ -1,0 +1,92 @@
+/* Workspace identity and navigation fallbacks; the shell owns their final placement. */
+.brand-lockup {display:grid;justify-items:start;gap:3px;line-height:1}
+.brand .brand-lockup>strong {font-weight:735;font-size:23px;letter-spacing:.6px}
+.brand .brand-lockup>small {display:block;padding:0;font-size:10px;line-height:1.25;letter-spacing:.3px;color:#69707c}
+.brand .brand-lockup>small b {font-size:10px;font-weight:700;letter-spacing:.7px;color:#565b68}
+.limu-crumb {font:650 11px system-ui;letter-spacing:.7px;color:#5e6370}
+.crumb-home {color:inherit;font-size:inherit}
+.crumb-home:hover,.demo-tools:hover {color:#232432}
+.tour-nav,.quick-tour {background:#fff;color:#414553;border:1px solid #e8e9ef;border-radius:5px}
+.quick-tour {padding:6px 9px}
+.tour-promo {width:100%;display:flex;align-items:center;gap:12px;padding:12px 15px;text-align:left;background:#fff;border:1px solid #e8e9ef;border-radius:6px}
+.tour-promo:hover {background:#faf9ff}
+.tour-promo-mark {display:grid;place-items:center;flex:none;width:31px;height:31px;color:#535968}
+.tour-promo-copy {flex:1;min-width:0}
+.tour-promo-copy b {display:block;font-size:15px;font-weight:650;color:#232432}
+.tour-promo-copy small {display:block;margin-top:2px;font-size:12px;color:#575c69}
+.tour-promo-cta {display:flex;align-items:center;gap:5px;padding:6px 9px;white-space:nowrap;color:#353947;background:white;border:1px solid #dfe1e9;border-radius:4px;font-size:12px;font-weight:600}
+.mobile-product {display:none}
+
+/* Channel editor, agent chooser and quoted source. */
+.composer.cx {position:relative}
+.cx textarea {min-height:35px}
+.cx-at {display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:4px;color:var(--ui-purple,#6331c7);font-size:12px}
+.cx-at:hover,.cx-at:focus-visible {background:var(--ui-purple-light,#f6f1ff)}
+.cx #pick {position:relative;z-index:3}
+.cx-menu {position:absolute;left:0;bottom:0;min-width:min(278px,100%);background:#fff;border:1px solid var(--ui-rule,#e8e9ef);box-shadow:0 4px 16px #37265d14;padding:4px;border-radius:6px}
+.cx-menu .cx-cap {font-size:11px;font-weight:570;color:#696d79;padding:6px 8px}
+.cx-menu button {display:flex;align-items:center;gap:8px;text-align:left;width:100%;min-height:32px;padding:6px 8px;border-radius:4px;font-size:12.5px}
+.cx-menu button i {display:inline-flex;color:#626777}
+.cx-menu button b {font-weight:570}
+.cx-menu button small {margin-left:auto;font-size:11px;color:#696d79}
+.cx-menu button:hover,.cx-menu button.is-on {background:var(--ui-purple-light,#f6f1ff);color:var(--ui-purple,#6331c7)}
+.cx-menu button:is(:first-of-type,:nth-of-type(2)) i {color:var(--ui-purple,#6331c7)}
+.cx-menu.cx-emojis {display:flex;min-width:0;gap:3px}
+.cx-emojis .cx-cap {display:none}
+.cx-emojis button {width:auto;font-size:16px}
+.cx-quote,.cx-hint {display:flex;align-items:center;gap:7px;padding:6px 8px;margin:0 0 6px;border-radius:3px;background:#fff;color:#555968;font-size:12px}
+.cx-quote {border-left:2px solid var(--ui-action,#7949f5)}
+.cx-quote>div {min-width:0}
+.cx-quote b {display:block;font-size:11.5px;margin-bottom:1px;color:#474b58}
+.cx-quote span {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-quote>button,.cx-hint>button {margin-left:auto;white-space:nowrap}
+.cx-quote>button {color:#5e6471}
+.cx-hint {font-size:11.5px;border:1px solid var(--ui-rule,#e8e9ef)}
+.cx-hint>svg {color:var(--ui-purple,#6331c7)}
+.cx-hint>button {color:var(--ui-purple,#6331c7);text-decoration:underline;text-underline-offset:2px}
+.cx-people {display:flex;flex-wrap:wrap;gap:12px;padding:10px;font-size:13px;border:1px solid var(--ui-rule,#e8e9ef);border-radius:5px}
+.cx-people label {display:inline-flex;align-items:center;gap:4px}
+.cx-people input {accent-color:var(--ui-green,#086842)}
+.cx-people legend {font-size:12px;color:#555a66}
+.summon-row {color:#646975}
+.summon-row:hover,.cmd-tag {color:var(--ui-purple,#6331c7)}
+.cmd-tag {display:inline-flex;align-items:center;gap:4px;font-size:11.5px}
+.row-foot .cmd-tag+.small-link {margin-left:3px}
+.row-foot .small-link+.small-link {padding-left:8px;border-left:1px solid var(--ui-rule,#e8e9ef);border-radius:0}
+
+/* The receipt reads as a linked document in the same conversation. */
+.receipt-msg {padding-block:12px}
+.receipt-av {display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:6px;background:var(--ui-purple-light,#f6f1ff);color:var(--ui-purple,#6331c7)}
+.receipt-inner {min-width:0;flex:1}
+.receipt-inner .row-head strong {overflow-wrap:anywhere}
+.receipt-inner>p {margin:4px 0 8px;font-size:13px;line-height:1.65;color:#4e5261}
+.receipt-card {max-width:540px;padding:11px 13px;border:1px solid var(--ui-rule,#e8e9ef);border-left:2px solid var(--ui-action,#7949f5);border-radius:4px;background:#fff}
+.receipt-heading {display:flex;align-items:center;gap:6px;color:var(--ui-ink,#232432)}
+.receipt-heading b {font-size:14px;overflow-wrap:anywhere}
+.receipt-heading svg {color:var(--ui-purple,#6331c7)}
+.receipt-heading span {margin-left:auto;font:11px ui-monospace,SFMono-Regular,monospace;white-space:nowrap;color:#696d79}
+.receipt-card small {display:block;margin:4px 0 8px;font-size:12px;line-height:1.5;color:#5d626e}
+.receipt-card .button {min-height:26px;padding:4px 8px;color:var(--ui-purple,#6331c7);border:1px solid #ded2f8;border-radius:4px;background:#fff;font-size:12px}
+.receipt-card .button:hover {background:var(--ui-purple-light,#f6f1ff)}
+
+@media(max-width:800px){
+  .topbar .limu-crumb {display:inline-flex;align-items:center;gap:4px}
+  .topbar .mobile-product {display:inline;font-size:13px;color:#323642}
+  .topbar .limu-crumb+i,.topbar .crumb-home,.topbar .crumb-home+i,.topbar .crumb-home+i+span,.topbar .crumb-home+i+span+i {display:none}
+  .quick-tour {padding:5px}
+  .quick-tour span {display:block!important;font-size:12px}
+  .tour-promo {gap:8px}
+  .sidebar .brand-lockup small{display:block}
+}
+@media(max-width:650px){
+  .tour-promo {padding:9px;gap:8px}
+  .tour-promo-mark {width:27px;height:27px}
+  .tour-promo-copy b {font-size:13px}
+  .tour-promo-copy small {display:none}
+  .tour-promo-cta {font-size:11px;padding:5px}
+  .cx-hint {flex-wrap:wrap}
+  .receipt-card {padding:9px}
+  .row-foot {gap:5px}
+  .summon-row {font-size:11.5px}
+}
+
