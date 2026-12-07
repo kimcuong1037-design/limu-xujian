@@ -95,7 +95,11 @@
 
     const leadCard=hasClue?'<article class="sv-lead"><div class="sv-leadtop"><span class="sv-glyph">'+g('stars',22)+'</span><span class="sv-label">新发现建项线索 · # 项目交付与交检</span><span class="scope-badge scope-private">🔒 个人私域 · 仅你可见</span></div><h2>'+e(suggest.title)+'，要建项跟进吗？</h2><p>'+e(suggest.description)+'</p><div class="sv-quote">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检，但仍希望周五能先发首批。”<small>沈悦 · # 项目交付与交检</small></div><div class="sv-actions">'+button('suggest','查看建项建议','primary','stars')+'</div></article>':'';
     const restoreClue=(me==='shen'&&suggest.status==='ignored')?'<div class="sv-restore">'+button('restore','重新查看被忽略的 J317 建项建议','text')+'</div>':'';
-    const dynCards=dynLeads.map(l=>'<button type="button" class="sv-followrow" data-lead="'+e(l.id)+'"><span class="sv-rowicon t-draft">'+g('stars',17)+'</span><span><strong>新讨论线索：'+e(l.title)+'</strong><small># '+e(channelName(s,l.channel))+' · 等你决定是否建项或关联</small></span><span class="sv-badge sv-badge-draft"><i></i>待拍板</span>'+g('chevron',15)+'</button>').join('');
+    const dynCards=dynLeads.map(l=>{
+      const turns=(l.sourceIds&&l.sourceIds.length)||1;
+      const modeTag=l.mode==='milestone'?'里程碑':'轻量直达';
+      return '<button type="button" class="sv-followrow" data-lead="'+e(l.id)+'"><span class="sv-rowicon t-draft">'+g('stars',17)+'</span><span><strong>静默观察线索：'+e(l.title)+'</strong><small># '+e(channelName(s,l.channel))+' · '+(turns>1?'串联 '+turns+' 句原话':'隐含约定')+' · 推荐'+modeTag+'</small></span><span class="sv-badge sv-badge-draft"><i></i>仅你可见</span>'+g('chevron',15)+'</button>';
+    }).join('');
     const directCards=directMine.map(i=>'<button type="button" class="sv-followrow" data-my-action data-sv-item="'+e(i.id)+'"><span class="sv-rowicon t-'+e(i.stage)+'">'+g(i.stage==='review'?'scope':i.scopeOpen?'alert':'flag')+'</span><span><strong>'+e(nextAction(i))+'</strong><small>'+e(i.code)+' · '+e(i.title)+' · '+e(i.mode==='fast'?'轻量直达':'里程碑')+'</small></span>'+badge(i)+g('chevron',15)+'</button>').join('');
 
     const noAction=!actionTotal?blank('check','太棒了，当前没有待你拍板的事项','其他成员接受责任或完成前置步骤前，系统不会无故打扰你。'):'';

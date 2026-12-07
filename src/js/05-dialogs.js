@@ -63,10 +63,22 @@
       const el=ctx.openModal('跟进 J317 分批交付',quote(s,c,m,false)+privacy('演示场景由市场部沈悦接下对客跟进。你可以在讨论串补充意见，或切换为沈悦继续建项。')+footer(action('thread','补充讨论')+action('switch','以沈悦身份继续','primary','switch')));
       bind(el,'thread',()=>thread(ctx,c,mid));bind(el,'switch',()=>{ctx.useIdentity('shen');create(ctx);});return;
     }
-    const recMode=ctx.model.inferMode?.(m.text,fromLead?.title||'')||'fast';
-    const el=ctx.openModal('从讨论建立事项',quote(s,c,m,false)+'<form data-form="new"><label class="form-label">事项名称<input class="field" name="title" required maxlength="90" placeholder="写清楚要跟进什么"></label><label class="form-label">协同模式（Router 推荐）<select class="field" name="mode"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进行中 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段交付 → 验收）</option></select></label><label class="form-label">目标与已知情况<textarea class="field" name="description" maxlength="1600">'+e(m.text)+'</textarea></label><label class="form-label">交付负责人 / 邀请谁提出方案<select class="field" name="nominated">'+peopleOptions(s,m.author)+'</select></label><label class="form-label">拟邀请谁验收<select class="field" name="reviewer">'+peopleOptions(s,s.identity)+'</select></label>'+privacy('你将担任跟进人。里程碑模式下受邀同事可协商或拒绝；轻量直达模式建项即进入推进，中途可随时升级。')+footer(action('back','返回讨论')+submit('我来跟进，建立事项','check'))+'</form>');
+    const leadIds=fromLead?(fromLead.sourceIds&&fromLead.sourceIds.length?fromLead.sourceIds:[fromLead.mid]):[mid];
+    const leadMsgs=leadIds.map(id=>message(s,c,id)).filter(Boolean);
+    const quotesHtml=leadMsgs.map(x=>quote(s,c,x,false)).join('');
+    const recMode=fromLead?.mode||ctx.model.inferMode?.(m.text,fromLead?.title||'')||'fast';
+    const defNom=fromLead?.nominated||m.author;
+    const defRev=fromLead?.reviewer||s.identity;
+    const defDesc=fromLead?((fromLead.summary?fromLead.summary+'\n':'')+leadMsgs.map(x=>sourceAuthor(s,x)+'：'+x.text).join('\n')):m.text;
+    const el=ctx.openModal('从讨论建立事项',quotesHtml+'<form data-form="new"><label class="form-label">事项名称<input class="field" name="title" required maxlength="90" placeholder="写清楚要跟进什么"></label><label class="form-label">协同模式（Router 推荐）<select class="field" name="mode"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进行中 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段交付 → 验收）</option></select></label><label class="form-label">目标与已知情况<textarea class="field" name="description" maxlength="1600">'+e(defDesc)+'</textarea></label><label class="form-label">交付负责人 / 邀请谁提出方案<select class="field" name="nominated">'+peopleOptions(s,defNom)+'</select></label><label class="form-label">拟邀请谁验收<select class="field" name="reviewer">'+peopleOptions(s,defRev)+'</select></label>'+privacy('你将担任跟进人。里程碑模式下受邀同事可协商或拒绝；轻量直达模式建项即进入推进，中途可随时升级。')+footer(action('back','返回讨论')+submit('我来跟进，建立事项','check'))+'</form>');
     if(fromLead){by(el,'[name="title"]').value=fromLead.title;by(el,'[data-dact="back"]').textContent='返回建议';}
-    bind(el,'back',()=>fromLead?lead(ctx,fromLead.id):thread(ctx,c,mid));by(el,'form').addEventListener('submit',ev=>{ev.preventDefault();const v=Object.fromEntries(new FormData(ev.currentTarget));resultAction(ctx,ctx.model.createFromMessage(c,mid,v.title,v.description,{nominated:v.nominated,reviewer:v.reviewer,mode:v.mode}),'事项已建立。',r=>{ctx.openItem(r.id,{tab:'overview'});ctx.onWorkspaceAction?.('create',r.id,r);});});
+    bind(el,'back',()=>fromLead?lead(ctx,fromLead.id):thread(ctx,c,mid));by(el,'form').addEventListener('submit',ev=>{
+      ev.preventDefault();const v=Object.fromEntries(new FormData(ev.currentTarget));
+      const res=fromLead
+        ? ctx.model.createFromLead(fromLead.id,{title:v.title,description:v.description,nominated:v.nominated,reviewer:v.reviewer,mode:v.mode})
+        : ctx.model.createFromMessage(c,mid,v.title,v.description,{nominated:v.nominated,reviewer:v.reviewer,mode:v.mode});
+      resultAction(ctx,res,v.mode==='fast'?'轻量事项已建立，已直接进入推进。':'里程碑事项已建立，等待负责人确认方案。',r=>{ctx.openItem(r.id,{tab:'overview'});ctx.onWorkspaceAction?.('create',r.id,r);});
+    });
     by(el,'[name="title"]').focus();
   }
   function thread(ctx,c,mid){
@@ -103,10 +115,18 @@
     });
   }
   function link(ctx,c,mid,isSuggestion,fromLeadId){
-    const s=ctx.model.get(),m=message(s,c,mid),available=s.items.filter(i=>!['done','cancelled'].includes(i.stage) && !(i.sources||[]).some(a=>a.channel===c&&a.messageId===mid));
-    const el=ctx.openModal('关联已有事项',box('来源关联','选择要补充的事项','原话会出现在事项的来源记录中，原有负责人和期限保持不变。')+quote(s,c,m,false)+
+    const s=ctx.model.get(),leadObj=fromLeadId?s.discovery.leads.find(x=>x.id===fromLeadId&&x.owner===s.identity):null;
+    const srcIds=leadObj&&leadObj.sourceIds?.length?leadObj.sourceIds:[mid];
+    const msgs=srcIds.map(x=>message(s,c,x)).filter(Boolean);
+    const available=s.items.filter(i=>!['done','cancelled'].includes(i.stage) && !srcIds.every(x=>(i.sources||[]).some(a=>a.channel===c&&a.messageId===x)));
+    const el=ctx.openModal('关联已有事项',box('来源关联','选择要补充的事项','这 '+(msgs.length>1?msgs.length+' 条':'条')+'原话会出现在事项的来源记录中，原有负责人和期限保持不变。')+msgs.map(x=>quote(s,c,x,false)).join('')+
       (available.length?available.map(i=>'<button type="button" class="result-row" data-target="'+e(i.id)+'">'+icon('items',18)+'<span><b>'+e(i.title)+'</b><small>'+e(i.code)+' · '+e(i.status)+'</small></span>'+icon('chev',15)+'</button>').join(''):'<p class="empty-note">没有其他可关联的进行中事项。</p>')+footer(action('back','返回')));
-    bind(el,'back',()=>isSuggestion?suggest(ctx):fromLeadId?lead(ctx,fromLeadId):thread(ctx,c,mid));on(el,'[data-target]',b=>{const id=b.dataset.target;resultAction(ctx,isSuggestion?ctx.model.linkItem(id):ctx.model.attachSource(id,c,mid),'原话已关联。',()=>ctx.openItem(id));});
+    bind(el,'back',()=>isSuggestion?suggest(ctx):fromLeadId?lead(ctx,fromLeadId):thread(ctx,c,mid));
+    on(el,'[data-target]',b=>{
+      const id=b.dataset.target;
+      const res=isSuggestion?ctx.model.linkItem(id):fromLeadId?ctx.model.linkLead(fromLeadId,id):ctx.model.attachSource(id,c,mid);
+      resultAction(ctx,res,'原话已关联。',()=>ctx.openItem(id));
+    });
   }
   function members(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return;
@@ -133,12 +153,13 @@
   function guide(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return tourHelp(ctx);
     const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','Router-Worker 跨部门协同空间','J3 系列交付与运营空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
-      '<div class="step-line"><i>1</i><div><b>统一 @Agent 建项与双速模式</b><p>在任意频道直接发送「@Agent 建项：…」，Router 会根据复杂度推荐轻量直达（Fast-Track）或里程碑契约（Milestone）。</p></div></div>'+
+      '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，个人私域 Worker 会静默观察多轮讨论，闲聊保持安静，捕捉到隐含约定才在私域浮现询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
       '<div class="step-line"><i>2</i><div><b>「我的工作台」私域脱敏拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对个人私域 Worker 剥离敏感信息后的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
-      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验权限隔离。</p></div></div>'+
+      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通自然聊天建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验权限隔离。</p></div></div>'+
       '<p class="demo-readout">所有数据保存在当前浏览器 localStorage，未连接外部服务器。</p>'+
-      footer(action('reset','重置工作区','subtle','reload')+action('start','进入 90 秒演练','primary','play')));
+      footer(action('reset','重置工作区','subtle','reload')+action('observe','体验静默观察建项','','eye')+action('start','进入 90 秒演练','primary','play')));
     bind(el,'start',()=>ctx.navigate('tour'));
+    bind(el,'observe',()=>ctx.navigate('channel','delivery'));
     bind(el,'reset',()=>{const n=ctx.openModal('重置工作区',box('重新开始','清除本工作区的演示操作？','J3 空间的消息、事项和日报会恢复为初始状态。独立演练的进度会保留。')+footer(action('back','保留当前进度')+action('confirm','确认重置','primary','reload')));bind(n,'back',()=>guide(ctx));bind(n,'confirm',()=>{ctx.closeModal();ctx.restoreDemo();});});
   }
   function search(ctx){
@@ -171,11 +192,23 @@
     const s=ctx.model.get(),l=s.discovery.leads.find(x=>x.id===id&&x.owner===s.identity);
     if(!l){ctx.toast('当前身份没有这条个人线索。');return;}
     if(l.itemId){ctx.openItem(l.itemId);return;}
-    const m=message(s,l.channel,l.mid);
-    if(!m){ctx.toast('没有找到线索对应的消息。');return;}
-    const el=ctx.openModal('私人跟进建议',box('🔒 个人私域 Worker · 仅你可见',l.status==='ignored'?'这条建议已忽略':'这条讨论需要继续跟进吗？','你在已授权频道提到了要推进的工作。可以先关联已有事项，也可以建立一个新事项。')+quote(s,l.channel,m)+privacy('只有你能看到这条建议。建项后才会把目标和原话带入共享事项。')+
-      footer((l.status==='new'?action('ignore','这次忽略','subtle'):'')+action('link','关联已有事项','','link')+action('new','从这条原话建项','primary','plus')));
-    bindSources(ctx,el);bind(el,'ignore',()=>resultAction(ctx,ctx.model.ignoreLead(id),'已忽略本次建议。'));bind(el,'link',()=>link(ctx,l.channel,l.mid,false,l.id));bind(el,'new',()=>newFromThread(ctx,l.channel,l.mid,l));
+    const srcIds=l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid];
+    const msgs=srcIds.map(x=>message(s,l.channel,x)).filter(Boolean);
+    if(!msgs.length){ctx.toast('没有找到线索对应的消息。');return;}
+    const modeLabel=l.mode==='milestone'?'🏁 里程碑契约':'⚡ 轻量直达';
+    const nomName=l.nominated&&s.members[l.nominated]?s.members[l.nominated].name:'待确认';
+    const revName=l.reviewer&&s.members[l.reviewer]?s.members[l.reviewer].name:'待确认';
+    const planHtml='<div class="obs-modal-plan"><span class="sv-mode-pill '+(l.mode==='milestone'?'is-mile':'is-fast')+'">'+modeLabel+'</span><span>拟议负责人：<b>'+e(nomName)+'</b></span><span>拟议验收人：<b>'+e(revName)+'</b></span></div>'+(l.summary?'<p class="lead" style="margin-top:6px">'+e(l.summary)+'</p>':'');
+    const el=ctx.openModal('私人跟进建议',box('🔒 个人私域 Worker · 仅你可见',l.status==='ignored'?'这条建议已忽略':'要把「'+l.title+'」建项跟进吗？',l.reason||'你在已授权频道提到了要推进的工作。可以先关联已有事项，也可以建立一个新事项。')+msgs.map(x=>quote(s,l.channel,x)).join('')+planHtml+privacy('只有你能看到这条建议，不会污染公屏。点「忽略」后同类话题不再打扰；建项后才会带入共享事项。')+
+      footer((l.status==='new'?action('ignore','只是闲聊，忽略','subtle'):'')+action('link','关联已有事项','','link')+action('edit','调整后建项','','plus')+action('quick','一键建项','primary','check')));
+    bindSources(ctx,el);
+    bind(el,'ignore',()=>resultAction(ctx,ctx.model.ignoreLead(id),'已记为普通讨论，同类话题不再打扰。'));
+    bind(el,'link',()=>link(ctx,l.channel,l.mid,false,l.id));
+    bind(el,'edit',()=>newFromThread(ctx,l.channel,l.mid,l));
+    bind(el,'quick',()=>{
+      const r=ctx.model.createFromLead(id);
+      resultAction(ctx,r,r.mode==='fast'?'轻量事项已建立，已直接进入推进。':'里程碑事项已建立，等待负责人确认方案。',x=>{ctx.openItem(x.id,{tab:'overview'});ctx.onWorkspaceAction?.('create',x.id,x);});
+    });
   }
   window.LimuDialogs={tourHelp,suggest,create,thread,link,members,guide,search,importSource,lead,summon};
 })();

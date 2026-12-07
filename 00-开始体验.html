@@ -1500,11 +1500,102 @@ h1,h2,h3,p{margin:0}
 .hm-cta-primary:hover{background:#6635e3;transform:translateY(-1px)}
 .hm-cta-secondary{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:10px;border:1px solid #d9d3eb;background:#fff;color:#3c3550;font-size:13.5px;font-weight:600;cursor:pointer}
 .hm-cta-secondary:hover{background:#f7f5fc}
+.hm-cta-mint{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:10px;border:1px solid #8de5b8;background:#e6fbf0;color:#0f5c39;font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .12s,background .15s}
+.hm-cta-mint:hover{background:#d4f7e4;transform:translateY(-1px)}
 .hm-scope-tag{display:inline-flex;align-items:center;margin-top:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#f4f1fb;color:#5b34a8;white-space:nowrap;width:fit-content}
 .hm-role h3{flex-wrap:wrap}
 .hm-role-personal .hm-scope-tag{background:#e7fbf0;color:#116b43}
 .hm-role-space .hm-scope-tag{background:#f1f2f6;color:#4a4856}
 .hm-foot-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* === Passive Observation: Quick-Try Chips, Inline Private Inquiry Card & Quiet Restraint === */
+.tour-promo-bar{cursor:default}
+.tour-promo-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:none}
+.tour-promo-cta.is-alt{background:#e8fbf1;border-color:#98e4be;color:#0f5e3b}
+.tour-promo-cta.is-alt:hover{background:#d6f7e6}
+
+.cx-presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 7px;padding:5px 0 6px;border-bottom:1px dashed #e6e2f0}
+.cx-presets-label{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;color:#5b546b;white-space:nowrap}
+.cx-presets-label svg{color:#158052}
+.cx-presets-list{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+.cx-preset{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;border:1px solid #dfd9ef;background:#faf8ff;color:#3d3556;font-size:11.5px;font-weight:580;line-height:1.35;cursor:pointer;transition:background .12s,border-color .12s,transform .1s}
+.cx-preset:hover{background:#f1ebff;border-color:#bba4f5;color:#4d25a8}
+.cx-preset:active{transform:scale(.98)}
+.cx-preset.is-fast{background:#f2fdf7;border-color:#bcecd3;color:#115d3b}
+.cx-preset.is-fast:hover{background:#e1f9ec;border-color:#7fd8ab}
+.cx-preset.is-casual{background:#faf9f6;border-color:#e3e0d8;color:#5a574f}
+.cx-preset.is-casual:hover{background:#f2f0ea;border-color:#cbc6ba;color:#33302b}
+.cx-preset.is-tried{opacity:.82}
+.cx-preset i{font-style:normal;font-size:10.5px;color:#128050;font-weight:700}
+.cx-presets-paused{font-size:11px;color:#8c6d2f;background:#fff8e6;border:1px solid #f2deab;padding:1px 7px;border-radius:999px}
+
+.obs-scanning{display:inline-flex;align-items:center;gap:8px;margin:8px 18px 10px;padding:7px 12px;border-radius:999px;border:1px dashed #8be0b6;background:#f3fdf7;color:#145a3a;font-size:12px}
+.obs-scanning b{font-weight:700;color:#0e5837}
+.obs-pulse-dot{width:7px;height:7px;border-radius:50%;background:#18b874;flex:none;box-shadow:0 0 0 0 rgba(24,184,116,.45)}
+@media(prefers-reduced-motion:no-preference){
+ .obs-pulse-dot{animation:obs-dot-pulse 1.5s ease-out infinite}
+ @keyframes obs-dot-pulse{0%{box-shadow:0 0 0 0 rgba(24,184,116,.5)}75%{box-shadow:0 0 0 7px rgba(24,184,116,0)}100%{box-shadow:0 0 0 0 rgba(24,184,116,0)}}
+ .obs-card{animation:obs-rise .24s ease-out both}
+ @keyframes obs-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+.obs-card{margin:10px 18px 14px;padding:13px 15px 12px;border:1.5px dashed #77d8a8;border-radius:10px;background:linear-gradient(180deg,#f3fdf8 0%,#ffffff 100%);color:var(--ui-ink,#23232a)}
+.obs-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.obs-private-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;background:#dff9eb;border:1px solid #b3ecd0;color:#0d633c;font-size:11.5px;font-weight:700}
+.obs-turn-tag{font-size:11.5px;font-weight:600;color:#54675e;background:#eef8f2;padding:2px 8px;border-radius:999px}
+.obs-title{margin:0 0 4px;font-size:15px;font-weight:700;color:#1d2420;line-height:1.35}
+.obs-reason{margin:0 0 9px;font-size:12.5px;color:#45534c;line-height:1.5}
+.obs-quotes{display:flex;flex-direction:column;gap:5px;margin:0 0 9px}
+.obs-quote{display:flex;align-items:baseline;gap:7px;width:100%;text-align:left;padding:6px 9px;border-radius:6px;border:1px solid #d9f2e4;border-left:3px solid #54c98f;background:#ffffff;color:#34403a;font-size:12px;line-height:1.45;cursor:pointer;transition:background .12s,border-color .12s}
+.obs-quote:hover{background:#f5fdf9;border-color:#9de0be}
+.obs-quote b{flex:none;color:#125937;font-weight:680;font-size:11.5px}
+.obs-quote span{min-width:0;color:#3b4640}
+.obs-plan{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 6px;font-size:12px;color:#4a524e}
+.obs-plan .sv-mode-pill{margin-left:0}
+.obs-plan b{color:#1d2420;font-weight:680}
+.obs-summary{margin:0 0 10px;font-size:12px;color:#525c57;line-height:1.5}
+.obs-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:8px}
+.obs-actions .button{min-height:30px;padding:5px 11px;font-size:12px;border-radius:6px}
+.obs-btn-main{background:var(--ui-action,#7949f5)!important;border-color:var(--ui-action,#7949f5)!important;color:#fff!important;font-weight:650}
+.obs-btn-main:hover{background:#6635e3!important;border-color:#6635e3!important}
+.obs-btn-edit,.obs-btn-link{background:#fff;border:1px solid #d6dfd9;color:#2b3530}
+.obs-btn-edit:hover,.obs-btn-link:hover{background:#f4faf6;border-color:#a8d5bc;color:#124e32}
+.obs-btn-ignore{color:#666d69;background:transparent;border:1px solid transparent}
+.obs-btn-ignore:hover{background:#f0f2f0;color:#323835}
+.obs-foot{display:flex;align-items:center;gap:5px;padding-top:7px;border-top:1px dashed #d9eee2;font-size:11px;color:#5a6c62}
+.obs-foot svg{color:#158052;flex:none}
+
+.obs-rail-status{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;margin:0 0 10px;border-radius:7px;font-size:11.5px;line-height:1.45;border:1px solid #e4ece7;background:#f7fbf8;color:#3d4d45}
+.obs-rail-status svg{flex:none;margin-top:1px}
+.obs-rail-status b{color:#144d33;font-weight:680}
+.obs-rail-status .obs-dot{width:7px;height:7px;border-radius:50%;background:#18b874;flex:none;margin-top:5px}
+.obs-rail-status.is-scanning{background:#ecfdf4;border-color:#98e4be;color:#125937}
+.obs-rail-status.is-scanning .obs-dot{animation:obs-dot-pulse 1.4s ease-out infinite}
+.obs-rail-status.is-quiet{background:#f5f9f6;border-color:#cfe6d8;color:#314b3d}
+.obs-rail-status.is-quiet svg{color:#168655}
+.obs-rail-status.is-ignored{background:#f8f7fc;border-color:#ddd6f3;color:#4a3f68}
+.obs-rail-status.is-ignored svg{color:#6a46c8}
+.obs-rail-status.is-lead{background:#effcf5;border-color:#9be6c0;color:#105b39}
+.obs-rail-status.is-lead svg{color:#107a4b}
+.obs-rail-status.is-paused{background:#faf8f3;border-color:#ebe2cc;color:#6e5b34;align-items:center}
+.obs-rail-status.is-paused .obs-dot{background:#b5a788;margin-top:0}
+.obs-rail-status.is-paused button{margin-left:auto;padding:2px 8px;border-radius:4px;border:1px solid #d9cba8;background:#fff;color:#5a4620;font-size:11px;font-weight:650;cursor:pointer}
+.obs-rail-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.obs-rail-actions .button{min-height:32px;padding:6px 8px;font-size:12px}
+.obs-rail-secondary{display:flex;align-items:center;gap:6px;width:100%;margin-top:9px;padding:7px 9px;border-radius:6px;border:1px dashed #d3e5da;background:#fafdfb;color:#2f473b;font-size:11.5px;text-align:left;cursor:pointer}
+.obs-rail-secondary:hover{background:#eff9f3;border-color:#96d8b5}
+.obs-rail-secondary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.obs-modal-plan{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px;padding:8px 10px;border-radius:7px;background:#f7fbf8;border:1px solid #dceee3;font-size:12.5px;color:#3d4a44}
+.obs-modal-plan .sv-mode-pill{margin-left:0}
+.obs-modal-plan b{color:#1b2420}
+
+@media(max-width:650px){
+ .obs-card{margin:8px 11px 12px;padding:11px 12px}
+ .obs-scanning{margin:6px 11px 8px}
+ .cx-presets{gap:4px}
+ .tour-promo-btns{width:100%}
+}
+
 </style><style>
 /* Product homepage uses the workspace type, line colour and action tokens. */
 body.hm-route .app-frame{display:block}
@@ -1885,7 +1976,12 @@ window.LimuUI={icon,esc,av}
   ];
   function discovery(raw){
     const enabled=Object.fromEntries(Object.keys(members).map(id=>[id,Object.fromEntries(channels.map(c=>[c.id,raw?.enabled?.[id]?.[c.id]!==false]))]));
-    return {enabled,leads:Array.isArray(raw?.leads)?raw.leads:[]};
+    const ignored=Object.fromEntries(Object.keys(members).map(id=>[id,Array.isArray(raw?.ignored?.[id])?raw.ignored[id]:[]]));
+    const lastScan=Object.fromEntries(Object.keys(members).map(id=>[id,raw?.lastScan?.[id]&&typeof raw.lastScan[id]==='object'?raw.lastScan[id]:{}]));
+    const leads=(Array.isArray(raw?.leads)?raw.leads:[]).map(l=>Object.assign({},l,{
+      sourceIds:Array.isArray(l.sourceIds)&&l.sourceIds.length?l.sourceIds:(l.mid?[l.mid]:[])
+    }));
+    return {enabled,leads,ignored,lastScan};
   }
   const source = (channel, messageId) => ({channel, messageId});
   const milestone = (key, name, due, status = 'active', slot = '', deliverable = null) => ({key, name, due, status, slot, deliverable});
@@ -1898,7 +1994,7 @@ window.LimuUI={icon,esc,av}
   const labels = {draft:'待协商',proposed:'待确认',active:'进行中',review:'待验收',done:'已完成',cancelled:'已取消'};
   function inferMode(text, title=''){
     const s = (text||'') + ' ' + (title||'');
-    return /分批|阶段|里程碑|温筛|交检|联调|立项|评审|正式版|测试版|发货/.test(s) ? 'milestone' : 'fast';
+    return /分批|阶段|里程碑|温筛|交检|联调|立项|评审|正式版|测试版|发货|跌落|防震|排查|测试验证/.test(s) ? 'milestone' : 'fast';
   }
   function sync(item) {
     const m = item.milestones.find(p => p.status !== 'done');
@@ -2053,7 +2149,12 @@ window.LimuUI={icon,esc,av}
         }
       }
     }
-    s.discovery={enabled:{[s.identity]:s.discovery.enabled[s.identity]},leads:s.discovery.leads.filter(l=>l.owner===s.identity)};
+    s.discovery={
+      enabled:{[s.identity]:s.discovery.enabled[s.identity]},
+      leads:s.discovery.leads.filter(l=>l.owner===s.identity),
+      ignored:{[s.identity]:s.discovery.ignored?.[s.identity]||[]},
+      lastScan:{[s.identity]:s.discovery.lastScan?.[s.identity]||{}}
+    };
     if(s.suggestion.owner!==s.identity)s.suggestion={owner:null,status:'private',itemId:null,sourceIds:[]};
     s.agents=Object.fromEntries(Object.entries(s.agents).filter(([,a])=>a.participants.includes(s.identity)));
     return s;
@@ -2168,19 +2269,203 @@ window.LimuUI={icon,esc,av}
     }
     save();return {ok:true,id:m.id,itemId:i.id,agentId:i.agentId,receiptId:receipt.id,existing,mode:i.mode};
   }
-  function discover(c,m){
-    const t=m.text, me=m.author;
-    if(!state.discovery.enabled[me]?.[c] || mentionRe.test(t)) return null;
-    const action=/交付|跟进|提交|验收|交检|排期|上线|交接|整理|准备|修复|出(?:一份|一版|个)?(?:报告|清单|方案|设计稿|测试包)|完成|提供|更新|核对|核实|确认|评审|测试|修订|发(?:送|给|出)|给(?:客户|团队|对方|我|大家)|交(?:初稿|终稿|方案|新版|清单|测试包|设计稿)|补(?:全|齐|充)/.test(t);
-    const timeOrAsk=/今[天晚早]|明[天晚早]|后天|本周|下周|周末|月底|下月|(?:周|星期|礼拜)[一二三四五六日天]|\d{1,2}\s*[月号日]|\d{1,2}[-/]\d{1,2}|\d{1,2}\s*[点时]|下班前|工作日|本月底|本月内|尽快|截止|请|麻烦|需要|希望|想要|能否|能不能|可以.{0,16}[吗么？?]|帮(?:我|忙)|由.{1,6}负责/.test(t);
-    if(!action || !timeOrAsk || /(?:不用|无需|不必|暂不|不需要|不要)(?:再|来|继续)?(?:交付|跟进|提交|验收|整理|准备|提供|更新|核对|确认)/.test(t))return null;
-    if(state.discovery.leads.some(l=>l.owner===me && l.channel===c && messageOf(c,l.mid)?.text===t))return null;
-    if(state.suggestion.owner===me && state.suggestion.channel===c && state.suggestion.sourceIds.some(id=>messageOf(c,id)?.text===t))return null;
-    const line=t.split(/[。！？!?\n]/)[0] || t,title=line.length>36?line.slice(0,35)+'…':line;
-    const lead={id:uid('lead'),owner:me,channel:c,mid:m.id,title,status:'new',itemId:null};
-    state.discovery.leads.unshift(lead);return lead.id;
+  const obsActionRe=/交付|跟进|提交|验收|交检|排期|上线|交接|整理|准备|修复|排查|抓包|复核|签发|补(?:一份|一版|发|全|齐|充|办|传)|出(?:一份|一版|个)?(?:报告|清单|方案|设计稿|测试包|初稿|数据)|完成|提供|更新|核对|核实|确认|评审|测试|修订|汇总|开票|签收|门禁|工位|扫描|归档|发(?:送|给|出|货)|给(?:客户|团队|对方|我|大家)|交(?:初稿|终稿|方案|新版|清单|测试包|设计稿)|装箱/;
+  const obsTimeOrAskRe=/今[天晚早]|明[天晚早]|后天|本周|下周|周末|月底|下月|(?:周|星期|礼拜)[一二三四五六日天]|\d{1,2}\s*[月号日]|\d{1,2}[-/]\d{1,2}|\d{1,2}\s*[点时]|中午前|下班前|发货前|评审前|打分前|工作日|本月底|本月内|尽快|截止|初稿|我这边|我来|我负责|我(?:可以|明天|周[一二三四五六日天])|请|麻烦|需要|希望|想要|能否|能不能|可以.{0,16}[吗么？?]|帮(?:我|忙)|由.{1,6}负责|排(?:出来|进)/;
+  const obsNegateRe=/(?:不用|无需|不必|暂不|不需要|不要)(?:再|来|继续)?(?:交付|跟进|提交|验收|整理|准备|提供|更新|核对|确认|建项|管)/;
+  const obsCasualRe=/辛苦[啦了]?|面馆|吃饭|午饭|晚饭|聚餐|咖啡|美式|拿铁|奶茶|空调|茶水间|豆子|早点休息|准点撤|周末|天气|加油|哈哈|谢谢|尝了|顺口|楼下集合|一起去吃|尝了吗|挺香|提提神|眼睛都看花了|好的[！!~～]?$|收到[！!~～]?$|明白[！!~～]?$|赞[！!~～]?$/;
+  const obsDeliverableRe=/报告|清单|方案|测试|日志|签收单|扫描|发票|开票|税额|台账|门禁|工位|固件|温筛|交检|评审|核实|核对|补(?:一份|一版|发|全|齐|充|办|传)|排查|联调|装箱|原型|标注|合同|免责|绩效|初稿|终稿|资料|附件|排期/;
+  const isCasualMsg=text=>obsCasualRe.test(text)&&!obsDeliverableRe.test(text);
+  const obsTopicTokensRe=/J3\d{2}|V\d+\.\d+|Q[1-4]|M[12]|防震|包装|跌落|测试报告|温筛|交检|装箱清单|装箱单|英文版|电源接口|温漂|漂移|抓包日志|抓包|握手|开票|税额|差异|签收单|扫描件|工位|门禁卡|门禁|免责|绩效|固件|联调|清单|方案|合同|台账|对账|发票|报关|报告|审批|评审|资料|样机|手册|附件|验收|发货|排期|交期|原型|标注|测试包/g;
+  function topicTokens(text){
+    const raw=String(text||'');
+    const hits=[...new Set((raw.match(obsTopicTokensRe)||[]).map(x=>x.toUpperCase()))];
+    return hits;
   }
-  function settleLead(c,mid,status,itemId){const l=state.discovery.leads.find(l=>l.channel===c&&l.mid===mid);if(l && !l.itemId){l.status=status;l.itemId=itemId;}}
+  function topicFingerprint(text){
+    const hits=topicTokens(text);
+    if(hits.length)return hits.sort().join('|');
+    return String(text||'').replace(/[\s，,。！？!?：:；;“”"'（）()、~～]/g,'').slice(0,22);
+  }
+  function fingerprintsOverlap(a,b){
+    if(!a||!b)return false;
+    if(a===b)return true;
+    const sa=a.split('|').filter(Boolean),sb=new Set(b.split('|').filter(Boolean));
+    if(sa.length&&sb.size){
+      const inter=sa.filter(x=>sb.has(x));
+      if(inter.length>=2)return true;
+      if(inter.length===1&&Math.min(sa.length,sb.size)===1)return true;
+      if(inter.length>=1&&inter.length/Math.min(sa.length,sb.size)>=0.5)return true;
+    }
+    return a.length>=8&&b.length>=8&&(a.includes(b)||b.includes(a));
+  }
+  function extractObsTitle(msgs){
+    const combined=msgs.map(m=>m.text).join(' ');
+    const known=[
+      [/J317.*(?:防震|跌落)/i,'J317 防震包装跌落测试报告'],
+      [/J323.*(?:英文.*装箱|装箱.*英文)/i,'补发 J323 英文版装箱清单'],
+      [/J325.*(?:电源|温漂|漂移)/i,'J325 样机电源接口温漂排查'],
+      [/J311.*(?:抓包|握手).*日志/i,'整理 J311 握手抓包日志'],
+      [/华南.*(?:开票|发票|税额)/i,'核对华南批次开票税额差异'],
+      [/J323.*签收单.*扫描/i,'J323 首批客户签收单扫描归档'],
+      [/(?:新入职|工位).*门禁/i,'新入职研发工位与实验室门禁办理'],
+      [/外部依赖.*免责|免责.*案例/i,'汇总季度外部阻塞免责案例清单']
+    ];
+    for(const [re,label] of known)if(re.test(combined))return label;
+    const first=msgs[0]?.text||'';
+    let seg=first.split(/[。！？!?\n]/)[0]||first;
+    seg=seg.replace(/^(?:对了|顺便问一下|顺便说一下|顺口提一句|刚才|刚和[^，,]{1,12}通完电话|大家|各位|麻烦|请|帮我|请问)[，,：:\s]*/g,'');
+    seg=seg.replace(/^(?:客户(?:那边|报关同事|技术负责人)?(?:希望|顺口提了一句|想看一眼|临时要求)?)[，,：:\s]*/g,'');
+    const parts=seg.split(/[，,]/).map(s=>s.trim()).filter(Boolean);
+    const pick=parts.find(p=>obsActionRe.test(p))||parts[0]||seg;
+    const trimmed=pick.replace(/^(?:最好|麻烦|请|需要|希望|想要|下批|本周|明天|周五前|下周前)\s*/,'').replace(/[吗么呢吧？?]+$/,'').trim();
+    return clean(trimmed||seg,30)||'频道跟进事项';
+  }
+  function inferObsPlan(msgs,viewerId,channel,title){
+    const combined=msgs.map(m=>m.text).join('\n');
+    const mode=inferMode(combined,title);
+    const chDefaults={delivery:{nom:'zhou',rev:'tan'},engineering:{nom:'zhou',rev:'tan'},finance:{nom:'huang',rev:'shen'},hradmin:{nom:'yang',rev:'zhang'}}[channel]||{nom:viewerId,rev:viewerId};
+    let nominated=null,reviewer=null;
+    const others=msgs.filter(m=>m.author!==viewerId&&Object.hasOwn(members,m.author));
+    for(const m of others){
+      const isExecReply=/我.{0,12}(?:排好|排出来|出(?:测试|定位)|整理|填好|排查|办好|扫描|准备|导出|拉出来|抓一下|补)/.test(m.text);
+      const isRevReply=!isExecReply&&/(?:我|这边).{0,10}(?:复核|签发|验收|审批|审核)|(?:复核|签发|验收)(?:即可|窗口|通过)/.test(m.text);
+      if(isRevReply&&!reviewer)reviewer=m.author;
+      else if(!nominated)nominated=m.author;
+    }
+    if(!nominated){
+      const mentioned=Object.keys(members).find(id=>id!==viewerId&&id!==reviewer&&new RegExp(members[id].name).test(combined));
+      const selfCommit=/我(?:明天|周[一二三四五六日天]|今天|来|负责|扫描|整理|补)/.test(msgs[0].text);
+      nominated=selfCommit?viewerId:(mentioned||(reviewer&&reviewer!==viewerId?viewerId:chDefaults.nom));
+    }
+    if(!Object.hasOwn(members,nominated))nominated=viewerId;
+    if(!reviewer){
+      const revMention=Object.keys(members).find(id=>new RegExp(members[id].name+'(?:复核|验收|交检|审批|审核)|给'+members[id].name+'(?:复核|验收|看)').test(combined));
+      reviewer=revMention||(nominated!==viewerId&&mode==='fast'?viewerId:chDefaults.rev);
+    }
+    if(!Object.hasOwn(members,reviewer))reviewer=viewerId;
+    if(reviewer===nominated&&nominated!==viewerId)reviewer=viewerId;
+    const coOwners=[...new Set(others.map(m=>m.author).filter(id=>id!==nominated&&id!==reviewer&&id!==viewerId))];
+    const names=[...new Set(msgs.map(m=>m.author===viewerId?'你':(members[m.author]?.name||'同事')))];
+    const chName=channels.find(x=>x.id===channel)?.name||channel;
+    const reason=msgs.length>1
+      ? '串联了 '+msgs.length+' 轮自然讨论（'+names.join(' + ')+'），捕捉到隐含的交付目标与时间节点'
+      : '捕捉到 # '+chName+' 中提到的待推进交付动作与时间要求';
+    const summary='拟由 '+members[nominated].name+' 负责推进，'+members[reviewer].name+' 复核/验收；'+(mode==='milestone'?'涉及跨角色协作或交检门禁，Router 推荐走里程碑契约（建项后先由负责人确认排期）。':'交付目标单一清晰，Router 推荐走轻量直达（建项即进入推进）。');
+    return {mode,nominated,reviewer,coOwners,reason,summary};
+  }
+  function isSeedOrSettled(c,m,viewerId){
+    if(!m||m.kind||mentionRe.test(m.text))return true;
+    if(state.items.some(i=>i.sources.some(s=>s.channel===c&&s.messageId===m.id)))return true;
+    if(state.suggestion.channel===c&&state.suggestion.sourceIds.includes(m.id))return true;
+    if(state.discovery.leads.some(l=>l.owner===viewerId&&l.channel===c&&l.status!=='new'&&(l.mid===m.id||(l.sourceIds||[]).includes(m.id))))return true;
+    return false;
+  }
+  function setScan(viewerId,c,payload){
+    state.discovery.lastScan ||= {};
+    state.discovery.lastScan[viewerId] ||= {};
+    state.discovery.lastScan[viewerId][c]=payload;
+  }
+  function observeChannel(c,viewerId){
+    if(!Object.hasOwn(members,viewerId)||!channels.some(ch=>ch.id===c))return {status:'skip'};
+    if(!state.discovery.enabled[viewerId]?.[c]){
+      setScan(viewerId,c,{status:'paused',reason:'本频道静默观察已暂停',time:moment().time});
+      return {status:'paused'};
+    }
+    const list=state.messages[c]||[];
+    const tail=[];
+    for(let idx=list.length-1;idx>=0&&tail.length<3;idx--){
+      const m=list[idx];
+      if(isSeedOrSettled(c,m,viewerId))break;
+      if(tail.length&&m.date!==tail[0].date)break;
+      tail.unshift(m);
+    }
+    if(!tail.length)return {status:'idle'};
+    const latest=tail.at(-1);
+    const viewerName=members[viewerId].name;
+    const touchesViewer=tail.some(m=>m.author===viewerId||m.text.includes(viewerName));
+    if(!touchesViewer)return {status:'idle'};
+    // Keep only contiguous messages belonging to the latest conversation topic
+    let cluster=[latest];
+    const prodCodes=text=>[...new Set((String(text||'').match(/J3\d{2}/gi)||[]).map(x=>x.toUpperCase()))];
+    const lastScannedId=state.discovery.lastScan?.[viewerId]?.[c]?.status!=='lead'?state.discovery.lastScan?.[viewerId]?.[c]?.messageId:null;
+    const latestCasual=isCasualMsg(latest.text);
+    for(let idx=tail.length-2;idx>=0;idx--){
+      const prev=tail[idx];
+      if(lastScannedId&&prev.id===lastScannedId)break;
+      const prevCasual=isCasualMsg(prev.text);
+      if(latestCasual){
+        if(prevCasual){cluster.unshift(prev);continue;}
+        break;
+      }
+      if(prevCasual)break;
+      const curCodes=prodCodes(cluster.map(x=>x.text).join(' '));
+      const prevCodes=prodCodes(prev.text);
+      if(curCodes.length&&prevCodes.length&&!curCodes.some(code=>prevCodes.includes(code)))break;
+      cluster.unshift(prev);
+    }
+    if(!cluster.some(m=>m.author===viewerId||m.text.includes(viewerName)))return {status:'idle'};
+    const combined=cluster.map(m=>m.text).join('\n');
+    const hasAction=obsActionRe.test(combined);
+    const hasTimeOrAsk=obsTimeOrAskRe.test(combined);
+    const negated=obsNegateRe.test(combined);
+    const pureCasual=cluster.every(m=>isCasualMsg(m.text))||(latestCasual&&!obsDeliverableRe.test(combined));
+    if(pureCasual){
+      setScan(viewerId,c,{status:'quiet',messageId:latest.id,count:cluster.length,reason:'已观察最新 '+cluster.length+' 条讨论，判定为普通闲聊，保持安静不打扰',time:latest.time});
+      return {status:'quiet',count:cluster.length};
+    }
+    if(negated){
+      setScan(viewerId,c,{status:'quiet',messageId:latest.id,count:cluster.length,reason:'识别到明确暂不跟进的表达，已保持安静',time:latest.time});
+      return {status:'quiet',count:cluster.length};
+    }
+    if(!hasAction||!hasTimeOrAsk){
+      setScan(viewerId,c,{status:'quiet',messageId:latest.id,count:cluster.length,reason:'已观察最新讨论，暂未发现明确的待跟进约定，保持安静',time:latest.time});
+      return {status:'quiet',count:cluster.length};
+    }
+    const title=extractObsTitle(cluster);
+    const fp=topicFingerprint(title+' '+combined);
+    const ignoredList=state.discovery.ignored?.[viewerId]||[];
+    const ignoredHit=ignoredList.find(x=>x.channel===c&&fingerprintsOverlap(x.fingerprint,fp));
+    if(ignoredHit){
+      setScan(viewerId,c,{status:'ignored-skip',messageId:latest.id,topic:ignoredHit.topic,reason:'同类话题「'+ignoredHit.topic+'」你已标记为“只是闲聊”，已保持安静不再重复打扰',time:latest.time});
+      return {status:'ignored-skip',topic:ignoredHit.topic};
+    }
+    const plan=inferObsPlan(cluster,viewerId,c,title);
+    const sourceIds=cluster.map(m=>m.id);
+    let lead=state.discovery.leads.find(l=>l.owner===viewerId&&l.channel===c&&l.status==='new'&&(sourceIds.some(id=>(l.sourceIds||[l.mid]).includes(id))||fingerprintsOverlap(l.fingerprint,fp)));
+    if(lead){
+      lead.mid=latest.id;
+      lead.sourceIds=[...new Set([...(lead.sourceIds||[]),...sourceIds])];
+      lead.title=title;
+      lead.fingerprint=fp;
+      lead.mode=plan.mode;
+      lead.nominated=plan.nominated;
+      lead.reviewer=plan.reviewer;
+      lead.coOwners=plan.coOwners;
+      lead.reason=plan.reason;
+      lead.summary=plan.summary;
+      lead.time=latest.time;
+    } else {
+      lead={
+        id:uid('lead'),owner:viewerId,channel:c,mid:latest.id,sourceIds,title,fingerprint:fp,
+        mode:plan.mode,nominated:plan.nominated,reviewer:plan.reviewer,coOwners:plan.coOwners,
+        reason:plan.reason,summary:plan.summary,status:'new',itemId:null,time:latest.time
+      };
+      state.discovery.leads.unshift(lead);
+    }
+    setScan(viewerId,c,{status:'lead',messageId:latest.id,leadId:lead.id,reason:lead.reason,time:latest.time});
+    return {status:'lead',leadId:lead.id};
+  }
+  function discover(c,m){
+    const res=observeChannel(c,m.author);
+    return res.status==='lead'?res.leadId:null;
+  }
+  function settleLead(c,mid,status,itemId){
+    for(const l of state.discovery.leads){
+      if(l.channel===c&&(l.mid===mid||(l.sourceIds||[]).includes(mid))&&!l.itemId){
+        l.status=status;l.itemId=itemId;
+      }
+    }
+  }
   const activeMilestone = i => i.milestones.find(m => m.status !== 'done');
   const closed = i => ['done','cancelled'].includes(i.stage);
   const canDeliver = (i, actor) => i.owner === actor || (Array.isArray(i.coOwners) && i.coOwners.includes(actor));
@@ -2248,13 +2533,92 @@ window.LimuUI={icon,esc,av}
     setIdentity(id){ if(!Object.hasOwn(members,id)) return fail('找不到该成员。'); if(practice && id!=='shen')return fail('此练习固定由沈悦操作。'); state.identity=id;return save(); },
     send(channel,text,options={}){ const t = clean(text); if(!channels.some(c=>c.id===channel) || !t) return fail('请选择频道并填写内容。');
       const p=parseMention(t);if(p?.create)return handleCommand(channel,t,p,options||{});
-      const m = newMsg(uid('msg'),actionActor(),t); state.messages[channel].push(m);const leadId=discover(channel,m),r=save(m.id);return leadId?Object.assign(r,{leadId}):r; },
+      const m = newMsg(uid('msg'),actionActor(),t); state.messages[channel].push(m);
+      const leadId=options?.deferObserve?null:discover(channel,m),r=save(m.id);
+      return leadId?Object.assign(r,{leadId}):r; },
+    observeChannel(channel){
+      if(!channels.some(c=>c.id===channel))return fail('找不到该频道。');
+      const out=observeChannel(channel,actionActor());
+      save();
+      return Object.assign({ok:true},out);
+    },
     setDiscovery(channel,enabled){
       if(!channels.some(c=>c.id===channel) || typeof enabled!=='boolean')return fail('请选择频道并指定是否开启发现。');
-      state.discovery.enabled[actionActor()][channel]=enabled;return save();
+      const actor=actionActor();
+      state.discovery.enabled[actor][channel]=enabled;
+      setScan(actor,channel,enabled?{status:'idle',reason:'静默观察已开启，普通闲聊不打扰',time:moment().time}:{status:'paused',reason:'本频道静默观察已暂停',time:moment().time});
+      return save();
     },
-    ignoreLead(id){const l=state.discovery.leads.find(l=>l.id===id&&l.owner===actionActor()&&l.status==='new');
-      if(!l)return fail('当前没有这条待处理的个人线索。');l.status='ignored';return save(id);
+    ignoreLead(id){
+      const actor=actionActor();
+      const l=state.discovery.leads.find(l=>l.id===id&&l.owner===actor&&l.status==='new');
+      if(!l)return fail('当前没有这条待处理的个人线索。');
+      l.status='ignored';
+      const fp=l.fingerprint||topicFingerprint(l.title);
+      state.discovery.ignored ||= {};
+      state.discovery.ignored[actor] ||= [];
+      if(fp&&!state.discovery.ignored[actor].some(x=>x.channel===l.channel&&fingerprintsOverlap(x.fingerprint,fp))){
+        state.discovery.ignored[actor].unshift({channel:l.channel,fingerprint:fp,topic:l.title,time:moment().time});
+      }
+      setScan(actor,l.channel,{status:'ignored-skip',topic:l.title,reason:'已记为普通讨论，同类话题「'+l.title+'」不再打扰',time:moment().time});
+      return Object.assign(save(id),{topic:l.title});
+    },
+    createFromLead(leadId,overrides={}){
+      const actor=actionActor();
+      const l=state.discovery.leads.find(x=>x.id===leadId&&x.owner===actor);
+      if(!l)return fail('没有找到这条个人线索。');
+      if(l.itemId&&itemOf(l.itemId))return notifyExisting(itemOf(l.itemId));
+      const c=l.channel;
+      const srcIds=[...new Set((l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid]).filter(id=>messageOf(c,id)))];
+      if(!srcIds.length)return fail('没有找到线索对应的原话。');
+      const msgs=srcIds.map(id=>messageOf(c,id));
+      const existing=state.items.find(i=>srcIds.some(id=>i.sources.some(s=>s.channel===c&&s.messageId===id)));
+      if(existing){l.status='linked';l.itemId=existing.id;save(existing.id);return notifyExisting(existing);}
+      const name=clean(overrides.title,90)||l.title;
+      if(!name)return fail('请填写事项名称。');
+      const mode=practice?'milestone':(['fast','milestone'].includes(overrides.mode)?overrides.mode:(l.mode||inferMode(msgs.map(m=>m.text).join(' '),name)));
+      const fast=!practice&&mode==='fast';
+      const nominee=members[overrides.nominated]?overrides.nominated:(members[l.nominated]?l.nominated:msgs[0].author);
+      const reviewer=members[overrides.reviewer]?overrides.reviewer:(members[l.reviewer]?l.reviewer:actor);
+      const coOwners=(Array.isArray(overrides.coOwners)?overrides.coOwners:(l.coOwners||[])).filter(x=>Object.hasOwn(members,x)&&x!==nominee);
+      const quoteBlock=msgs.map(m=>(members[m.author]?.name||'成员')+'：'+m.text).join('\n');
+      const desc=clean(overrides.description)||((l.summary?l.summary+'\n':'')+quoteBlock);
+      const codeNum=Math.max(17,13+state.sequence);
+      const participants=[...new Set([actor,nominee,reviewer,...coOwners,...msgs.map(m=>m.author)].filter(x=>Object.hasOwn(members,x)))];
+      const i=baseItem({
+        id:uid('item'),code:'SJ-'+String(codeNum).padStart(3,'0'),title:name,mode,
+        description:desc,channel:c,sources:srcIds.map(id=>source(c,id)),
+        follower:actor,owner:fast?nominee:null,nominated:nominee,coOwners,reviewer,
+        stage:fast?'active':'draft',
+        milestones:fast?[milestone('work',name,overrides.due||FRIDAY,'active','')]:[],
+        participants
+      });
+      const turnNote=srcIds.length>1?'（串联 '+srcIds.length+' 轮自然讨论原话）':'';
+      history(i,fast
+        ? '经个人私域静默观察发现并确认，以轻量直达模式建立事项'+turnNote+'，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
+        : '经个人私域静默观察发现并确认，建立里程碑事项'+turnNote+'，待'+members[nominee].name+'确认交付方案。');
+      state.items.unshift(i);
+      for(const mid of srcIds)settleLead(c,mid,'created',i.id);
+      l.status='created';l.itemId=i.id;
+      setScan(actor,c,{status:'created',itemId:i.id,topic:i.title,reason:'已采纳建议并建立事项「'+i.title+'」',time:moment().time});
+      return Object.assign(save(i.id),{mode:i.mode});
+    },
+    linkLead(leadId,itemId){
+      const actor=actionActor();
+      const l=state.discovery.leads.find(x=>x.id===leadId&&x.owner===actor);
+      const i=itemOf(itemId);
+      if(!l||!i||closed(i))return fail('无法关联这条线索到所选事项。');
+      const c=l.channel;
+      const srcIds=[...new Set((l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid]).filter(id=>messageOf(c,id)))];
+      for(const mid of srcIds){
+        if(!i.sources.some(s=>s.channel===c&&s.messageId===mid))i.sources.push(source(c,mid));
+        settleLead(c,mid,'linked',itemId);
+      }
+      i.participants=participantIds(i,srcIds.map(id=>messageOf(c,id)?.author));
+      l.status='linked';l.itemId=itemId;
+      history(i,'将「'+(channels.find(x=>x.id===c)?.name||'频道')+'」的 '+srcIds.length+' 条相关讨论原话关联至本事项。');
+      setScan(actor,c,{status:'linked',itemId,topic:i.title,reason:'已将原话关联至「'+i.title+'」',time:moment().time});
+      return save(itemId);
     },
     importSource(channel,data={}){
       const platform=clean(data.platform,20),author=clean(data.author,60),text=clean(data.text);
@@ -2272,6 +2636,7 @@ window.LimuUI={icon,esc,av}
       if(existing) return notifyExisting(existing);
       if(channel === 'delivery' && ['d2','d3'].includes(id)) return createMain(title,description,options);
       const name = clean(title,90); if(!name) return fail('请填写事项名称。');
+      const srcIds = Array.isArray(options.sourceIds) && options.sourceIds.length ? [...new Set(options.sourceIds.filter(x=>messageOf(channel,x)))] : [id];
       const nominee = members[options.nominated] ? options.nominated : m.author;
       const reviewer = members[options.reviewer] ? options.reviewer : actionActor();
       const mode = practice ? 'milestone' : (['fast','milestone'].includes(options.mode) ? options.mode : inferMode(m.text, name));
@@ -2280,7 +2645,7 @@ window.LimuUI={icon,esc,av}
       const codeNum = Math.max(17, 13 + state.sequence);
       const i = baseItem({
         id:uid('item'),code:'SJ-'+String(codeNum).padStart(3,'0'),title:name,mode,
-        description:clean(description) || m.text,channel,sources:[source(channel,id)],
+        description:clean(description) || m.text,channel,sources:srcIds.map(x=>source(channel,x)),
         follower:actionActor(),owner:fast?nominee:null,nominated:nominee,coOwners,reviewer,
         stage:fast?'active':'draft',
         milestones:fast?[milestone('work',name,options.due||FRIDAY,'active','')]:[]
@@ -2288,7 +2653,7 @@ window.LimuUI={icon,esc,av}
       history(i,fast
         ? '从讨论以轻量直达模式建立事项，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
         : '从讨论建立里程碑事项，负责人提名与交期仍待确认。');
-      state.items.unshift(i);settleLead(channel,id,'created',i.id); return save(i.id);
+      state.items.unshift(i);for(const x of srcIds)settleLead(channel,x,'created',i.id); return Object.assign(save(i.id),{mode:i.mode});
     },
     upgradeToMilestone(id,note=''){
       const i=itemOf(id);if(!i||closed(i)||i.mode==='milestone')return fail('此事项已是里程碑模式或已结束。');
@@ -2921,7 +3286,11 @@ window.LimuUI={icon,esc,av}
 
     const leadCard=hasClue?'<article class="sv-lead"><div class="sv-leadtop"><span class="sv-glyph">'+g('stars',22)+'</span><span class="sv-label">新发现建项线索 · # 项目交付与交检</span><span class="scope-badge scope-private">🔒 个人私域 · 仅你可见</span></div><h2>'+e(suggest.title)+'，要建项跟进吗？</h2><p>'+e(suggest.description)+'</p><div class="sv-quote">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检，但仍希望周五能先发首批。”<small>沈悦 · # 项目交付与交检</small></div><div class="sv-actions">'+button('suggest','查看建项建议','primary','stars')+'</div></article>':'';
     const restoreClue=(me==='shen'&&suggest.status==='ignored')?'<div class="sv-restore">'+button('restore','重新查看被忽略的 J317 建项建议','text')+'</div>':'';
-    const dynCards=dynLeads.map(l=>'<button type="button" class="sv-followrow" data-lead="'+e(l.id)+'"><span class="sv-rowicon t-draft">'+g('stars',17)+'</span><span><strong>新讨论线索：'+e(l.title)+'</strong><small># '+e(channelName(s,l.channel))+' · 等你决定是否建项或关联</small></span><span class="sv-badge sv-badge-draft"><i></i>待拍板</span>'+g('chevron',15)+'</button>').join('');
+    const dynCards=dynLeads.map(l=>{
+      const turns=(l.sourceIds&&l.sourceIds.length)||1;
+      const modeTag=l.mode==='milestone'?'里程碑':'轻量直达';
+      return '<button type="button" class="sv-followrow" data-lead="'+e(l.id)+'"><span class="sv-rowicon t-draft">'+g('stars',17)+'</span><span><strong>静默观察线索：'+e(l.title)+'</strong><small># '+e(channelName(s,l.channel))+' · '+(turns>1?'串联 '+turns+' 句原话':'隐含约定')+' · 推荐'+modeTag+'</small></span><span class="sv-badge sv-badge-draft"><i></i>仅你可见</span>'+g('chevron',15)+'</button>';
+    }).join('');
     const directCards=directMine.map(i=>'<button type="button" class="sv-followrow" data-my-action data-sv-item="'+e(i.id)+'"><span class="sv-rowicon t-'+e(i.stage)+'">'+g(i.stage==='review'?'scope':i.scopeOpen?'alert':'flag')+'</span><span><strong>'+e(nextAction(i))+'</strong><small>'+e(i.code)+' · '+e(i.title)+' · '+e(i.mode==='fast'?'轻量直达':'里程碑')+'</small></span>'+badge(i)+g('chevron',15)+'</button>').join('');
 
     const noAction=!actionTotal?blank('check','太棒了，当前没有待你拍板的事项','其他成员接受责任或完成前置步骤前，系统不会无故打扰你。'):'';
@@ -3254,10 +3623,22 @@ window.LimuUI={icon,esc,av}
       const el=ctx.openModal('跟进 J317 分批交付',quote(s,c,m,false)+privacy('演示场景由市场部沈悦接下对客跟进。你可以在讨论串补充意见，或切换为沈悦继续建项。')+footer(action('thread','补充讨论')+action('switch','以沈悦身份继续','primary','switch')));
       bind(el,'thread',()=>thread(ctx,c,mid));bind(el,'switch',()=>{ctx.useIdentity('shen');create(ctx);});return;
     }
-    const recMode=ctx.model.inferMode?.(m.text,fromLead?.title||'')||'fast';
-    const el=ctx.openModal('从讨论建立事项',quote(s,c,m,false)+'<form data-form="new"><label class="form-label">事项名称<input class="field" name="title" required maxlength="90" placeholder="写清楚要跟进什么"></label><label class="form-label">协同模式（Router 推荐）<select class="field" name="mode"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进行中 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段交付 → 验收）</option></select></label><label class="form-label">目标与已知情况<textarea class="field" name="description" maxlength="1600">'+e(m.text)+'</textarea></label><label class="form-label">交付负责人 / 邀请谁提出方案<select class="field" name="nominated">'+peopleOptions(s,m.author)+'</select></label><label class="form-label">拟邀请谁验收<select class="field" name="reviewer">'+peopleOptions(s,s.identity)+'</select></label>'+privacy('你将担任跟进人。里程碑模式下受邀同事可协商或拒绝；轻量直达模式建项即进入推进，中途可随时升级。')+footer(action('back','返回讨论')+submit('我来跟进，建立事项','check'))+'</form>');
+    const leadIds=fromLead?(fromLead.sourceIds&&fromLead.sourceIds.length?fromLead.sourceIds:[fromLead.mid]):[mid];
+    const leadMsgs=leadIds.map(id=>message(s,c,id)).filter(Boolean);
+    const quotesHtml=leadMsgs.map(x=>quote(s,c,x,false)).join('');
+    const recMode=fromLead?.mode||ctx.model.inferMode?.(m.text,fromLead?.title||'')||'fast';
+    const defNom=fromLead?.nominated||m.author;
+    const defRev=fromLead?.reviewer||s.identity;
+    const defDesc=fromLead?((fromLead.summary?fromLead.summary+'\n':'')+leadMsgs.map(x=>sourceAuthor(s,x)+'：'+x.text).join('\n')):m.text;
+    const el=ctx.openModal('从讨论建立事项',quotesHtml+'<form data-form="new"><label class="form-label">事项名称<input class="field" name="title" required maxlength="90" placeholder="写清楚要跟进什么"></label><label class="form-label">协同模式（Router 推荐）<select class="field" name="mode"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进行中 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段交付 → 验收）</option></select></label><label class="form-label">目标与已知情况<textarea class="field" name="description" maxlength="1600">'+e(defDesc)+'</textarea></label><label class="form-label">交付负责人 / 邀请谁提出方案<select class="field" name="nominated">'+peopleOptions(s,defNom)+'</select></label><label class="form-label">拟邀请谁验收<select class="field" name="reviewer">'+peopleOptions(s,defRev)+'</select></label>'+privacy('你将担任跟进人。里程碑模式下受邀同事可协商或拒绝；轻量直达模式建项即进入推进，中途可随时升级。')+footer(action('back','返回讨论')+submit('我来跟进，建立事项','check'))+'</form>');
     if(fromLead){by(el,'[name="title"]').value=fromLead.title;by(el,'[data-dact="back"]').textContent='返回建议';}
-    bind(el,'back',()=>fromLead?lead(ctx,fromLead.id):thread(ctx,c,mid));by(el,'form').addEventListener('submit',ev=>{ev.preventDefault();const v=Object.fromEntries(new FormData(ev.currentTarget));resultAction(ctx,ctx.model.createFromMessage(c,mid,v.title,v.description,{nominated:v.nominated,reviewer:v.reviewer,mode:v.mode}),'事项已建立。',r=>{ctx.openItem(r.id,{tab:'overview'});ctx.onWorkspaceAction?.('create',r.id,r);});});
+    bind(el,'back',()=>fromLead?lead(ctx,fromLead.id):thread(ctx,c,mid));by(el,'form').addEventListener('submit',ev=>{
+      ev.preventDefault();const v=Object.fromEntries(new FormData(ev.currentTarget));
+      const res=fromLead
+        ? ctx.model.createFromLead(fromLead.id,{title:v.title,description:v.description,nominated:v.nominated,reviewer:v.reviewer,mode:v.mode})
+        : ctx.model.createFromMessage(c,mid,v.title,v.description,{nominated:v.nominated,reviewer:v.reviewer,mode:v.mode});
+      resultAction(ctx,res,v.mode==='fast'?'轻量事项已建立，已直接进入推进。':'里程碑事项已建立，等待负责人确认方案。',r=>{ctx.openItem(r.id,{tab:'overview'});ctx.onWorkspaceAction?.('create',r.id,r);});
+    });
     by(el,'[name="title"]').focus();
   }
   function thread(ctx,c,mid){
@@ -3294,10 +3675,18 @@ window.LimuUI={icon,esc,av}
     });
   }
   function link(ctx,c,mid,isSuggestion,fromLeadId){
-    const s=ctx.model.get(),m=message(s,c,mid),available=s.items.filter(i=>!['done','cancelled'].includes(i.stage) && !(i.sources||[]).some(a=>a.channel===c&&a.messageId===mid));
-    const el=ctx.openModal('关联已有事项',box('来源关联','选择要补充的事项','原话会出现在事项的来源记录中，原有负责人和期限保持不变。')+quote(s,c,m,false)+
+    const s=ctx.model.get(),leadObj=fromLeadId?s.discovery.leads.find(x=>x.id===fromLeadId&&x.owner===s.identity):null;
+    const srcIds=leadObj&&leadObj.sourceIds?.length?leadObj.sourceIds:[mid];
+    const msgs=srcIds.map(x=>message(s,c,x)).filter(Boolean);
+    const available=s.items.filter(i=>!['done','cancelled'].includes(i.stage) && !srcIds.every(x=>(i.sources||[]).some(a=>a.channel===c&&a.messageId===x)));
+    const el=ctx.openModal('关联已有事项',box('来源关联','选择要补充的事项','这 '+(msgs.length>1?msgs.length+' 条':'条')+'原话会出现在事项的来源记录中，原有负责人和期限保持不变。')+msgs.map(x=>quote(s,c,x,false)).join('')+
       (available.length?available.map(i=>'<button type="button" class="result-row" data-target="'+e(i.id)+'">'+icon('items',18)+'<span><b>'+e(i.title)+'</b><small>'+e(i.code)+' · '+e(i.status)+'</small></span>'+icon('chev',15)+'</button>').join(''):'<p class="empty-note">没有其他可关联的进行中事项。</p>')+footer(action('back','返回')));
-    bind(el,'back',()=>isSuggestion?suggest(ctx):fromLeadId?lead(ctx,fromLeadId):thread(ctx,c,mid));on(el,'[data-target]',b=>{const id=b.dataset.target;resultAction(ctx,isSuggestion?ctx.model.linkItem(id):ctx.model.attachSource(id,c,mid),'原话已关联。',()=>ctx.openItem(id));});
+    bind(el,'back',()=>isSuggestion?suggest(ctx):fromLeadId?lead(ctx,fromLeadId):thread(ctx,c,mid));
+    on(el,'[data-target]',b=>{
+      const id=b.dataset.target;
+      const res=isSuggestion?ctx.model.linkItem(id):fromLeadId?ctx.model.linkLead(fromLeadId,id):ctx.model.attachSource(id,c,mid);
+      resultAction(ctx,res,'原话已关联。',()=>ctx.openItem(id));
+    });
   }
   function members(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return;
@@ -3324,12 +3713,13 @@ window.LimuUI={icon,esc,av}
   function guide(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return tourHelp(ctx);
     const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','Router-Worker 跨部门协同空间','J3 系列交付与运营空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
-      '<div class="step-line"><i>1</i><div><b>统一 @Agent 建项与双速模式</b><p>在任意频道直接发送「@Agent 建项：…」，Router 会根据复杂度推荐轻量直达（Fast-Track）或里程碑契约（Milestone）。</p></div></div>'+
+      '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，个人私域 Worker 会静默观察多轮讨论，闲聊保持安静，捕捉到隐含约定才在私域浮现询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
       '<div class="step-line"><i>2</i><div><b>「我的工作台」私域脱敏拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对个人私域 Worker 剥离敏感信息后的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
-      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验权限隔离。</p></div></div>'+
+      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通自然聊天建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验权限隔离。</p></div></div>'+
       '<p class="demo-readout">所有数据保存在当前浏览器 localStorage，未连接外部服务器。</p>'+
-      footer(action('reset','重置工作区','subtle','reload')+action('start','进入 90 秒演练','primary','play')));
+      footer(action('reset','重置工作区','subtle','reload')+action('observe','体验静默观察建项','','eye')+action('start','进入 90 秒演练','primary','play')));
     bind(el,'start',()=>ctx.navigate('tour'));
+    bind(el,'observe',()=>ctx.navigate('channel','delivery'));
     bind(el,'reset',()=>{const n=ctx.openModal('重置工作区',box('重新开始','清除本工作区的演示操作？','J3 空间的消息、事项和日报会恢复为初始状态。独立演练的进度会保留。')+footer(action('back','保留当前进度')+action('confirm','确认重置','primary','reload')));bind(n,'back',()=>guide(ctx));bind(n,'confirm',()=>{ctx.closeModal();ctx.restoreDemo();});});
   }
   function search(ctx){
@@ -3362,11 +3752,23 @@ window.LimuUI={icon,esc,av}
     const s=ctx.model.get(),l=s.discovery.leads.find(x=>x.id===id&&x.owner===s.identity);
     if(!l){ctx.toast('当前身份没有这条个人线索。');return;}
     if(l.itemId){ctx.openItem(l.itemId);return;}
-    const m=message(s,l.channel,l.mid);
-    if(!m){ctx.toast('没有找到线索对应的消息。');return;}
-    const el=ctx.openModal('私人跟进建议',box('🔒 个人私域 Worker · 仅你可见',l.status==='ignored'?'这条建议已忽略':'这条讨论需要继续跟进吗？','你在已授权频道提到了要推进的工作。可以先关联已有事项，也可以建立一个新事项。')+quote(s,l.channel,m)+privacy('只有你能看到这条建议。建项后才会把目标和原话带入共享事项。')+
-      footer((l.status==='new'?action('ignore','这次忽略','subtle'):'')+action('link','关联已有事项','','link')+action('new','从这条原话建项','primary','plus')));
-    bindSources(ctx,el);bind(el,'ignore',()=>resultAction(ctx,ctx.model.ignoreLead(id),'已忽略本次建议。'));bind(el,'link',()=>link(ctx,l.channel,l.mid,false,l.id));bind(el,'new',()=>newFromThread(ctx,l.channel,l.mid,l));
+    const srcIds=l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid];
+    const msgs=srcIds.map(x=>message(s,l.channel,x)).filter(Boolean);
+    if(!msgs.length){ctx.toast('没有找到线索对应的消息。');return;}
+    const modeLabel=l.mode==='milestone'?'🏁 里程碑契约':'⚡ 轻量直达';
+    const nomName=l.nominated&&s.members[l.nominated]?s.members[l.nominated].name:'待确认';
+    const revName=l.reviewer&&s.members[l.reviewer]?s.members[l.reviewer].name:'待确认';
+    const planHtml='<div class="obs-modal-plan"><span class="sv-mode-pill '+(l.mode==='milestone'?'is-mile':'is-fast')+'">'+modeLabel+'</span><span>拟议负责人：<b>'+e(nomName)+'</b></span><span>拟议验收人：<b>'+e(revName)+'</b></span></div>'+(l.summary?'<p class="lead" style="margin-top:6px">'+e(l.summary)+'</p>':'');
+    const el=ctx.openModal('私人跟进建议',box('🔒 个人私域 Worker · 仅你可见',l.status==='ignored'?'这条建议已忽略':'要把「'+l.title+'」建项跟进吗？',l.reason||'你在已授权频道提到了要推进的工作。可以先关联已有事项，也可以建立一个新事项。')+msgs.map(x=>quote(s,l.channel,x)).join('')+planHtml+privacy('只有你能看到这条建议，不会污染公屏。点「忽略」后同类话题不再打扰；建项后才会带入共享事项。')+
+      footer((l.status==='new'?action('ignore','只是闲聊，忽略','subtle'):'')+action('link','关联已有事项','','link')+action('edit','调整后建项','','plus')+action('quick','一键建项','primary','check')));
+    bindSources(ctx,el);
+    bind(el,'ignore',()=>resultAction(ctx,ctx.model.ignoreLead(id),'已记为普通讨论，同类话题不再打扰。'));
+    bind(el,'link',()=>link(ctx,l.channel,l.mid,false,l.id));
+    bind(el,'edit',()=>newFromThread(ctx,l.channel,l.mid,l));
+    bind(el,'quick',()=>{
+      const r=ctx.model.createFromLead(id);
+      resultAction(ctx,r,r.mode==='fast'?'轻量事项已建立，已直接进入推进。':'里程碑事项已建立，等待负责人确认方案。',x=>{ctx.openItem(x.id,{tab:'overview'});ctx.onWorkspaceAction?.('create',x.id,x);});
+    });
   }
   window.LimuDialogs={tourHelp,suggest,create,thread,link,members,guide,search,importSource,lead,summon};
 })();
@@ -3412,14 +3814,84 @@ function roles(){const s=ctx.model.get(),d=draft(),m=getSource();const nomin=d.r
  const body=ctx.openModal('建项设置（模式与参与人）','<div class="modal-kicker">'+icon('users',15)+' @Agent 频道建项</div><h3 class="modal-h">选择协同模式与参与人</h3><p class="lead">Router 会根据内容推荐轻量直达或里程碑契约；你也可以在这里手动指定负责人、验收人与协办人。</p><form id="cx-roles"><label class="form-label">协同模式<select name="mode" class="field"><option value="auto"'+(curMode==='auto'?' selected':'')+'>Router 自动推荐</option><option value="fast"'+(curMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进入推进 → 验收）</option><option value="milestone"'+(curMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段推进 → 验收）</option></select></label><label class="form-label">交付负责人 / 邀请谁提出方案<select name="nominated" class="field">'+opts(nomin)+'</select></label><label class="form-label">拟邀请谁验收<select name="reviewer" class="field">'+opts(reviewer)+'</select></label><fieldset class="cx-people"><legend>协办人（选填）</legend>'+Object.values(s.members).map(x=>'<label><input name="coOwner" type="checkbox" value="'+esc(x.id)+'" '+(coSet.has(x.id)?'checked':'')+' '+(x.id===s.identity?'disabled':'')+'>'+esc(x.name)+'</label>').join('')+'</fieldset><div class="modal-actions"><button type="button" data-back class="button">取消</button><button class="button primary" type="submit">保存设置</button></div></form>');
  body.querySelector('[data-back]').onclick=ctx.closeModal;body.querySelector('form').onsubmit=ev=>{ev.preventDefault();const data=new FormData(ev.target);const n=data.get('nominated'),r=data.get('reviewer'),co=data.getAll('coOwner'),md=data.get('mode');d.roles={nominated:n,reviewer:r,coOwners:co,participants:[...new Set([s.identity,n,r,...co])],...(md!=='auto'?{mode:md}:{})};ctx.closeModal();drawQuote();ctx.toast('建项设置会随 @Agent 指令一起提交')};
 }
-function markup(){const d=draft(),s=ctx.model.get();return '<form id="compose" class="composer cx"><div class="cx-heading"><label for="msg"><i class="cx-beacon" aria-hidden="true"></i>频道发言</label><span id="cx-audience">'+esc(s.members[s.identity].name)+' · 频道内可见</span></div><div id="cx-context">'+roleButton()+'</div><textarea id="msg" aria-describedby="cx-audience" maxlength="1800" rows="1" aria-controls="pick" aria-expanded="false" placeholder="讨论进展、提出问题，或输入 @Agent 建项：…">'+esc(d.text)+'</textarea><div id="pick"></div><div class="compose-actions"><div class="compose-tools"><button type="button" class="icon-btn" data-act="import" title="转入外部讨论" aria-label="转入外部讨论">'+icon('plus',16)+'</button><button type="button" class="cx-at" data-cx="mention" aria-label="提及 @Agent 或同事">'+icon('at',15)+'<span>提及 @Agent</span></button><button type="button" class="icon-btn" data-cx="emoji" aria-label="插入表情">'+icon('smile',17)+'</button></div><button class="send-btn" type="submit">'+icon('send',14)+' 发送</button></div></form>'}
-function submit(){const t=txt(),d=draft();if(!t)return;const value=t.value.trim();if(!value){ctx.toast('请先输入消息');t.focus();return}
- const cfg={...(d.roles||{})};if(d.source)cfg.sourceIds=[d.source];const r=ctx.model.send(ctx.getState().channel,value,cfg);
+const quickScenarios={
+ delivery:[
+  {id:'del-drop',kind:'mile',label:'💬 试发：客户加测防震包装',text:'刚和华东客户通完电话，J317 首批发货前他们希望补一份防震包装跌落测试报告，最好周五中午前能先给个初稿。',replies:[
+   {actor:'zhou',delay:950,text:'跌落测试台架明天上午能排出来，我这边周四下午先出测试数据，质量部谭靖复核后周五中午前能给初稿。'},
+   {actor:'tan',delay:1700,text:'周四下午数据出来我直接排进复核窗口，确认合格就签发防震测试初稿。'}
+  ]},
+  {id:'del-pack',kind:'fast',label:'⚡ 试发：补英文装箱清单',text:'对了，客户报关同事顺口提了一句，下批 J323 出货需要补一份英文版装箱清单，明天下午三点前发过去就行。',replies:[
+   {actor:'huang',delay:950,text:'英文装箱单模板我这边有现成的，明天上午我按批次号填好，发你核对一眼就行。'}
+  ]},
+  {id:'del-chat',kind:'casual',label:'☕ 闲聊反例：约午饭（看Agent安静）',text:'大家这两天盯交付都辛苦啦，中午楼下新开了家面馆，一会儿要不要一起去吃？',replies:[
+   {actor:'zhou',delay:900,text:'可以啊，我把手头这组数据跑完，十二点楼下集合！'}
+  ]}
+ ],
+ engineering:[
+  {id:'eng-drift',kind:'mile',label:'💬 试发：排查电源接口温漂',text:'刚才老化箱同事反馈，J325 样机高温下电源接口有轻微温漂，麻烦周五评审前排查定位并补份测试验证记录。',replies:[
+   {actor:'zhou',delay:950,text:'我下午先上示波器抓一下高温波形，周四下午出定位结论和测试验证记录。'},
+   {actor:'tan',delay:1650,text:'记录补齐后我周五评审前一起复核，确认门禁风险清零。'}
+  ]},
+  {id:'eng-log',kind:'fast',label:'⚡ 试发：整理联调抓包日志',text:'客户那边想看一眼上次 J311 握手失败的抓包日志，明天中午前能整理打包发我吗？',replies:[
+   {actor:'zhou',delay:950,text:'日志都在测试机里，我明天上午脱敏导出打包发你。'}
+  ]},
+  {id:'eng-chat',kind:'casual',label:'☕ 闲聊反例：拼咖啡（看Agent安静）',text:'实验室今天空调开得好足，下午有人一起拼咖啡提提神吗？',replies:[
+   {actor:'zhou',delay:900,text:'算我一杯热美式，谢谢！'}
+  ]}
+ ],
+ finance:[
+  {id:'fin-inv',kind:'fast',label:'💬 试发：核对华南开票差异',text:'刚财务对数发现华南批次发票税额和台账差了 1.2 万，麻烦明天下午前一起核实一下口径差异。',replies:[
+   {actor:'huang',delay:950,text:'我明天上午把 ERP 发票明细拉出来，核对完差异原因发你确认。'}
+  ]},
+  {id:'fin-scan',kind:'fast',label:'⚡ 试发：补传签收单扫描件',text:'J323 首批的纸质签收单客户已经盖章寄回来了，周四下班前我扫描归档补进台账。',replies:[
+   {actor:'huang',delay:950,text:'太好了，扫描件补进台账后我来复核回执编号。'}
+  ]},
+  {id:'fin-chat',kind:'casual',label:'☕ 闲聊反例：道辛苦（看Agent安静）',text:'月底对账这两天大家眼睛都看花了，今晚记得早点下班休息呀～',replies:[
+   {actor:'huang',delay:900,text:'同辛苦，今晚一定准点撤！'}
+  ]}
+ ],
+ hradmin:[
+  {id:'hr-seat',kind:'fast',label:'💬 试发：补办新同事工位门禁',text:'下周一新入职两位嵌入式研发，麻烦明天下午前提前把工位和实验室门禁卡办好。',replies:[
+   {actor:'yang',delay:950,text:'收到，工位我明天上午排好，门禁权限单我一并提给张茂复核。'}
+  ]},
+  {id:'hr-perf',kind:'fast',label:'⚡ 试发：汇总外部免责案例',text:'下周绩效打分前，需要把本季度外部依赖阻塞免责的案例清单整理出来给张茂复核。',replies:[
+   {actor:'zhang',delay:950,text:'整理完发我复核即可，刚好可以作为这次客观成效举证的附件。'}
+  ]},
+  {id:'hr-chat',kind:'casual',label:'☕ 闲聊反例：聊咖啡豆（看Agent安静）',text:'这周茶水间换的新咖啡豆挺香的，大家今天尝了吗？',replies:[
+   {actor:'yang',delay:900,text:'尝了！比上次那批顺口多了。'}
+  ]}
+ ]
+};
+const triedPresets=new Set();
+function scenariosFor(cid){return quickScenarios[cid]||quickScenarios.delivery}
+function presetsMarkup(s,cid){
+ const list=scenariosFor(cid);
+ const watching=s.discovery?.enabled?.[s.identity]?.[cid]!==false;
+ return '<div class="cx-presets" aria-label="快捷自然聊演示话术"><span class="cx-presets-label">'+icon('eye',12)+' 试试自然聊（不用 @Agent）</span><div class="cx-presets-list">'+list.map(p=>'<button type="button" class="cx-preset is-'+p.kind+(triedPresets.has(p.id)?' is-tried':'')+'" data-cx-preset="'+esc(p.id)+'" title="'+esc(p.text)+'">'+esc(p.label)+(triedPresets.has(p.id)?' <i>✓</i>':'')+'</button>').join('')+'</div>'+(!watching?'<span class="cx-presets-paused">线索发现已暂停</span>':'')+'</div>';
+}
+function markup(){const d=draft(),s=ctx.model.get(),cid=ctx.getState().channel;return '<form id="compose" class="composer cx"><div class="cx-heading"><label for="msg"><i class="cx-beacon" aria-hidden="true"></i>频道发言</label><span id="cx-audience">'+esc(s.members[s.identity].name)+' · 频道内可见</span></div>'+presetsMarkup(s,cid)+'<div id="cx-context">'+roleButton()+'</div><textarea id="msg" aria-describedby="cx-audience" maxlength="1800" rows="1" aria-controls="pick" aria-expanded="false" placeholder="像平时一样自然聊天（无需 @Agent），或输入 @Agent 建项：…">'+esc(d.text)+'</textarea><div id="pick"></div><div class="compose-actions"><div class="compose-tools"><button type="button" class="icon-btn" data-act="import" title="转入外部讨论" aria-label="转入外部讨论">'+icon('plus',16)+'</button><button type="button" class="cx-at" data-cx="mention" aria-label="提及 @Agent 或同事">'+icon('at',15)+'<span>提及 @Agent</span></button><button type="button" class="icon-btn" data-cx="emoji" aria-label="插入表情">'+icon('smile',17)+'</button></div><button class="send-btn" type="submit">'+icon('send',14)+' 发送</button></div></form>'}
+function dispatchMessage(value,cfg,preset){
+ if(!isAgent(value)&&typeof ctx.sendChannelMessage==='function'){
+  const ok=ctx.sendChannelMessage(value,cfg,preset);
+  if(ok!==false){drafts.delete(key());mode='';tokenStart=null;}
+  return;
+ }
+ const r=ctx.model.send(ctx.getState().channel,value,cfg);
  if(!r.ok){ctx.toast(r.error);return}
  drafts.delete(key());mode='';tokenStart=null;ctx.afterSend(r);
  if(r.itemId){ctx.toast(r.existing?'这条工作已建项，已定位原频道回执':(r.mode==='fast'?'轻量直达事项已建立，已直接进入推进':'里程碑事项已建立，@Agent 回执已发到频道'));if(!r.existing)ctx.onWorkspaceAction?.('create',r.itemId,r);}
  else if(r.leadId)ctx.toast('个人私域 Worker 捕获一条私人跟进线索');
  else if(isAgent(value))ctx.toast('已发送 @Agent 提及。需要建项时，可明确写“建项：…”。');
+}
+function submit(){const t=txt(),d=draft();if(!t)return;const value=t.value.trim();if(!value){ctx.toast('请先输入消息');t.focus();return}
+ const cfg={...(d.roles||{})};if(d.source)cfg.sourceIds=[d.source];
+ dispatchMessage(value,cfg,null);
+}
+function sendPreset(presetId){
+ const p=scenariosFor(ctx.getState().channel).find(x=>x.id===presetId);
+ if(!p)return;
+ triedPresets.add(p.id);
+ dispatchMessage(p.text,{},p);
 }
 function release(){cueObserver?.disconnect();cueObserver=null}
 function introduce(form,t){
@@ -3434,14 +3906,14 @@ function introduce(form,t){
  cueObserver.observe(form);
 }
 function mount(context){ctx=context;const k=key();if(k!==activeKey){mode='';tokenStart=null;activeKey=k}const t=txt();if(!t)return;drawMenu();const form=t.closest('form');introduce(form,t);
- form.addEventListener('submit',e=>{e.preventDefault();submit()});form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-cx-pick')){pick(Number(b.dataset.cxPick));return}switch(b.dataset.cx){case'mention':case'emoji':openPicker(b.dataset.cx);break;case'unquote':draft().source=null;drawQuote();t.focus();break;case'roles':hide();roles();break}});
+ form.addEventListener('submit',e=>{e.preventDefault();submit()});form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-cx-pick')){pick(Number(b.dataset.cxPick));return}if(b.dataset.cxPreset){sendPreset(b.dataset.cxPreset);return}switch(b.dataset.cx){case'mention':case'emoji':openPicker(b.dataset.cx);break;case'unquote':draft().source=null;drawQuote();t.focus();break;case'roles':hide();roles();break}});
  form.addEventListener('focusout',e=>{if(e.relatedTarget&&!form.contains(e.relatedTarget))hide()});
  t.addEventListener('input',()=>{draft().text=t.value;drawQuote();const pre=t.value.slice(0,t.selectionStart);if(/[@＠]$/.test(pre)){openPicker('mention',true)}else if(mode==='mention')hide()});
  t.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;if(mode){if(['ArrowDown','ArrowUp','Tab','Escape','Enter'].includes(e.key)){if(e.key==='Tab'&&e.shiftKey){hide();return}e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowUp'){const n=options().length;cursor=(cursor+(e.key==='ArrowDown'?1:-1)+n)%n;drawMenu()}else if(e.key==='Escape')hide();else pick(cursor);return}}
  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
 }
 function setup(context){ctx=context}
-window.LimuComposer={setup,mount,markup,quote,release,reset(){drafts.clear();mode='';tokenStart=null;activeKey=''}};
+window.LimuComposer={setup,mount,markup,quote,release,getScenarios:scenariosFor,reset(){drafts.clear();triedPresets.clear();mode='';tokenStart=null;activeKey=''}};
 })();
 </script><script>
 /* Daily reports snapshot only shared item data. The sandbox API never touches the main archive. */
@@ -4964,7 +5436,7 @@ host.LimuFilmWorld=Object.freeze({mount});
  const roles=[
   ['users','人类同事','商量约定，亲手拍板','在频道里自由讨论与协商。交付人确认能做到什么、什么时候交；所有公开发言与最终验收始终由人拍板，AI 绝不越权承诺。','people','👥 决策主体'],
   ['items','事项域 Worker','盯住缺口、门禁与实测核验','通过统一 @Agent 建项后自动激活。按双速模式跟进：轻量事直达推进，复杂交付走里程碑门禁；遇阻精准找对人，实测通过才解除。','item','👥 事项域 · 仅参与人可见'],
-  ['spark','个人私域 Worker','自动脱敏，替我拟好有依据的草稿','仅读取本人已授权的私聊与留痕，自动划掉客户休假或预算等敏感句，只把可公开的事实写成草稿，待我在「我的工作台」核对拍板。','personal','🔒 个人私域 · 仅你可见'],
+  ['spark','个人私域 Worker','静默观察聊天、自动脱敏拟稿','在已授权频道静默观察多轮讨论，普通闲聊保持安静，捕捉到隐含约定才私下问你是否建项；遇阻时自动划掉预算或休假等敏感句拟好草稿，始终由你拍板。','personal','🔒 个人私域 · 仅你可见'],
   ['layers','空间汇总 Worker','只看共享元数据，提前暴露风险','绝不触达任何个人私聊与未发草稿。每天汇总变化、滞留阻塞、例外对账与交检验收排期冲突，让团队一眼看清哪里需要介入。','space','📊 空间汇总域 · 仅共享元数据']
  ];
  const handoffArt=`<svg class="hm-handoff-art" viewBox="0 0 216 112" fill="none" aria-hidden="true" focusable="false">
@@ -4980,13 +5452,13 @@ host.LimuFilmWorld=Object.freeze({mount});
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
     <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
-    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">Router-Worker 架构</button><button type="button" class="hm-navlink" data-page="space">J3 跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
+    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">Router-Worker 架构</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">J3 跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
    </div></header>
    <div class="hm-wrap">
     <section class="hm-hero" aria-labelledby="hm-title">
       <div class="hm-intro"><div class="hm-eyebrow"><span class="hm-eyemark" aria-hidden="true"></span>Agentic 企业协同空间 · 单入口 @Agent</div>
        <h1 id="hm-title" tabindex="-1"><span>和 Agent 一起，</span><span>把说好的事<span class="hm-title-mark">做完<svg aria-hidden="true" viewBox="0 0 112 12" preserveAspectRatio="none"><path d="M4 8Q44 2 107 5" fill="none" stroke="#54eb9b" stroke-width="6.5" stroke-linecap="round"/></svg></span>。</span></h1>
-      </div><p class="hm-deck">一个 <code>@Agent</code> 入口，底层按数据域严格隔离执行。<br>看故事 → 90 秒亲手试 → 进 J3 跨部门工作台体验完整闭环。</p>
+      </div><p class="hm-deck">不用刻意 <code>@Agent</code>，平时自然聊天也能被静默兜住；遇阻自动脱敏拟稿，底层按数据域严格隔离。<br>看故事 → 90 秒亲手试 → 进频道体验自然聊天静默建项。</p>
     </section>
     <section class="hm-story" id="hm-story" aria-labelledby="hm-story-title">
      <h2 id="hm-story-title" class="hm-sr" tabindex="-1">演示短片《周五验收之前》</h2>
@@ -4997,11 +5469,12 @@ host.LimuFilmWorld=Object.freeze({mount});
          <i>→</i>
          <span class="hm-fstep is-next"><b>2</b> 90 秒亲手试脱敏与拍板</span>
          <i>→</i>
-         <span class="hm-fstep"><b>3</b> 进 J3 跨部门工作台</span>
+         <span class="hm-fstep"><b>3</b> 进频道体验自然聊天静默建项</span>
        </div>
        <div class="hm-funnel-actions">
          <button type="button" class="hm-cta-primary" data-page="tour">亲手试一遍（90 秒交互演练） ${arrow(false)}</button>
-         <button type="button" class="hm-cta-secondary" data-page="space">直接进入 J3 跨部门工作台 ${arrow(true)}</button>
+         <button type="button" class="hm-cta-mint" data-page="channel" data-chan="delivery">${icon('eye',15)} 体验「自然聊天 → 静默建项」</button>
+         <button type="button" class="hm-cta-secondary" data-page="space">进入 J3 工作台 ${arrow(true)}</button>
        </div>
      </div>
     </section>
@@ -5012,7 +5485,7 @@ host.LimuFilmWorld=Object.freeze({mount});
      </div>${handoffArt}</div>
      <ul class="hm-rolelist" role="list">${roles.map(([ic,title,action,text,k,scope])=>`<li class="hm-role hm-role-${k}"><h3><i aria-hidden="true">${icon(ic,20)}</i>${title}<span class="hm-scope-tag">${scope}</span></h3><div class="hm-role-copy"><strong>${action}</strong><p>${text}</p></div></li>`).join('')}</ul>
     </section>
-    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入 J3 跨部门工作台 ${arrow(true)}</button></div></footer>
+    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入 J3 跨部门工作台 ${arrow(true)}</button></div></footer>
    </div></div>`;
   // Old Base64 MP3 narration stripped (it referenced legacy 3-Agent naming); runs cleanly as silent subtitled film.
   const story=host.LimuHomeStory.mount(main.querySelector('[data-home-story-host]'),{audioSrc:''});
@@ -5104,14 +5577,86 @@ function navigate(next,id){const viaHome=page==='home'||next==='home';if(!pages[
 window.addEventListener('popstate',()=>{page=entryPage;channel='delivery';readHash();closeModal();filter='all';refresh();openLinkedItem()});
 function guided(){return page==='tour'||page==='solo'}
 function members(){if(guided())return;window.LimuDialogs.members(ctx)}
-function useIdentity(id){if(guided())return;const r=M.setIdentity(id);if(!r.ok)return toast(r.error);closeModal();refresh();toast('当前演示身份为 '+M.get().members[id].name+'（'+M.get().members[id].role+'）')}
+function useIdentity(id){if(guided())return;clearObsTimers();const r=M.setIdentity(id);if(!r.ok)return toast(r.error);closeModal();refresh();toast('当前演示身份为 '+M.get().members[id].name+'（'+M.get().members[id].role+'）')}
 function switchIdentity(id){if(typeof id==='string'&&M.get().members[id])useIdentity(id);else members()}
 function openSuggest(){window.LimuDialogs.suggest(ctx)}
 function createFromSuggestion(){return window.LimuDialogs.create(ctx)}
 function openThread(mid){window.LimuDialogs.thread(ctx,channel,mid)}
 function openItem(id,options){setMenu(false);window.LimuViews.item(id,ctx,options)}
 function openSource(cid,mid){navigate('channel',cid);requestAnimationFrame(()=>{const el=[...main.querySelectorAll('[data-mid]')].find(e=>e.dataset.mid===mid);if(el){el.scrollIntoView({block:'nearest'});el.classList.add('source-flash');el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}else toast('未找到对应原话')})}
-function restoreDemo(){while(npcTimers.length)clearTimeout(npcTimers.pop());M.reset();window.LimuSpace.reset();window.LimuComposer.reset();navigate('space');toast('已恢复 J3 工作区初始状态，独立演练进度保留')}
+const obsTimers=[];
+let observingChannel=null;
+function clearObsTimers(){while(obsTimers.length)clearTimeout(obsTimers.pop());observingChannel=null;}
+function scrollFeedBottom(){const f=document.getElementById('feed');if(f)f.scrollTop=f.scrollHeight;}
+function restoreDemo(){while(npcTimers.length)clearTimeout(npcTimers.pop());clearObsTimers();M.reset();window.LimuSpace.reset();window.LimuComposer.reset();navigate('space');toast('已恢复 J3 工作区初始状态，独立演练进度保留')}
+
+function inferFreeformReplies(s,cid,value){
+  const me=s.identity;
+  const chPeer={delivery:['zhou','tan','shen'],engineering:['zhou','tan','shen'],finance:['huang','shen'],hradmin:['yang','zhang','shen']}[cid]||['zhou','shen'];
+  const pickPeer=(exclude=[])=>chPeer.find(id=>id!==me&&!exclude.includes(id)&&s.members[id])||Object.keys(s.members).find(id=>id!==me&&!exclude.includes(id));
+  const mentioned=Object.keys(s.members).find(id=>id!==me&&value.includes(s.members[id].name));
+  const peer=mentioned||pickPeer();
+  if(!peer)return [];
+  const casual=/辛苦|面馆|吃饭|午饭|晚饭|聚餐|咖啡|奶茶|空调|茶水间|豆子|下班|早点休息|周末|天气|加油|哈哈|一起去吃/.test(value);
+  const work=/交付|跟进|提交|验收|交检|排期|整理|准备|修复|排查|抓包|复核|补|报告|清单|方案|核对|核实|确认|评审|测试|汇总|开票|签收|门禁|工位|扫描|发货|装箱/.test(value);
+  if(casual&&!work)return [{actor:peer,delay:900,text:'哈哈好的，一会儿见～'}];
+  if(work)return [{actor:peer,delay:950,text:'收到，我这边把排期和材料梳理一下，按约定时间同步给你复核。'}];
+  return [];
+}
+
+function sendChannelMessage(value,cfg={},preset=null){
+  const targetChan=channel,s=M.get(),me=s.identity,canWatch=watching(s);
+  clearObsTimers();
+  const r=M.send(targetChan,value,Object.assign({},cfg,{deferObserve:canWatch}));
+  if(!r.ok){toast(r.error);return false;}
+  filter='all';
+  if(r.itemId){
+    ctx.afterSend(r);
+    toast(r.existing?'这条工作已建项，已定位原频道回执':(r.mode==='fast'?'轻量直达事项已建立，已直接进入推进':'里程碑事项已建立，@Agent 回执已发到频道'));
+    if(!r.existing)onWorkspaceAction('create',r.itemId,r);
+    return true;
+  }
+  const plannedReplies=[];
+  if(npcAuto&&!guided()&&M.asWorkspaceNpc){
+    const rawReplies=preset?.replies?preset.replies:inferFreeformReplies(s,targetChan,value);
+    const chFallback={delivery:['zhou','tan','huang','shen'],engineering:['zhou','tan','shen'],finance:['huang','shen'],hradmin:['yang','zhang','shen']}[targetChan]||Object.keys(s.members);
+    const used=[me];
+    for(const rep of rawReplies){
+      let actor=rep.actor;
+      if(!actor||actor===me||!s.members[actor]){
+        actor=chFallback.find(id=>!used.includes(id)&&s.members[id]);
+      }
+      if(actor&&s.members[actor]){used.push(actor);plannedReplies.push({actor,delay:rep.delay||950,text:rep.text});}
+    }
+  }
+  if(canWatch)observingChannel=targetChan;
+  refresh();scrollFeedBottom();
+  document.getElementById('msg')?.focus({preventScroll:true});
+  let maxDelay=0;
+  for(const rep of plannedReplies){
+    maxDelay=Math.max(maxDelay,rep.delay);
+    const t=setTimeout(()=>{
+      if(!npcAuto||M.get().identity!==me)return;
+      const npc=M.asWorkspaceNpc(rep.actor);
+      if(!npc)return;
+      const res=npc.send(targetChan,rep.text,{deferObserve:true});
+      if(res?.ok){refresh();if(page==='channel'&&channel===targetChan)scrollFeedBottom();}
+    },rep.delay);
+    obsTimers.push(t);
+  }
+  if(canWatch){
+    const doneDelay=plannedReplies.length?maxDelay+480:620;
+    const t=setTimeout(()=>{
+      observingChannel=null;
+      if(M.get().identity!==me)return;
+      M.observeChannel(targetChan);
+      refresh();
+      if(page==='channel'&&channel===targetChan)scrollFeedBottom();
+    },doneDelay);
+    obsTimers.push(t);
+  }
+  return true;
+}
 
 function onWorkspaceAction(act,itemId){
   if(!npcAuto||guided()||!M.asWorkspaceNpc)return;
@@ -5137,8 +5682,14 @@ function onWorkspaceAction(act,itemId){
       if(!cur||cur.stage!=='draft')return null;
       return npc.propose(itemId,cur.kind==='release'
         ? {betaDue:'2026-12-04',finalDue:'2026-12-09',slot:'下午',note:'M1 周五先发工程验证批次供客户测功能；M2 完成 5 天温筛与 J 检后下周三正式放行。'}
-        : {name:cur.title,due:'2026-12-04',slot:'下午',note:'按约定范围整理交付物并提交验收。'});
+        : {name:cur.title,due:'2026-12-04',slot:'下午',note:'按讨论约定整理交付物，完成后提交复核验收。'});
     },nomName+'已自动提出交付方案，等你确认');
+  } else if((act==='create-main'||act==='create')&&i.stage==='active'&&i.mode==='fast'&&i.owner&&i.owner!==me){
+    const own=i.owner,ownName=s.members[own].name;
+    schedule(own,1250,(npc,cur)=>{
+      if(!cur||cur.stage!=='active')return null;
+      return npc.commentItem(itemId,'收到轻量直达事项，我已按约定开始准备，完成后直接提请验收。');
+    },ownName+'已自动收到轻量事项并开工');
   } else if(act==='handoff'&&i.blocker?.phase==='verify'&&i.blocker.verifier&&i.blocker.verifier!==me){
     const ver=i.blocker.verifier,verName=s.members[ver].name;
     schedule(ver,1450,(npc,cur)=>{
@@ -5163,11 +5714,11 @@ function onWorkspaceAction(act,itemId){
   }
 }
 
-const ctx={main,model:M,icon,esc,av,toast,refresh,navigate,openItem,openSource,openModal,closeModal,switchIdentity,useIdentity,createFromSuggestion,openSuggest,openThread,openMembers:members,restoreDemo,tourPromo,onWorkspaceAction,isNpcAuto:()=>npcAuto,afterSend:r=>{filter='all';refresh();const f=document.getElementById('feed');if(f){f.scrollTop=f.scrollHeight;if(r?.existing&&r.receiptId){const prior=[...f.querySelectorAll('[data-mid]')].find(el=>el.dataset.mid===r.receiptId);prior?.scrollIntoView({block:'nearest'});prior?.classList.add('source-flash')}}document.getElementById('msg')?.focus({preventScroll:true})},getState:()=>({channel,page})};
-function tourPromo(){return '<button class="tour-promo" data-page="personal"><span class="tour-promo-mark">'+icon('spark',22)+'</span><span class="tour-promo-copy"><b>J311 样机固件已到、J317 等你建项，还有 260 万确收待核实</b><small>打开「我的工作台」，体验个人私域自动脱敏（剥离 20% 预算机密）+ 阻塞双按钮一键转交核验。</small></span><span class="tour-promo-cta">'+icon('arrow',14)+' 打开我的工作台</span></button>'}
+const ctx={main,model:M,icon,esc,av,toast,refresh,navigate,openItem,openSource,openModal,closeModal,switchIdentity,useIdentity,createFromSuggestion,openSuggest,openThread,openMembers:members,restoreDemo,tourPromo,onWorkspaceAction,sendChannelMessage,isNpcAuto:()=>npcAuto,afterSend:r=>{filter='all';refresh();const f=document.getElementById('feed');if(f){f.scrollTop=f.scrollHeight;if(r?.existing&&r.receiptId){const prior=[...f.querySelectorAll('[data-mid]')].find(el=>el.dataset.mid===r.receiptId);prior?.scrollIntoView({block:'nearest'});prior?.classList.add('source-flash')}}document.getElementById('msg')?.focus({preventScroll:true})},getState:()=>({channel,page})};
+function tourPromo(){return '<div class="tour-promo tour-promo-bar"><span class="tour-promo-mark">'+icon('spark',22)+'</span><span class="tour-promo-copy"><b>两种核心体验：自然聊天静默建项 + 私域脱敏拍板</b><small>去 #项目交付与交检 体验「不用 @Agent，聊着聊着被兜住（闲聊不打扰）」，或在「我的工作台」体验脱敏草稿与阻塞核验。</small></span><span class="tour-promo-btns"><button type="button" class="tour-promo-cta is-alt" data-page="channel" data-chan="delivery">'+icon('eye',14)+' 体验静默建项</button><button type="button" class="tour-promo-cta" data-page="personal">'+icon('arrow',14)+' 我的工作台</button></span></div>'}
 function tourSide(){return '<button class="brand" data-page="space" aria-label="离开演练，进入 J3 跨部门工作台"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" alt=""><span class="brand-lockup"><strong>序间</strong><small><b>LIMU</b> 旗下产品</small></span></button>'+
 '<div class="workspace-selector"><span class="team-icon">'+icon('compass',20)+'</span><span><b>90 秒交互演练</b><small>独立沙盒空间</small></span></div>'+
-'<nav aria-label="演练导航"><div class="nav-group"><div class="navcaption">Step 2 · 亲手试一遍</div><button class="navlink '+(page==='tour'?'active':'')+'" '+(page==='tour'?'aria-current="page"':'')+' data-page="tour">'+icon('panel',17)+'双视角脱敏演练</button><button class="navlink '+(page==='solo'?'active':'')+'" '+(page==='solo'?'aria-current="page"':'')+' data-page="solo">'+icon('message',17)+'从频道建项走一遍</button><button class="navlink" data-act="tour-help">'+icon('help',17)+'演练说明</button></div><div class="nav-group"><div class="navcaption">Step 3 · 进工作台</div><button class="navlink" data-page="space">'+icon('home',17)+'进入 J3 跨部门工作台</button></div></nav>'+
+'<nav aria-label="演练导航"><div class="nav-group"><div class="navcaption">Step 2 · 亲手试一遍</div><button class="navlink '+(page==='tour'?'active':'')+'" '+(page==='tour'?'aria-current="page"':'')+' data-page="tour">'+icon('panel',17)+'双视角脱敏演练</button><button class="navlink '+(page==='solo'?'active':'')+'" '+(page==='solo'?'aria-current="page"':'')+' data-page="solo">'+icon('message',17)+'从频道建项走一遍</button><button class="navlink" data-act="tour-help">'+icon('help',17)+'演练说明</button></div><div class="nav-group"><div class="navcaption">Step 3 · 进工作台</div><button class="navlink" data-page="channel" data-chan="delivery">'+icon('eye',17)+'自然聊天静默建项</button><button class="navlink" data-page="space">'+icon('home',17)+'进入 J3 跨部门工作台</button></div></nav>'+
 '<div class="sidebar-bottom"><div class="demo-flag"><i class="status-led"></i> 演练进度独立保存</div><div class="who" data-tour-identity="shen">'+av('shen',35)+'<span><b>沈悦</b><small>对接人 · 演练身份</small></span></div></div>'}
 function tourTop(){return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('compass',16)+'<span class="limu-crumb">LIMU<span class="mobile-product"> 序间</span></span><i>/</i><b>90 秒交互演练</b></div><div class="top-tools"><span class="shortcut" data-tour-identity="shen">'+av('shen',22)+' 沈悦 · 对接人</span><button class="help-trigger quick-tour" data-page="space" aria-label="进入 J3 跨部门工作台">'+icon('home',14)+'<span>进入 J3 工作台</span></button></div>'}
 function sideHtml(s){if(guided())return tourSide();const me=s.members[s.identity],badgeN=actionBadgeCount(s);return '<button class="brand" data-page="home" aria-label="返回序间产品首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" alt=""><span class="brand-lockup"><strong>序间</strong><small><b>LIMU</b> 旗下产品</small></span></button>'+
@@ -5176,22 +5727,85 @@ function sideHtml(s){if(guided())return tourSide();const me=s.members[s.identity
 '<div class="nav-group"><div class="navcaption">业务频道</div>'+s.channels.map(c=>'<button data-page="channel" data-chan="'+c.id+'" class="navlink '+(page==='channel'&&channel===c.id?'active':'')+'" '+(page==='channel'&&channel===c.id?'aria-current="page"':'')+'>'+icon('hash',17)+esc(c.name)+'</button>').join('')+'</div></nav>'+
 '<div class="sidebar-bottom"><button class="npc-switch '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="开启后队友会自动协同回应；关闭后可切换 6 位成员体验私域隔离"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>🤖 队友自动响应：'+(npcAuto?'开启':'关闭')+'</span></button><button class="navlink tour-nav" data-page="tour">'+icon('play',17)+'90 秒交互演练</button><button class="demo-flag demo-tools" data-act="guide" title="查看使用说明或重置工作区"><i class="status-led"></i> 使用说明 · 重置</button><button class="who" data-act="members" title="切换 6 位跨部门成员身份">'+av(me.id,35)+'<span><b>'+esc(me.name)+'</b><small>'+esc(me.role)+' · 切换视角</small></span>'+icon('chevs',16)+'</button></div>'}
 function topHtml(s){if(guided())return tourTop();return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('panel',16)+'<span class="limu-crumb">LIMU<span class="mobile-product"> 序间</span></span><i>/</i><button data-page="space" class="crumb-home">J3 交付与运营</button><i>/</i>'+(page==='channel'?'<span>业务频道</span><i>/</i>':'')+'<b>'+esc(page==='channel'?ch(s).name:pages[page])+'</b></div><div class="top-tools"><button class="npc-top-pill '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="点击切换队友自动响应开关"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>队友自动响应：'+(npcAuto?'开':'关')+'</span></button><button class="search-trigger" data-act="search" aria-label="搜索工作空间">'+icon('search',15)+'<span>搜索</span><kbd class="key">⌘K</kbd></button><button class="help-trigger quick-tour" data-page="tour" aria-label="90 秒交互演练">'+icon('play',14)+'<span>90秒演练</span></button></div>'}
-function hero(s){const c=ch(s),memberCount=Object.keys(s.members).length;return '<section class="channel-hero"><img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTQ4IiBmaWxsPSJub25lIj4KIDx0aXRsZT7popHpgZPph4znmoTkuqTmjqXotYTmlpk8L3RpdGxlPgogPGRlZnM+CiAgPHBhdHRlcm4gaWQ9ImxpbmVzIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtLTEgMSAyLTJtLTIgNiA2LTZtLTIgNiAyLTIiIHN0cm9rZT0iI2NiYzNkYSIgc3Ryb2tlLXdpZHRoPSIuNzUiLz48L3BhdHRlcm4+CiA8L2RlZnM+CiA8IS0tIFR3byBtZXNzYWdlcyBtZWV0IGF0IHRoZSBzYW1lIHNoZWFmIG9mIHBhcGVyLiAtLT4KIDxnIHN0cm9rZT0iIzIzMjMyMSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0ibTcxIDEwMCA4OC0yMyA5OSAyNy05NCAzMnoiIGZpbGw9InVybCgjbGluZXMpIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJtODAgOTIgMTE0LTMxIDQzIDM3LTExMCAzMy01Mi0zNHoiIGZpbGw9IiNlZGU0ZmYiLz4KICA8cGF0aCBkPSJtNzUgOTMgMTA4LTMyIDUxIDMyLTEwOSAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzUgOTIgNTIgMzIgMTA4LTMyIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cGF0aCBkPSJtNzQgODUgMTA4LTMxIDUyIDMyLTEwOCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzggODAgMTAyLTI5IDUyIDI5LTEwNCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtODYgNzYgNTQtNTYgODEgMjkgMTEgMzMtMTA1IDI4eiIgZmlsbD0iI2JhOTZmZiIvPgogIDxwYXRoIGQ9Ik0xMDUgNzZjMTUtNiAyMC0xOSAzMC0zNWwxMC0xNyA3MCAyM2MyIDE0IDExIDI1IDE3IDMybC05OCAyOGMtOC0xMy0xNi0yNC0yOS0zMVoiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtMTQyIDM4IDM1IDExbS00MS00IDQ1IDE0bS01MC02IDIzIDciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Im0xMzcgNzIgOC0zIDggOS04IDJ6IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0iI2FjZmZkMCIvPgogIDxwYXRoIGQ9Im0xNDAgNzEgNCAyIDItNyIgc3Ryb2tlPSIjMDg3MDQ5IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Im0xNTQgNzMgMjktOW0tMjYgMTMgMTctNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8cGF0aCBkPSJtMTU5IDIzIDUtN2MzLTUgMTEgMCA4IDVsLTkgMTRjLTIgNC04IDItNi0ybDYtOSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KICA8cGF0aCBkPSJNMzkgNDhjMC02IDQtMTAgMTEtMTBoMjRjNiAwIDEwIDQgOSAxMGwtMSAxMWMwIDUtNCA4LTkgOEg1OWwtMTEgOSAxLTEwYy03IDAtMTEtMy0xMS05WiIgZmlsbD0iI2ZmZiIvPgogIDxnIGZpbGw9IiMyNjI2MjQiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNTEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNjEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSI1MyIgcj0iMi4xIi8+PC9nPgogIDxwYXRoIGQ9Ik0yNDcgNDRjMTEtOCAxOS02IDIyIDEgMyA3LTIgMTUtOSAxN20tMi03LTIgOCA4IDEiIHN0cm9rZS13aWR0aD0iMS43Ii8+CiAgPHBhdGggZD0ibTIzMSAyNSAzLTggMiA4IDcgMi03IDItMiA3LTItNy03LTJ6IiBmaWxsPSIjZDVmZmU3IiBzdHJva2U9IiMyMTgzNTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><div class="hero-copy"><div class="eyebrow">'+(channelEnglish[channel]||'TEAM CHANNEL')+'</div><h1><span>#</span>'+esc(c.name)+'</h1><p>'+esc(c.description)+'</p><div class="hero-meta"><button data-act="members"><span class="avatar-stack">'+Object.keys(s.members).map(id=>av(id,19)).join('')+'</span>'+memberCount+' 位成员</button><span class="sep"></span><button class="agent-on" data-act="discovery" title="设置个人私域 Worker 对本频道的线索捕获"><i class="status-led '+(watching(s)?'':'off')+'"></i>线索发现 '+(watching(s)?'已开启':'已暂停')+'</button><button class="mobile-hint" data-act="'+(leads(s).length?'latest':showCue(s)?'suggest':'personal')+'">'+icon('spark',12)+(cueCount(s)?'查看建项线索':'我的工作台')+'</button></div></div></section>'}
+function hero(s){const c=ch(s),memberCount=Object.keys(s.members).length;return '<section class="channel-hero"><img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTQ4IiBmaWxsPSJub25lIj4KIDx0aXRsZT7popHpgZPph4znmoTkuqTmjqXotYTmlpk8L3RpdGxlPgogPGRlZnM+CiAgPHBhdHRlcm4gaWQ9ImxpbmVzIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtLTEgMSAyLTJtLTIgNiA2LTZtLTIgNiAyLTIiIHN0cm9rZT0iI2NiYzNkYSIgc3Ryb2tlLXdpZHRoPSIuNzUiLz48L3BhdHRlcm4+CiA8L2RlZnM+CiA8IS0tIFR3byBtZXNzYWdlcyBtZWV0IGF0IHRoZSBzYW1lIHNoZWFmIG9mIHBhcGVyLiAtLT4KIDxnIHN0cm9rZT0iIzIzMjMyMSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0ibTcxIDEwMCA4OC0yMyA5OSAyNy05NCAzMnoiIGZpbGw9InVybCgjbGluZXMpIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJtODAgOTIgMTE0LTMxIDQzIDM3LTExMCAzMy01Mi0zNHoiIGZpbGw9IiNlZGU0ZmYiLz4KICA8cGF0aCBkPSJtNzUgOTMgMTA4LTMyIDUxIDMyLTEwOSAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzUgOTIgNTIgMzIgMTA4LTMyIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cGF0aCBkPSJtNzQgODUgMTA4LTMxIDUyIDMyLTEwOCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzggODAgMTAyLTI5IDUyIDI5LTEwNCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtODYgNzYgNTQtNTYgODEgMjkgMTEgMzMtMTA1IDI4eiIgZmlsbD0iI2JhOTZmZiIvPgogIDxwYXRoIGQ9Ik0xMDUgNzZjMTUtNiAyMC0xOSAzMC0zNWwxMC0xNyA3MCAyM2MyIDE0IDExIDI1IDE3IDMybC05OCAyOGMtOC0xMy0xNi0yNC0yOS0zMVoiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtMTQyIDM4IDM1IDExbS00MS00IDQ1IDE0bS01MC02IDIzIDciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Im0xMzcgNzIgOC0zIDggOS04IDJ6IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0iI2FjZmZkMCIvPgogIDxwYXRoIGQ9Im0xNDAgNzEgNCAyIDItNyIgc3Ryb2tlPSIjMDg3MDQ5IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Im0xNTQgNzMgMjktOW0tMjYgMTMgMTctNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8cGF0aCBkPSJtMTU5IDIzIDUtN2MzLTUgMTEgMCA4IDVsLTkgMTRjLTIgNC04IDItNi0ybDYtOSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KICA8cGF0aCBkPSJNMzkgNDhjMC02IDQtMTAgMTEtMTBoMjRjNiAwIDEwIDQgOSAxMGwtMSAxMWMwIDUtNCA4LTkgOEg1OWwtMTEgOSAxLTEwYy03IDAtMTEtMy0xMS05WiIgZmlsbD0iI2ZmZiIvPgogIDxnIGZpbGw9IiMyNjI2MjQiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNTEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNjEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSI1MyIgcj0iMi4xIi8+PC9nPgogIDxwYXRoIGQ9Ik0yNDcgNDRjMTEtOCAxOS02IDIyIDEgMyA3LTIgMTUtOSAxN20tMi03LTIgOCA4IDEiIHN0cm9rZS13aWR0aD0iMS43Ii8+CiAgPHBhdGggZD0ibTIzMSAyNSAzLTggMiA4IDcgMi03IDItMiA3LTItNy03LTJ6IiBmaWxsPSIjZDVmZmU3IiBzdHJva2U9IiMyMTgzNTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><div class="hero-copy"><div class="eyebrow">'+(channelEnglish[channel]||'TEAM CHANNEL')+'</div><h1><span>#</span>'+esc(c.name)+'</h1><p>'+esc(c.description)+'</p><div class="hero-meta"><button data-act="members"><span class="avatar-stack">'+Object.keys(s.members).map(id=>av(id,19)).join('')+'</span>'+memberCount+' 位成员</button><span class="sep"></span><button class="agent-on" data-act="discovery" title="设置个人私域 Worker 对本频道的静默观察"><i class="status-led '+(watching(s)?'':'off')+'"></i>静默观察 '+(watching(s)?'已开启':'已暂停')+'</button><button class="mobile-hint" data-act="'+(leads(s).length?'latest':showCue(s)?'suggest':'personal')+'">'+icon('spark',12)+(cueCount(s)?'查看建项线索':'我的工作台')+'</button></div></div></section>'}
 let channelPanel=null;
+function railScanStatus(s){
+  const on=watching(s);
+  const scan=s.discovery?.lastScan?.[s.identity]?.[channel];
+  if(!on)return '<div class="obs-rail-status is-paused"><i class="obs-dot"></i><span>本频道静默观察已暂停</span><button type="button" data-act="discovery">开启</button></div>';
+  if(observingChannel===channel)return '<div class="obs-rail-status is-scanning"><i class="obs-dot"></i><span>正在静默观察这段多轮讨论…</span></div>';
+  if(scan?.status==='quiet')return '<div class="obs-rail-status is-quiet">'+icon('circlecheck',13)+'<span><b>保持安静</b> · '+esc(scan.reason)+'</span></div>';
+  if(scan?.status==='ignored-skip')return '<div class="obs-rail-status is-ignored">'+icon('shield',13)+'<span><b>已记住免打扰</b> · '+esc(scan.reason)+'</span></div>';
+  if(scan?.status==='lead')return '<div class="obs-rail-status is-lead">'+icon('spark',13)+'<span>已串联上下文并在私域发问（不刷公屏）</span></div>';
+  return '<div class="obs-rail-status is-watching"><i class="obs-dot"></i><span>静默观察中 · 普通闲聊不打扰，捕捉到约定才私下问你</span></div>';
+}
 function rail(s){let a;const g=s.suggestion;
-const recent=leads(s)[0];
-if(recent){const c=ch(s,recent.channel),m=s.messages[recent.channel].find(m=>m.id===recent.mid);a='<div class="cue-label">'+icon('spark',13)+' 新的跟进线索</div><h3>这条讨论需要建项吗？</h3><p>你在 # '+esc(c.name)+' 提到了有时间要求的工作，可以从原话建项或补充到已有事项。</p><div class="cue-source">'+esc(m?.text?.slice(0,75)||recent.title)+'</div><button class="button primary full" data-lead="'+esc(recent.id)+'">'+icon('spark',15)+' 查看建项建议</button>'}
+const chanLeads=leads(s).filter(l=>l.channel===channel);
+const recent=chanLeads[0]||leads(s)[0];
+const statusBar=railScanStatus(s);
+if(recent){
+  const c=ch(s,recent.channel),turns=(recent.sourceIds&&recent.sourceIds.length)||1;
+  const modeTag=recent.mode==='milestone'?'🏁 里程碑':'⚡ 轻量直达';
+  const nomName=recent.nominated&&s.members[recent.nominated]?s.members[recent.nominated].name:'待确认';
+  a='<div class="cue-label">'+icon('spark',13)+' 静默观察捕获 · '+turns+' 句原话</div><h3>'+esc(recent.title)+'</h3><p>'+esc(recent.reason||'在 # '+c.name+' 捕捉到隐含约定。')+'</p><div class="cue-source"><b>'+modeTag+'</b> · 拟由 '+esc(nomName)+' 推进</div><div class="obs-rail-actions"><button class="button primary full" data-obs-accept="'+esc(recent.id)+'">'+icon('check',14)+' 一键建项</button><button class="button full" data-lead="'+esc(recent.id)+'">调整或关联</button></div>'+(showCue(s)?'<button type="button" class="obs-rail-secondary" data-act="suggest">'+icon('spark',12)+'<span>初始线索：'+esc(g.title)+'</span>'+icon('chev',12)+'</button>':'');
+}
 else if(showCue(s))a='<div class="cue-label">'+icon('spark',13)+' 新的建项线索</div><h3>'+esc(g.title)+'？</h3><p>客户加测 5 天温筛与 J 检，研发提出了 M1/M2 分批方案。你可以先接下跟进。</p><div class="cue-source">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检……”</div><button class="button primary full" data-act="suggest">'+icon('spark',15)+' 查看建项建议</button>';
 else if(personal(s)&&g.itemId){const it=s.items.find(i=>i.id===g.itemId);a='<div class="cue-label">'+icon('link',13)+' 已关联事项</div><h3>'+esc(it?.title||'J317 分批交付')+'</h3><p>原话和事项已关联。可在事项中查看最新约定与交检门禁。</p><button class="button primary full" data-item="'+esc(g.itemId)+'">'+icon('items',15)+' 查看事项</button>'}
 else{const n=actionBadgeCount(s);a='<div class="cue-label">'+icon('eye',13)+' 个人私域视图</div><h3>'+(n?'你有 '+n+' 项待拍板':'当前没有待你拍板的事项')+'</h3><p>个人私域 Worker 会把指向你的脱敏草稿与待决定事项汇集在工作台。</p><button class="button full" data-page="personal">'+icon('spark',15)+' 打开我的工作台</button>'}
 const v=window.LimuSpace.channelReport(channel),name=ch(s).name,names=Object.fromEntries(s.channels.map(c=>[c.id,c.name])),ui=window.LimuChannelProgress;
 channelPanel={v,name,names};
-return '<aside class="rail" aria-label="协作上下文">'+ui.card(v,name)+'<section class="panel agent-panel"><div class="rail-heading"><span class="agent-emblem">'+icon('bot',21)+'</span>个人私域 Worker<span class="private-tag">'+icon('lock',12)+' 仅你可见</span></div><div class="rail-rule"></div>'+a+'</section>'+ui.mini(v,names)+'<div class="footnote">'+icon('lock',11)+' Router 按数据域隔离：私域不外泄</div></aside>'}
+return '<aside class="rail" aria-label="协作上下文">'+ui.card(v,name)+'<section class="panel agent-panel"><div class="rail-heading"><span class="agent-emblem">'+icon('bot',21)+'</span>个人私域 Worker<span class="private-tag">'+icon('lock',12)+' 仅你可见</span></div><div class="rail-rule"></div>'+statusBar+a+'</section>'+ui.mini(v,names)+'<div class="footnote">'+icon('lock',11)+' Router 按数据域隔离：私域不外泄</div></aside>'}
 function receipt(s,m){const it=s.items.find(i=>i.id===m.itemId),a=s.agents?.[m.agentId],by=s.members[m.requestedBy]?.name||'频道成员';const who=(a?.participants||[]).map(id=>s.members[id]?.name).filter(Boolean);
  return '<article class="message receipt-msg" data-mid="'+esc(m.id)+'"><span class="receipt-av">'+icon('bot',19)+'</span><div class="receipt-inner"><div class="row-head"><strong>'+esc(m.agentLabel||a?.label||'事项域 Worker')+'</strong><span class="role-pill">@Agent 回执</span><time class="msg-time">'+esc(m.time)+'</time></div><p>'+esc(m.text)+'</p><div class="receipt-card"><div class="receipt-heading">'+icon('items',16)+'<b>'+esc(it?.title||'已关联事项')+'</b><span>'+esc(it?.code||'')+'</span></div><small>'+esc(by)+' 通过 @Agent 发起'+(who.length?' · 事项域参与人 '+esc(who.join('、')):'')+'</small>'+(it?'<button class="button" data-item="'+esc(it.id)+'">'+icon('bot',14)+' '+(a?'打开事项讨论':'查看共享事项')+'</button>':'')+'</div></div></article>'}
+function observeCard(s,l){
+ const srcIds=l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid];
+ const msgs=srcIds.map(id=>(s.messages[l.channel]||[]).find(m=>m.id===id)).filter(Boolean);
+ const modePill=l.mode==='milestone'
+  ? '<span class="sv-mode-pill is-mile">🏁 里程碑契约</span>'
+  : '<span class="sv-mode-pill is-fast">⚡ 轻量直达</span>';
+ const nomName=l.nominated&&s.members[l.nominated]?s.members[l.nominated].name:'待确认';
+ const revName=l.reviewer&&s.members[l.reviewer]?s.members[l.reviewer].name:'待确认';
+ const quotes=msgs.map(m=>{
+  const who=m.author===s.identity?'你':(s.members[m.author]?.name||'同事');
+  const snippet=m.text.length>56?m.text.slice(0,55)+'…':m.text;
+  return '<button type="button" class="obs-quote" data-obs-jump="'+esc(m.id)+'"><b>'+esc(who)+'</b><span>“'+esc(snippet)+'”</span></button>';
+ }).join('');
+ return '<aside class="obs-card" data-obs-card="'+esc(l.id)+'" aria-label="个人私域静默观察询问卡（仅你可见）">'+
+  '<header class="obs-head"><span class="obs-private-pill">'+icon('lock',12)+' 仅你可见 · 个人私域 Worker</span><span class="obs-turn-tag">'+(msgs.length>1?'串联 '+msgs.length+' 句原话':'捕捉到隐含约定')+'</span></header>'+
+  '<h3 class="obs-title">要把「'+esc(l.title)+'」建项跟进吗？</h3>'+
+  '<p class="obs-reason">'+esc(l.reason||'在讨论中捕捉到隐含的工作承诺与时间节点。')+'</p>'+
+  (quotes?'<div class="obs-quotes">'+quotes+'</div>':'')+
+  '<div class="obs-plan">'+modePill+'<span>拟议负责人：<b>'+esc(nomName)+'</b></span><span>拟议验收人：<b>'+esc(revName)+'</b></span></div>'+
+  (l.summary?'<p class="obs-summary">'+esc(l.summary)+'</p>':'')+
+  '<div class="obs-actions">'+
+   '<button type="button" class="button primary obs-btn-main" data-obs-accept="'+esc(l.id)+'">'+icon('check',14)+' 一键建项</button>'+
+   '<button type="button" class="button obs-btn-edit" data-lead="'+esc(l.id)+'">调整后建项</button>'+
+   '<button type="button" class="button obs-btn-link" data-obs-link="'+esc(l.id)+'">'+icon('link',13)+' 关联已有事项</button>'+
+   '<button type="button" class="button subtle obs-btn-ignore" data-obs-ignore="'+esc(l.id)+'">只是闲聊，忽略</button>'+
+  '</div>'+
+  '<footer class="obs-foot">'+icon('shield',12)+' 仅你本人可见，不会发到频道公屏；点「忽略」后同类话题不再打扰。</footer>'+
+ '</aside>';
+}
 function row(s,m){if(m.kind==='item-created'||m.kind==='item-linked')return receipt(s,m);const person=s.members[m.author]||{name:m.agentLabel||'事项域 Worker',role:'事项域 Worker'},ext=m.external,item=s.items.find(i=>i.sources.some(o=>o.messageId===m.id&&o.channel===channel));return '<article class="message" data-mid="'+esc(m.id)+'">'+(ext?'<span class="external-av">'+icon('document',20)+'</span>':av(m.author,34))+'<div class="msg-content"><div class="row-head"><strong>'+esc(ext?ext.author:person.name)+'</strong><span class="role-pill">'+esc(ext?ext.platform:person.role)+'</span>'+(ext?'<span class="msg-time">'+esc(person.name)+' 转入</span>':'')+' <time class="msg-time">'+esc(m.time)+'</time></div><p class="message-text">'+esc(m.text)+'</p><div class="row-foot">'+(m.kind==='agent-command'?'<span class="cmd-tag">'+icon('at',12)+' @Agent 指令</span>':'<button class="small-link summon-row" data-summon="'+esc(m.id)+'" aria-label="引用'+esc(ext?ext.author:person.name)+' '+esc(m.time)+' 的原话提及 @Agent">'+icon('at',12)+' @Agent 建项</button>')+(m.replies.length?'<button class="small-link" data-thread="'+esc(m.id)+'">'+icon('thread',13)+' '+m.replies.length+' 条回复</button>':'')+(item?'<button class="small-link" data-item="'+esc(item.id)+'">'+icon('link',12)+' '+esc(item.title)+'</button>':'')+'</div></div><button class="msg-action" data-thread="'+esc(m.id)+'" aria-label="查看'+esc(ext?ext.author:person.name)+' '+esc(m.time)+' 的讨论串">'+icon('thread',16)+'</button></article>'}
 function dateLabel(d){const [y,m,day]=d.split('-');return (d==='2026-12-03'?'案例日 · ':'')+Number(m)+'月'+Number(day)+'日'+(d==='2026-12-03'?'，星期四':d==='2026-12-02'?'，星期三':'')}
-function feed(s){let prev='';const msgs=[...s.messages[channel]].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)).filter(m=>filter==='all'||(filter==='replies'?m.replies.length:s.items.some(i=>i.sources.some(o=>o.channel===channel&&o.messageId===m.id))));return msgs.map(m=>{const newDay=prev!==m.date;prev=m.date;return (newDay?'<div class="date-rule">'+esc(dateLabel(m.date))+'</div>':'')+row(s,m)}).join('')||'<div class="empty-small">这个频道暂时没有符合筛选条件的消息。</div>'}
+function feed(s){
+ let prev='';
+ const msgs=[...s.messages[channel]].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)).filter(m=>filter==='all'||(filter==='replies'?m.replies.length:s.items.some(i=>i.sources.some(o=>o.channel===channel&&o.messageId===m.id))));
+ const chanLeads=filter==='all'?leads(s).filter(l=>l.channel===channel):[];
+ const byAnchor=new Map(),placed=new Set();
+ for(const l of chanLeads){
+  const anchor=l.mid||l.sourceIds?.at(-1);
+  if(anchor){if(!byAnchor.has(anchor))byAnchor.set(anchor,[]);byAnchor.get(anchor).push(l);}
+ }
+ let html=msgs.map(m=>{
+  const newDay=prev!==m.date;prev=m.date;
+  const attached=(byAnchor.get(m.id)||[]).map(l=>{placed.add(l.id);return observeCard(s,l);}).join('');
+  return (newDay?'<div class="date-rule">'+esc(dateLabel(m.date))+'</div>':'')+row(s,m)+attached;
+ }).join('');
+ const leftovers=chanLeads.filter(l=>!placed.has(l.id)).map(l=>observeCard(s,l)).join('');
+ const scanning=observingChannel===channel?'<div class="obs-scanning" role="status" aria-live="polite"><span class="obs-pulse-dot" aria-hidden="true"></span><span><b>🔒 仅你可见</b> · 个人私域 Worker 正在静默观察这段对话…</span></div>':'';
+ return (html+leftovers+scanning)||'<div class="empty-small">这个频道暂时没有符合筛选条件的消息。</div>';
+}
 const pins={delivery:'交检门禁与分批交付日期，必须由研发与质量部亲自确认。',engineering:'样机联调阻塞须实测核验后方可解除；立项指标评审需提前附规范。',finance:'仅将 20% 存在口径差异或回执未归档的例外单建项核实，避免搬运全量账单。',hradmin:'日常交付与一次交检留痕可直接作为月度绩效客观举证。'};
 const filterNames={all:'全部消息',replies:'已有回复',linked:'已关联事项'};
 function channelHtml(s){const c=ch(s);return hero(s)+'<div class="channel-layout"><section class="panel chat-panel"><div class="section-head"><h2 class="panel-title">'+icon('message',20)+' 频道讨论</h2><button class="subtle" data-act="filter">'+icon('filter',14)+filterNames[filter]+icon('down',12)+'</button></div><button class="pinned" data-act="pin">'+icon('pin',14)+'<b>频道约定</b><span>'+(pins[channel]||'通过 @Agent 从原话建立事项，明确责任与验收条件。')+'</span>'+icon('chev',12)+'</button><div class="feed" id="feed">'+feed(s)+'</div>'+window.LimuComposer.markup(c)+'</section>'+rail(s)+'</div>'}
@@ -5220,13 +5834,45 @@ function mountWorkspaceInbox(){
    window.LimuViews.item(q.itemId,ctx,{tab:'talk',requestId:id});
  }});
 }
-function discovery(){const s=M.get(),on=watching(s);const b=openModal('个人私域 Worker 的频道线索捕获','<div class="modal-kicker">'+icon('lock',15)+' '+esc(s.members[s.identity].name)+'的私域设置</div><h3 class="modal-h"># '+esc(ch(s).name)+' 的线索发现</h3><p class="lead">开启后，个人私域 Worker 会留意你在此频道新发的消息。当消息同时包含交付动作与时间或请求时，私下在「我的工作台」建议建项。</p><div class="privacy-box">'+icon('eye',16)+'<span>可以试着发“请周五前补齐 J317 温筛报告”。普通闲聊不会触发建议。</span></div><p class="empty-note">当前'+(on?'已开启':'已暂停')+'。更改仅影响之后的新消息。</p><div class="modal-actions"><button class="button" data-exit>关闭</button><button class="button primary" data-toggle>'+(on?'暂停本频道发现':'开启本频道发现')+'</button></div>');b.querySelector('[data-exit]').onclick=closeModal;b.querySelector('[data-toggle]').onclick=()=>{const r=M.setDiscovery(channel,!on);if(!r.ok)return toast(r.error);closeModal();refresh();toast(on?'已暂停本频道的线索发现':'已开启本频道的线索发现')}}
+function discovery(){
+ const s=M.get(),on=watching(s);
+ const ignored=(s.discovery?.ignored?.[s.identity]||[]).filter(x=>x.channel===channel);
+ const ignoredNote=ignored.length?'<div class="privacy-box">'+icon('shield',15)+'<span>本频道已记住 '+ignored.length+' 条“只是闲聊”话题（'+esc(ignored.slice(0,2).map(x=>x.topic).join('、'))+'），同类讨论不会再重复打扰。</span></div>':'';
+ const b=openModal('个人私域 Worker 的静默观察','<div class="modal-kicker">'+icon('lock',15)+' '+esc(s.members[s.identity].name)+'的私域设置</div><h3 class="modal-h"># '+esc(ch(s).name)+' 的静默观察</h3><p class="lead">开启后，个人私域 Worker 会静默观察本频道的多轮自然讨论。普通闲聊保持安静不打扰；只有串联出明确工作目标与时间节点时，才以「🔒 仅你可见」虚线卡私下询问你。</p><div class="privacy-box">'+icon('eye',16)+'<span>可以点击输入框上方的「试试自然聊」快捷话术，对比「客户加测」与「闲聊约饭」的触发差异。</span></div>'+ignoredNote+'<p class="empty-note">当前'+(on?'已开启':'已暂停')+'。更改仅影响之后的新消息。</p><div class="modal-actions"><button class="button" data-exit>关闭</button><button class="button primary" data-toggle>'+(on?'暂停本频道观察':'开启本频道观察')+'</button></div>');
+ b.querySelector('[data-exit]').onclick=closeModal;b.querySelector('[data-toggle]').onclick=()=>{const r=M.setDiscovery(channel,!on);if(!r.ok)return toast(r.error);closeModal();refresh();toast(on?'已暂停本频道的静默观察':'已开启本频道的静默观察')};
+}
 function workspaceInfo(){const s=M.get();const b=openModal(s.workspace||'J3 系列交付与运营空间','<div class="modal-kicker">'+icon('cube',15)+' 跨部门协同空间</div><h3 class="modal-h">'+esc(s.workspace||'J3 系列交付与运营空间')+'</h3><p class="lead">市场、研发、质量、计划管理与人力行政 6 位同事在这里通过统一 @Agent 完成交检门禁、联调解阻、例外对账与绩效举证。</p><h3 class="result-section">空间内的频道</h3>'+s.channels.map(c=>'<button class="result-row" data-c="'+c.id+'">'+icon('hash',19)+'<span><b>'+esc(c.name)+'</b><small>'+esc(c.description)+'</small></span>'+icon('chev',15)+'</button>').join('')+'<div class="modal-actions"><button class="button" data-people>切换 6 位成员视角</button></div>');b.onclick=e=>{const a=e.target.closest('[data-c],[data-people]');if(a?.dataset.c)navigate('channel',a.dataset.c);else if(a)members()}}
 function pickFilter(){const b=openModal('筛选频道消息',Object.keys(filterNames).map(v=>'<button class="result-row" data-filter="'+v+'">'+icon(v==='all'?'message':v==='linked'?'link':'thread',17)+'<b>'+filterNames[v]+'</b>'+(filter===v?icon('check',16):'')+'</button>').join(''));b.onclick=e=>{const x=e.target.closest('[data-filter]');if(x){filter=x.dataset.filter;closeModal();refresh()}}}
-function pinInfo(){const b=openModal('频道约定','<div class="modal-kicker">'+icon('pin',15)+' # '+esc(ch(M.get()).name)+'</div><h3 class="modal-h">'+(pins[channel]||'')+'</h3><p class="lead">讨论中可以提出期望或建议。需要持续跟进时，通过 @Agent 建项，由相关成员确认负责人、协同模式与验收条件。</p><div class="modal-actions"><button class="button primary" id="p-ok">回到讨论</button></div>');b.querySelector('#p-ok').onclick=closeModal}
+function pinInfo(){const b=openModal('频道约定','<div class="modal-kicker">'+icon('pin',15)+' # '+esc(ch(M.get()).name)+'</div><h3 class="modal-h">'+(pins[channel]||'')+'</h3><p class="lead">讨论中可以自由沟通。个人私域 Worker 会静默兜住隐含约定，也可以随时通过 @Agent 显式建项，由相关成员确认负责人、协同模式与验收条件。</p><div class="modal-actions"><button class="button primary" id="p-ok">回到讨论</button></div>');b.querySelector('#p-ok').onclick=closeModal}
 function handleClick(e){const a=e.target.closest('button');if(!a||dialog.contains(a)||!(side.contains(a)||bar.contains(a)||main.contains(a)))return;if(page==='channel'&&a.dataset.chGroup&&channelPanel){const {v,name,names}=channelPanel;window.LimuChannelProgress.list(ctx,v,a.dataset.chGroup,name,names);return}
 if(page==='channel'&&a.hasAttribute('data-ch-refresh')){window.LimuSpace.refreshToday();refresh();toast('空间汇总 Worker 已更新今日快照');return}
 if(a.hasAttribute('data-ch-global')){window.LimuSpace.selectToday();navigate('space');return}
+if(a.dataset.obsAccept){
+  const r=M.createFromLead(a.dataset.obsAccept);
+  if(!r.ok)return toast(r.error);
+  refresh();
+  toast(r.mode==='fast'?'已一键建立轻量直达事项，直接进入推进':'已一键建立里程碑事项，等待负责人确认方案');
+  openItem(r.id,{tab:'overview'});
+  onWorkspaceAction('create',r.id,r);
+  return;
+}
+if(a.dataset.obsLink){
+  const l=leads(M.get()).find(x=>x.id===a.dataset.obsLink);
+  if(l)window.LimuDialogs.link(ctx,l.channel,l.mid,false,l.id);
+  return;
+}
+if(a.dataset.obsIgnore){
+  const r=M.ignoreLead(a.dataset.obsIgnore);
+  if(!r.ok)return toast(r.error);
+  refresh();
+  toast('已记为普通讨论，同类话题不再打扰');
+  return;
+}
+if(a.dataset.obsJump){
+  const el=[...main.querySelectorAll('[data-mid]')].find(n=>n.dataset.mid===a.dataset.obsJump);
+  if(el){el.scrollIntoView({block:'nearest'});el.classList.remove('source-flash');void el.offsetWidth;el.classList.add('source-flash');}
+  return;
+}
 if(a.dataset.lead){window.LimuDialogs.lead(ctx,a.dataset.lead);return}if(a.dataset.summon){window.LimuComposer.quote(a.dataset.summon);return}if(a.dataset.page){navigate(a.dataset.page,a.dataset.chan);return}if(a.dataset.item){openItem(a.dataset.item);return}if(a.dataset.thread){openThread(a.dataset.thread);return}switch(a.dataset.act){case'toggle-npc':setNpcAuto(!npcAuto);break;case'discovery':discovery();break;case'latest':{const l=leads(M.get())[0];if(l)window.LimuDialogs.lead(ctx,l.id);else navigate('personal');break}case'import':window.LimuDialogs.importSource(ctx,channel);break;case'menu':setMenu(true);break;case'tour-help':setMenu(false);window.LimuDialogs.tourHelp(ctx);break;case'members':members();break;case'workspace':workspaceInfo();break;case'search':window.LimuDialogs.search(ctx);break;case'guide':window.LimuDialogs.guide(ctx);break;case'suggest':openSuggest();break;case'personal':navigate('personal');break;case'filter':pickFilter();break;case'pin':pinInfo();break;}}
 document.addEventListener('click',handleClick);
 document.addEventListener('keydown',e=>{if(page==='home')return;if(e.key==='Escape'&&!dialog.open)setMenu(false);if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!guided())window.LimuDialogs.search(ctx)}});

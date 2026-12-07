@@ -6,7 +6,7 @@
  const roles=[
   ['users','人类同事','商量约定，亲手拍板','在频道里自由讨论与协商。交付人确认能做到什么、什么时候交；所有公开发言与最终验收始终由人拍板，AI 绝不越权承诺。','people','👥 决策主体'],
   ['items','事项域 Worker','盯住缺口、门禁与实测核验','通过统一 @Agent 建项后自动激活。按双速模式跟进：轻量事直达推进，复杂交付走里程碑门禁；遇阻精准找对人，实测通过才解除。','item','👥 事项域 · 仅参与人可见'],
-  ['spark','个人私域 Worker','自动脱敏，替我拟好有依据的草稿','仅读取本人已授权的私聊与留痕，自动划掉客户休假或预算等敏感句，只把可公开的事实写成草稿，待我在「我的工作台」核对拍板。','personal','🔒 个人私域 · 仅你可见'],
+  ['spark','个人私域 Worker','静默观察聊天、自动脱敏拟稿','在已授权频道静默观察多轮讨论，普通闲聊保持安静，捕捉到隐含约定才私下问你是否建项；遇阻时自动划掉预算或休假等敏感句拟好草稿，始终由你拍板。','personal','🔒 个人私域 · 仅你可见'],
   ['layers','空间汇总 Worker','只看共享元数据，提前暴露风险','绝不触达任何个人私聊与未发草稿。每天汇总变化、滞留阻塞、例外对账与交检验收排期冲突，让团队一眼看清哪里需要介入。','space','📊 空间汇总域 · 仅共享元数据']
  ];
  const handoffArt=`<svg class="hm-handoff-art" viewBox="0 0 216 112" fill="none" aria-hidden="true" focusable="false">
@@ -22,13 +22,13 @@
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
     <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
-    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">Router-Worker 架构</button><button type="button" class="hm-navlink" data-page="space">J3 跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
+    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">Router-Worker 架构</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">J3 跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
    </div></header>
    <div class="hm-wrap">
     <section class="hm-hero" aria-labelledby="hm-title">
       <div class="hm-intro"><div class="hm-eyebrow"><span class="hm-eyemark" aria-hidden="true"></span>Agentic 企业协同空间 · 单入口 @Agent</div>
        <h1 id="hm-title" tabindex="-1"><span>和 Agent 一起，</span><span>把说好的事<span class="hm-title-mark">做完<svg aria-hidden="true" viewBox="0 0 112 12" preserveAspectRatio="none"><path d="M4 8Q44 2 107 5" fill="none" stroke="#54eb9b" stroke-width="6.5" stroke-linecap="round"/></svg></span>。</span></h1>
-      </div><p class="hm-deck">一个 <code>@Agent</code> 入口，底层按数据域严格隔离执行。<br>看故事 → 90 秒亲手试 → 进 J3 跨部门工作台体验完整闭环。</p>
+      </div><p class="hm-deck">不用刻意 <code>@Agent</code>，平时自然聊天也能被静默兜住；遇阻自动脱敏拟稿，底层按数据域严格隔离。<br>看故事 → 90 秒亲手试 → 进频道体验自然聊天静默建项。</p>
     </section>
     <section class="hm-story" id="hm-story" aria-labelledby="hm-story-title">
      <h2 id="hm-story-title" class="hm-sr" tabindex="-1">演示短片《周五验收之前》</h2>
@@ -39,11 +39,12 @@
          <i>→</i>
          <span class="hm-fstep is-next"><b>2</b> 90 秒亲手试脱敏与拍板</span>
          <i>→</i>
-         <span class="hm-fstep"><b>3</b> 进 J3 跨部门工作台</span>
+         <span class="hm-fstep"><b>3</b> 进频道体验自然聊天静默建项</span>
        </div>
        <div class="hm-funnel-actions">
          <button type="button" class="hm-cta-primary" data-page="tour">亲手试一遍（90 秒交互演练） ${arrow(false)}</button>
-         <button type="button" class="hm-cta-secondary" data-page="space">直接进入 J3 跨部门工作台 ${arrow(true)}</button>
+         <button type="button" class="hm-cta-mint" data-page="channel" data-chan="delivery">${icon('eye',15)} 体验「自然聊天 → 静默建项」</button>
+         <button type="button" class="hm-cta-secondary" data-page="space">进入 J3 工作台 ${arrow(true)}</button>
        </div>
      </div>
     </section>
@@ -54,7 +55,7 @@
      </div>${handoffArt}</div>
      <ul class="hm-rolelist" role="list">${roles.map(([ic,title,action,text,k,scope])=>`<li class="hm-role hm-role-${k}"><h3><i aria-hidden="true">${icon(ic,20)}</i>${title}<span class="hm-scope-tag">${scope}</span></h3><div class="hm-role-copy"><strong>${action}</strong><p>${text}</p></div></li>`).join('')}</ul>
     </section>
-    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入 J3 跨部门工作台 ${arrow(true)}</button></div></footer>
+    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入 J3 跨部门工作台 ${arrow(true)}</button></div></footer>
    </div></div>`;
   // Old Base64 MP3 narration stripped (it referenced legacy 3-Agent naming); runs cleanly as silent subtitled film.
   const story=host.LimuHomeStory.mount(main.querySelector('[data-home-story-host]'),{audioSrc:''});

@@ -35,7 +35,12 @@
   ];
   function discovery(raw){
     const enabled=Object.fromEntries(Object.keys(members).map(id=>[id,Object.fromEntries(channels.map(c=>[c.id,raw?.enabled?.[id]?.[c.id]!==false]))]));
-    return {enabled,leads:Array.isArray(raw?.leads)?raw.leads:[]};
+    const ignored=Object.fromEntries(Object.keys(members).map(id=>[id,Array.isArray(raw?.ignored?.[id])?raw.ignored[id]:[]]));
+    const lastScan=Object.fromEntries(Object.keys(members).map(id=>[id,raw?.lastScan?.[id]&&typeof raw.lastScan[id]==='object'?raw.lastScan[id]:{}]));
+    const leads=(Array.isArray(raw?.leads)?raw.leads:[]).map(l=>Object.assign({},l,{
+      sourceIds:Array.isArray(l.sourceIds)&&l.sourceIds.length?l.sourceIds:(l.mid?[l.mid]:[])
+    }));
+    return {enabled,leads,ignored,lastScan};
   }
   const source = (channel, messageId) => ({channel, messageId});
   const milestone = (key, name, due, status = 'active', slot = '', deliverable = null) => ({key, name, due, status, slot, deliverable});
@@ -48,7 +53,7 @@
   const labels = {draft:'待协商',proposed:'待确认',active:'进行中',review:'待验收',done:'已完成',cancelled:'已取消'};
   function inferMode(text, title=''){
     const s = (text||'') + ' ' + (title||'');
-    return /分批|阶段|里程碑|温筛|交检|联调|立项|评审|正式版|测试版|发货/.test(s) ? 'milestone' : 'fast';
+    return /分批|阶段|里程碑|温筛|交检|联调|立项|评审|正式版|测试版|发货|跌落|防震|排查|测试验证/.test(s) ? 'milestone' : 'fast';
   }
   function sync(item) {
     const m = item.milestones.find(p => p.status !== 'done');
@@ -203,7 +208,12 @@
         }
       }
     }
-    s.discovery={enabled:{[s.identity]:s.discovery.enabled[s.identity]},leads:s.discovery.leads.filter(l=>l.owner===s.identity)};
+    s.discovery={
+      enabled:{[s.identity]:s.discovery.enabled[s.identity]},
+      leads:s.discovery.leads.filter(l=>l.owner===s.identity),
+      ignored:{[s.identity]:s.discovery.ignored?.[s.identity]||[]},
+      lastScan:{[s.identity]:s.discovery.lastScan?.[s.identity]||{}}
+    };
     if(s.suggestion.owner!==s.identity)s.suggestion={owner:null,status:'private',itemId:null,sourceIds:[]};
     s.agents=Object.fromEntries(Object.entries(s.agents).filter(([,a])=>a.participants.includes(s.identity)));
     return s;
@@ -318,19 +328,203 @@
     }
     save();return {ok:true,id:m.id,itemId:i.id,agentId:i.agentId,receiptId:receipt.id,existing,mode:i.mode};
   }
-  function discover(c,m){
-    const t=m.text, me=m.author;
-    if(!state.discovery.enabled[me]?.[c] || mentionRe.test(t)) return null;
-    const action=/交付|跟进|提交|验收|交检|排期|上线|交接|整理|准备|修复|出(?:一份|一版|个)?(?:报告|清单|方案|设计稿|测试包)|完成|提供|更新|核对|核实|确认|评审|测试|修订|发(?:送|给|出)|给(?:客户|团队|对方|我|大家)|交(?:初稿|终稿|方案|新版|清单|测试包|设计稿)|补(?:全|齐|充)/.test(t);
-    const timeOrAsk=/今[天晚早]|明[天晚早]|后天|本周|下周|周末|月底|下月|(?:周|星期|礼拜)[一二三四五六日天]|\d{1,2}\s*[月号日]|\d{1,2}[-/]\d{1,2}|\d{1,2}\s*[点时]|下班前|工作日|本月底|本月内|尽快|截止|请|麻烦|需要|希望|想要|能否|能不能|可以.{0,16}[吗么？?]|帮(?:我|忙)|由.{1,6}负责/.test(t);
-    if(!action || !timeOrAsk || /(?:不用|无需|不必|暂不|不需要|不要)(?:再|来|继续)?(?:交付|跟进|提交|验收|整理|准备|提供|更新|核对|确认)/.test(t))return null;
-    if(state.discovery.leads.some(l=>l.owner===me && l.channel===c && messageOf(c,l.mid)?.text===t))return null;
-    if(state.suggestion.owner===me && state.suggestion.channel===c && state.suggestion.sourceIds.some(id=>messageOf(c,id)?.text===t))return null;
-    const line=t.split(/[。！？!?\n]/)[0] || t,title=line.length>36?line.slice(0,35)+'…':line;
-    const lead={id:uid('lead'),owner:me,channel:c,mid:m.id,title,status:'new',itemId:null};
-    state.discovery.leads.unshift(lead);return lead.id;
+  const obsActionRe=/交付|跟进|提交|验收|交检|排期|上线|交接|整理|准备|修复|排查|抓包|复核|签发|补(?:一份|一版|发|全|齐|充|办|传)|出(?:一份|一版|个)?(?:报告|清单|方案|设计稿|测试包|初稿|数据)|完成|提供|更新|核对|核实|确认|评审|测试|修订|汇总|开票|签收|门禁|工位|扫描|归档|发(?:送|给|出|货)|给(?:客户|团队|对方|我|大家)|交(?:初稿|终稿|方案|新版|清单|测试包|设计稿)|装箱/;
+  const obsTimeOrAskRe=/今[天晚早]|明[天晚早]|后天|本周|下周|周末|月底|下月|(?:周|星期|礼拜)[一二三四五六日天]|\d{1,2}\s*[月号日]|\d{1,2}[-/]\d{1,2}|\d{1,2}\s*[点时]|中午前|下班前|发货前|评审前|打分前|工作日|本月底|本月内|尽快|截止|初稿|我这边|我来|我负责|我(?:可以|明天|周[一二三四五六日天])|请|麻烦|需要|希望|想要|能否|能不能|可以.{0,16}[吗么？?]|帮(?:我|忙)|由.{1,6}负责|排(?:出来|进)/;
+  const obsNegateRe=/(?:不用|无需|不必|暂不|不需要|不要)(?:再|来|继续)?(?:交付|跟进|提交|验收|整理|准备|提供|更新|核对|确认|建项|管)/;
+  const obsCasualRe=/辛苦[啦了]?|面馆|吃饭|午饭|晚饭|聚餐|咖啡|美式|拿铁|奶茶|空调|茶水间|豆子|早点休息|准点撤|周末|天气|加油|哈哈|谢谢|尝了|顺口|楼下集合|一起去吃|尝了吗|挺香|提提神|眼睛都看花了|好的[！!~～]?$|收到[！!~～]?$|明白[！!~～]?$|赞[！!~～]?$/;
+  const obsDeliverableRe=/报告|清单|方案|测试|日志|签收单|扫描|发票|开票|税额|台账|门禁|工位|固件|温筛|交检|评审|核实|核对|补(?:一份|一版|发|全|齐|充|办|传)|排查|联调|装箱|原型|标注|合同|免责|绩效|初稿|终稿|资料|附件|排期/;
+  const isCasualMsg=text=>obsCasualRe.test(text)&&!obsDeliverableRe.test(text);
+  const obsTopicTokensRe=/J3\d{2}|V\d+\.\d+|Q[1-4]|M[12]|防震|包装|跌落|测试报告|温筛|交检|装箱清单|装箱单|英文版|电源接口|温漂|漂移|抓包日志|抓包|握手|开票|税额|差异|签收单|扫描件|工位|门禁卡|门禁|免责|绩效|固件|联调|清单|方案|合同|台账|对账|发票|报关|报告|审批|评审|资料|样机|手册|附件|验收|发货|排期|交期|原型|标注|测试包/g;
+  function topicTokens(text){
+    const raw=String(text||'');
+    const hits=[...new Set((raw.match(obsTopicTokensRe)||[]).map(x=>x.toUpperCase()))];
+    return hits;
   }
-  function settleLead(c,mid,status,itemId){const l=state.discovery.leads.find(l=>l.channel===c&&l.mid===mid);if(l && !l.itemId){l.status=status;l.itemId=itemId;}}
+  function topicFingerprint(text){
+    const hits=topicTokens(text);
+    if(hits.length)return hits.sort().join('|');
+    return String(text||'').replace(/[\s，,。！？!?：:；;“”"'（）()、~～]/g,'').slice(0,22);
+  }
+  function fingerprintsOverlap(a,b){
+    if(!a||!b)return false;
+    if(a===b)return true;
+    const sa=a.split('|').filter(Boolean),sb=new Set(b.split('|').filter(Boolean));
+    if(sa.length&&sb.size){
+      const inter=sa.filter(x=>sb.has(x));
+      if(inter.length>=2)return true;
+      if(inter.length===1&&Math.min(sa.length,sb.size)===1)return true;
+      if(inter.length>=1&&inter.length/Math.min(sa.length,sb.size)>=0.5)return true;
+    }
+    return a.length>=8&&b.length>=8&&(a.includes(b)||b.includes(a));
+  }
+  function extractObsTitle(msgs){
+    const combined=msgs.map(m=>m.text).join(' ');
+    const known=[
+      [/J317.*(?:防震|跌落)/i,'J317 防震包装跌落测试报告'],
+      [/J323.*(?:英文.*装箱|装箱.*英文)/i,'补发 J323 英文版装箱清单'],
+      [/J325.*(?:电源|温漂|漂移)/i,'J325 样机电源接口温漂排查'],
+      [/J311.*(?:抓包|握手).*日志/i,'整理 J311 握手抓包日志'],
+      [/华南.*(?:开票|发票|税额)/i,'核对华南批次开票税额差异'],
+      [/J323.*签收单.*扫描/i,'J323 首批客户签收单扫描归档'],
+      [/(?:新入职|工位).*门禁/i,'新入职研发工位与实验室门禁办理'],
+      [/外部依赖.*免责|免责.*案例/i,'汇总季度外部阻塞免责案例清单']
+    ];
+    for(const [re,label] of known)if(re.test(combined))return label;
+    const first=msgs[0]?.text||'';
+    let seg=first.split(/[。！？!?\n]/)[0]||first;
+    seg=seg.replace(/^(?:对了|顺便问一下|顺便说一下|顺口提一句|刚才|刚和[^，,]{1,12}通完电话|大家|各位|麻烦|请|帮我|请问)[，,：:\s]*/g,'');
+    seg=seg.replace(/^(?:客户(?:那边|报关同事|技术负责人)?(?:希望|顺口提了一句|想看一眼|临时要求)?)[，,：:\s]*/g,'');
+    const parts=seg.split(/[，,]/).map(s=>s.trim()).filter(Boolean);
+    const pick=parts.find(p=>obsActionRe.test(p))||parts[0]||seg;
+    const trimmed=pick.replace(/^(?:最好|麻烦|请|需要|希望|想要|下批|本周|明天|周五前|下周前)\s*/,'').replace(/[吗么呢吧？?]+$/,'').trim();
+    return clean(trimmed||seg,30)||'频道跟进事项';
+  }
+  function inferObsPlan(msgs,viewerId,channel,title){
+    const combined=msgs.map(m=>m.text).join('\n');
+    const mode=inferMode(combined,title);
+    const chDefaults={delivery:{nom:'zhou',rev:'tan'},engineering:{nom:'zhou',rev:'tan'},finance:{nom:'huang',rev:'shen'},hradmin:{nom:'yang',rev:'zhang'}}[channel]||{nom:viewerId,rev:viewerId};
+    let nominated=null,reviewer=null;
+    const others=msgs.filter(m=>m.author!==viewerId&&Object.hasOwn(members,m.author));
+    for(const m of others){
+      const isExecReply=/我.{0,12}(?:排好|排出来|出(?:测试|定位)|整理|填好|排查|办好|扫描|准备|导出|拉出来|抓一下|补)/.test(m.text);
+      const isRevReply=!isExecReply&&/(?:我|这边).{0,10}(?:复核|签发|验收|审批|审核)|(?:复核|签发|验收)(?:即可|窗口|通过)/.test(m.text);
+      if(isRevReply&&!reviewer)reviewer=m.author;
+      else if(!nominated)nominated=m.author;
+    }
+    if(!nominated){
+      const mentioned=Object.keys(members).find(id=>id!==viewerId&&id!==reviewer&&new RegExp(members[id].name).test(combined));
+      const selfCommit=/我(?:明天|周[一二三四五六日天]|今天|来|负责|扫描|整理|补)/.test(msgs[0].text);
+      nominated=selfCommit?viewerId:(mentioned||(reviewer&&reviewer!==viewerId?viewerId:chDefaults.nom));
+    }
+    if(!Object.hasOwn(members,nominated))nominated=viewerId;
+    if(!reviewer){
+      const revMention=Object.keys(members).find(id=>new RegExp(members[id].name+'(?:复核|验收|交检|审批|审核)|给'+members[id].name+'(?:复核|验收|看)').test(combined));
+      reviewer=revMention||(nominated!==viewerId&&mode==='fast'?viewerId:chDefaults.rev);
+    }
+    if(!Object.hasOwn(members,reviewer))reviewer=viewerId;
+    if(reviewer===nominated&&nominated!==viewerId)reviewer=viewerId;
+    const coOwners=[...new Set(others.map(m=>m.author).filter(id=>id!==nominated&&id!==reviewer&&id!==viewerId))];
+    const names=[...new Set(msgs.map(m=>m.author===viewerId?'你':(members[m.author]?.name||'同事')))];
+    const chName=channels.find(x=>x.id===channel)?.name||channel;
+    const reason=msgs.length>1
+      ? '串联了 '+msgs.length+' 轮自然讨论（'+names.join(' + ')+'），捕捉到隐含的交付目标与时间节点'
+      : '捕捉到 # '+chName+' 中提到的待推进交付动作与时间要求';
+    const summary='拟由 '+members[nominated].name+' 负责推进，'+members[reviewer].name+' 复核/验收；'+(mode==='milestone'?'涉及跨角色协作或交检门禁，Router 推荐走里程碑契约（建项后先由负责人确认排期）。':'交付目标单一清晰，Router 推荐走轻量直达（建项即进入推进）。');
+    return {mode,nominated,reviewer,coOwners,reason,summary};
+  }
+  function isSeedOrSettled(c,m,viewerId){
+    if(!m||m.kind||mentionRe.test(m.text))return true;
+    if(state.items.some(i=>i.sources.some(s=>s.channel===c&&s.messageId===m.id)))return true;
+    if(state.suggestion.channel===c&&state.suggestion.sourceIds.includes(m.id))return true;
+    if(state.discovery.leads.some(l=>l.owner===viewerId&&l.channel===c&&l.status!=='new'&&(l.mid===m.id||(l.sourceIds||[]).includes(m.id))))return true;
+    return false;
+  }
+  function setScan(viewerId,c,payload){
+    state.discovery.lastScan ||= {};
+    state.discovery.lastScan[viewerId] ||= {};
+    state.discovery.lastScan[viewerId][c]=payload;
+  }
+  function observeChannel(c,viewerId){
+    if(!Object.hasOwn(members,viewerId)||!channels.some(ch=>ch.id===c))return {status:'skip'};
+    if(!state.discovery.enabled[viewerId]?.[c]){
+      setScan(viewerId,c,{status:'paused',reason:'本频道静默观察已暂停',time:moment().time});
+      return {status:'paused'};
+    }
+    const list=state.messages[c]||[];
+    const tail=[];
+    for(let idx=list.length-1;idx>=0&&tail.length<3;idx--){
+      const m=list[idx];
+      if(isSeedOrSettled(c,m,viewerId))break;
+      if(tail.length&&m.date!==tail[0].date)break;
+      tail.unshift(m);
+    }
+    if(!tail.length)return {status:'idle'};
+    const latest=tail.at(-1);
+    const viewerName=members[viewerId].name;
+    const touchesViewer=tail.some(m=>m.author===viewerId||m.text.includes(viewerName));
+    if(!touchesViewer)return {status:'idle'};
+    // Keep only contiguous messages belonging to the latest conversation topic
+    let cluster=[latest];
+    const prodCodes=text=>[...new Set((String(text||'').match(/J3\d{2}/gi)||[]).map(x=>x.toUpperCase()))];
+    const lastScannedId=state.discovery.lastScan?.[viewerId]?.[c]?.status!=='lead'?state.discovery.lastScan?.[viewerId]?.[c]?.messageId:null;
+    const latestCasual=isCasualMsg(latest.text);
+    for(let idx=tail.length-2;idx>=0;idx--){
+      const prev=tail[idx];
+      if(lastScannedId&&prev.id===lastScannedId)break;
+      const prevCasual=isCasualMsg(prev.text);
+      if(latestCasual){
+        if(prevCasual){cluster.unshift(prev);continue;}
+        break;
+      }
+      if(prevCasual)break;
+      const curCodes=prodCodes(cluster.map(x=>x.text).join(' '));
+      const prevCodes=prodCodes(prev.text);
+      if(curCodes.length&&prevCodes.length&&!curCodes.some(code=>prevCodes.includes(code)))break;
+      cluster.unshift(prev);
+    }
+    if(!cluster.some(m=>m.author===viewerId||m.text.includes(viewerName)))return {status:'idle'};
+    const combined=cluster.map(m=>m.text).join('\n');
+    const hasAction=obsActionRe.test(combined);
+    const hasTimeOrAsk=obsTimeOrAskRe.test(combined);
+    const negated=obsNegateRe.test(combined);
+    const pureCasual=cluster.every(m=>isCasualMsg(m.text))||(latestCasual&&!obsDeliverableRe.test(combined));
+    if(pureCasual){
+      setScan(viewerId,c,{status:'quiet',messageId:latest.id,count:cluster.length,reason:'已观察最新 '+cluster.length+' 条讨论，判定为普通闲聊，保持安静不打扰',time:latest.time});
+      return {status:'quiet',count:cluster.length};
+    }
+    if(negated){
+      setScan(viewerId,c,{status:'quiet',messageId:latest.id,count:cluster.length,reason:'识别到明确暂不跟进的表达，已保持安静',time:latest.time});
+      return {status:'quiet',count:cluster.length};
+    }
+    if(!hasAction||!hasTimeOrAsk){
+      setScan(viewerId,c,{status:'quiet',messageId:latest.id,count:cluster.length,reason:'已观察最新讨论，暂未发现明确的待跟进约定，保持安静',time:latest.time});
+      return {status:'quiet',count:cluster.length};
+    }
+    const title=extractObsTitle(cluster);
+    const fp=topicFingerprint(title+' '+combined);
+    const ignoredList=state.discovery.ignored?.[viewerId]||[];
+    const ignoredHit=ignoredList.find(x=>x.channel===c&&fingerprintsOverlap(x.fingerprint,fp));
+    if(ignoredHit){
+      setScan(viewerId,c,{status:'ignored-skip',messageId:latest.id,topic:ignoredHit.topic,reason:'同类话题「'+ignoredHit.topic+'」你已标记为“只是闲聊”，已保持安静不再重复打扰',time:latest.time});
+      return {status:'ignored-skip',topic:ignoredHit.topic};
+    }
+    const plan=inferObsPlan(cluster,viewerId,c,title);
+    const sourceIds=cluster.map(m=>m.id);
+    let lead=state.discovery.leads.find(l=>l.owner===viewerId&&l.channel===c&&l.status==='new'&&(sourceIds.some(id=>(l.sourceIds||[l.mid]).includes(id))||fingerprintsOverlap(l.fingerprint,fp)));
+    if(lead){
+      lead.mid=latest.id;
+      lead.sourceIds=[...new Set([...(lead.sourceIds||[]),...sourceIds])];
+      lead.title=title;
+      lead.fingerprint=fp;
+      lead.mode=plan.mode;
+      lead.nominated=plan.nominated;
+      lead.reviewer=plan.reviewer;
+      lead.coOwners=plan.coOwners;
+      lead.reason=plan.reason;
+      lead.summary=plan.summary;
+      lead.time=latest.time;
+    } else {
+      lead={
+        id:uid('lead'),owner:viewerId,channel:c,mid:latest.id,sourceIds,title,fingerprint:fp,
+        mode:plan.mode,nominated:plan.nominated,reviewer:plan.reviewer,coOwners:plan.coOwners,
+        reason:plan.reason,summary:plan.summary,status:'new',itemId:null,time:latest.time
+      };
+      state.discovery.leads.unshift(lead);
+    }
+    setScan(viewerId,c,{status:'lead',messageId:latest.id,leadId:lead.id,reason:lead.reason,time:latest.time});
+    return {status:'lead',leadId:lead.id};
+  }
+  function discover(c,m){
+    const res=observeChannel(c,m.author);
+    return res.status==='lead'?res.leadId:null;
+  }
+  function settleLead(c,mid,status,itemId){
+    for(const l of state.discovery.leads){
+      if(l.channel===c&&(l.mid===mid||(l.sourceIds||[]).includes(mid))&&!l.itemId){
+        l.status=status;l.itemId=itemId;
+      }
+    }
+  }
   const activeMilestone = i => i.milestones.find(m => m.status !== 'done');
   const closed = i => ['done','cancelled'].includes(i.stage);
   const canDeliver = (i, actor) => i.owner === actor || (Array.isArray(i.coOwners) && i.coOwners.includes(actor));
@@ -398,13 +592,92 @@
     setIdentity(id){ if(!Object.hasOwn(members,id)) return fail('找不到该成员。'); if(practice && id!=='shen')return fail('此练习固定由沈悦操作。'); state.identity=id;return save(); },
     send(channel,text,options={}){ const t = clean(text); if(!channels.some(c=>c.id===channel) || !t) return fail('请选择频道并填写内容。');
       const p=parseMention(t);if(p?.create)return handleCommand(channel,t,p,options||{});
-      const m = newMsg(uid('msg'),actionActor(),t); state.messages[channel].push(m);const leadId=discover(channel,m),r=save(m.id);return leadId?Object.assign(r,{leadId}):r; },
+      const m = newMsg(uid('msg'),actionActor(),t); state.messages[channel].push(m);
+      const leadId=options?.deferObserve?null:discover(channel,m),r=save(m.id);
+      return leadId?Object.assign(r,{leadId}):r; },
+    observeChannel(channel){
+      if(!channels.some(c=>c.id===channel))return fail('找不到该频道。');
+      const out=observeChannel(channel,actionActor());
+      save();
+      return Object.assign({ok:true},out);
+    },
     setDiscovery(channel,enabled){
       if(!channels.some(c=>c.id===channel) || typeof enabled!=='boolean')return fail('请选择频道并指定是否开启发现。');
-      state.discovery.enabled[actionActor()][channel]=enabled;return save();
+      const actor=actionActor();
+      state.discovery.enabled[actor][channel]=enabled;
+      setScan(actor,channel,enabled?{status:'idle',reason:'静默观察已开启，普通闲聊不打扰',time:moment().time}:{status:'paused',reason:'本频道静默观察已暂停',time:moment().time});
+      return save();
     },
-    ignoreLead(id){const l=state.discovery.leads.find(l=>l.id===id&&l.owner===actionActor()&&l.status==='new');
-      if(!l)return fail('当前没有这条待处理的个人线索。');l.status='ignored';return save(id);
+    ignoreLead(id){
+      const actor=actionActor();
+      const l=state.discovery.leads.find(l=>l.id===id&&l.owner===actor&&l.status==='new');
+      if(!l)return fail('当前没有这条待处理的个人线索。');
+      l.status='ignored';
+      const fp=l.fingerprint||topicFingerprint(l.title);
+      state.discovery.ignored ||= {};
+      state.discovery.ignored[actor] ||= [];
+      if(fp&&!state.discovery.ignored[actor].some(x=>x.channel===l.channel&&fingerprintsOverlap(x.fingerprint,fp))){
+        state.discovery.ignored[actor].unshift({channel:l.channel,fingerprint:fp,topic:l.title,time:moment().time});
+      }
+      setScan(actor,l.channel,{status:'ignored-skip',topic:l.title,reason:'已记为普通讨论，同类话题「'+l.title+'」不再打扰',time:moment().time});
+      return Object.assign(save(id),{topic:l.title});
+    },
+    createFromLead(leadId,overrides={}){
+      const actor=actionActor();
+      const l=state.discovery.leads.find(x=>x.id===leadId&&x.owner===actor);
+      if(!l)return fail('没有找到这条个人线索。');
+      if(l.itemId&&itemOf(l.itemId))return notifyExisting(itemOf(l.itemId));
+      const c=l.channel;
+      const srcIds=[...new Set((l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid]).filter(id=>messageOf(c,id)))];
+      if(!srcIds.length)return fail('没有找到线索对应的原话。');
+      const msgs=srcIds.map(id=>messageOf(c,id));
+      const existing=state.items.find(i=>srcIds.some(id=>i.sources.some(s=>s.channel===c&&s.messageId===id)));
+      if(existing){l.status='linked';l.itemId=existing.id;save(existing.id);return notifyExisting(existing);}
+      const name=clean(overrides.title,90)||l.title;
+      if(!name)return fail('请填写事项名称。');
+      const mode=practice?'milestone':(['fast','milestone'].includes(overrides.mode)?overrides.mode:(l.mode||inferMode(msgs.map(m=>m.text).join(' '),name)));
+      const fast=!practice&&mode==='fast';
+      const nominee=members[overrides.nominated]?overrides.nominated:(members[l.nominated]?l.nominated:msgs[0].author);
+      const reviewer=members[overrides.reviewer]?overrides.reviewer:(members[l.reviewer]?l.reviewer:actor);
+      const coOwners=(Array.isArray(overrides.coOwners)?overrides.coOwners:(l.coOwners||[])).filter(x=>Object.hasOwn(members,x)&&x!==nominee);
+      const quoteBlock=msgs.map(m=>(members[m.author]?.name||'成员')+'：'+m.text).join('\n');
+      const desc=clean(overrides.description)||((l.summary?l.summary+'\n':'')+quoteBlock);
+      const codeNum=Math.max(17,13+state.sequence);
+      const participants=[...new Set([actor,nominee,reviewer,...coOwners,...msgs.map(m=>m.author)].filter(x=>Object.hasOwn(members,x)))];
+      const i=baseItem({
+        id:uid('item'),code:'SJ-'+String(codeNum).padStart(3,'0'),title:name,mode,
+        description:desc,channel:c,sources:srcIds.map(id=>source(c,id)),
+        follower:actor,owner:fast?nominee:null,nominated:nominee,coOwners,reviewer,
+        stage:fast?'active':'draft',
+        milestones:fast?[milestone('work',name,overrides.due||FRIDAY,'active','')]:[],
+        participants
+      });
+      const turnNote=srcIds.length>1?'（串联 '+srcIds.length+' 轮自然讨论原话）':'';
+      history(i,fast
+        ? '经个人私域静默观察发现并确认，以轻量直达模式建立事项'+turnNote+'，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
+        : '经个人私域静默观察发现并确认，建立里程碑事项'+turnNote+'，待'+members[nominee].name+'确认交付方案。');
+      state.items.unshift(i);
+      for(const mid of srcIds)settleLead(c,mid,'created',i.id);
+      l.status='created';l.itemId=i.id;
+      setScan(actor,c,{status:'created',itemId:i.id,topic:i.title,reason:'已采纳建议并建立事项「'+i.title+'」',time:moment().time});
+      return Object.assign(save(i.id),{mode:i.mode});
+    },
+    linkLead(leadId,itemId){
+      const actor=actionActor();
+      const l=state.discovery.leads.find(x=>x.id===leadId&&x.owner===actor);
+      const i=itemOf(itemId);
+      if(!l||!i||closed(i))return fail('无法关联这条线索到所选事项。');
+      const c=l.channel;
+      const srcIds=[...new Set((l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid]).filter(id=>messageOf(c,id)))];
+      for(const mid of srcIds){
+        if(!i.sources.some(s=>s.channel===c&&s.messageId===mid))i.sources.push(source(c,mid));
+        settleLead(c,mid,'linked',itemId);
+      }
+      i.participants=participantIds(i,srcIds.map(id=>messageOf(c,id)?.author));
+      l.status='linked';l.itemId=itemId;
+      history(i,'将「'+(channels.find(x=>x.id===c)?.name||'频道')+'」的 '+srcIds.length+' 条相关讨论原话关联至本事项。');
+      setScan(actor,c,{status:'linked',itemId,topic:i.title,reason:'已将原话关联至「'+i.title+'」',time:moment().time});
+      return save(itemId);
     },
     importSource(channel,data={}){
       const platform=clean(data.platform,20),author=clean(data.author,60),text=clean(data.text);
@@ -422,6 +695,7 @@
       if(existing) return notifyExisting(existing);
       if(channel === 'delivery' && ['d2','d3'].includes(id)) return createMain(title,description,options);
       const name = clean(title,90); if(!name) return fail('请填写事项名称。');
+      const srcIds = Array.isArray(options.sourceIds) && options.sourceIds.length ? [...new Set(options.sourceIds.filter(x=>messageOf(channel,x)))] : [id];
       const nominee = members[options.nominated] ? options.nominated : m.author;
       const reviewer = members[options.reviewer] ? options.reviewer : actionActor();
       const mode = practice ? 'milestone' : (['fast','milestone'].includes(options.mode) ? options.mode : inferMode(m.text, name));
@@ -430,7 +704,7 @@
       const codeNum = Math.max(17, 13 + state.sequence);
       const i = baseItem({
         id:uid('item'),code:'SJ-'+String(codeNum).padStart(3,'0'),title:name,mode,
-        description:clean(description) || m.text,channel,sources:[source(channel,id)],
+        description:clean(description) || m.text,channel,sources:srcIds.map(x=>source(channel,x)),
         follower:actionActor(),owner:fast?nominee:null,nominated:nominee,coOwners,reviewer,
         stage:fast?'active':'draft',
         milestones:fast?[milestone('work',name,options.due||FRIDAY,'active','')]:[]
@@ -438,7 +712,7 @@
       history(i,fast
         ? '从讨论以轻量直达模式建立事项，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
         : '从讨论建立里程碑事项，负责人提名与交期仍待确认。');
-      state.items.unshift(i);settleLead(channel,id,'created',i.id); return save(i.id);
+      state.items.unshift(i);for(const x of srcIds)settleLead(channel,x,'created',i.id); return Object.assign(save(i.id),{mode:i.mode});
     },
     upgradeToMilestone(id,note=''){
       const i=itemOf(id);if(!i||closed(i)||i.mode==='milestone')return fail('此事项已是里程碑模式或已结束。');
