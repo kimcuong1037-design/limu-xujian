@@ -21,7 +21,7 @@
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
     <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
-    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
+    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><div class="hm-nav-actions"><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍</button><button type="button" class="hm-top-primary" data-page="space">登入工作台 ${arrow(false)}</button></div></nav>
    </div></header>
    <div class="hm-wrap">
     <section class="hm-hero" aria-labelledby="hm-title">

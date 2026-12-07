@@ -1635,7 +1635,9 @@ body.hm-route .app-body,body.hm-route #main{width:100%;max-width:none;min-width:
 .hm-brand>span{display:flex;align-items:baseline;gap:4px;border-left:1px solid #d8d8df;margin-left:3px;padding-left:12px;font-size:11px;color:var(--ui-muted)}
 .hm-brand strong{font-size:11px;letter-spacing:.1em;color:var(--ui-ink)}
 .hm-nav nav{gap:24px}.hm-navlink{font-size:13px;color:var(--ui-muted);min-height:44px}.hm-navlink:hover,.hm-foot button:hover{color:var(--ui-purple)}
-.hm-top-enter{border:1px solid #dedee4;border-radius:6px;gap:8px;padding:8px 12px;font-size:13px;font-weight:620;background:white}.hm-top-enter:hover{background:var(--ui-subtle);border-color:#c6c4cf}
+.hm-nav-actions{display:flex;align-items:center;gap:10px}
+.hm-top-enter{border:1px solid #dedee4;border-radius:7px;gap:7px;padding:8px 13px;font-size:13px;font-weight:620;background:white;color:var(--ui-ink)}.hm-top-enter:hover{background:var(--ui-subtle);border-color:#c6c4cf}
+.hm-top-primary{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ui-action);border-radius:7px;padding:8px 14px;font-size:13px;font-weight:680;background:var(--ui-action);color:#fff;box-shadow:0 3px 10px rgba(121,73,245,.22);transition:background .15s,transform .12s}.hm-top-primary:hover{background:#6635e3;border-color:#6635e3;transform:translateY(-1px)}
 .hm-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-block:clamp(24px,2.55vw,37px) clamp(18px,1.85vw,28px)}
 .hm-eyebrow,.hm-label{gap:8px;font-size:12px;line-height:1.6;font-weight:650;letter-spacing:.035em;color:var(--ui-purple)}
 .hm-eyemark{width:10px;height:10px;border:1.6px solid var(--ui-action);border-radius:2px;box-shadow:3px -3px 0 -1px white,3px -3px 0 0 var(--ui-action);margin-right:2px}
@@ -1666,8 +1668,9 @@ body.hm-route .app-body,body.hm-route #main{width:100%;max-width:none;min-width:
 .hm-role-copy p{margin:4px 0 0;font-size:15px;line-height:1.7;color:var(--ui-muted);text-wrap:pretty}
 .hm-foot{border-top:1px solid var(--ui-rule);justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 28px}.hm-foot>div,.hm-foot button{gap:8px}.hm-foot b{font-size:14px}.hm-foot span,.hm-foot button{font-size:12px;color:var(--ui-muted)}
 
-@media(max-width:700px){.hm-wrap{padding-inline:18px}.hm-nav{min-height:54px}.hm-nav nav{gap:0}.hm-navlink{display:none}.hm-top-enter{min-height:36px}.hm-brand img{width:28px;height:28px}.hm-brand>b{font-size:20px}.hm-hero{display:block;padding:22px 0 17px}.hm-intro h1{font-size:clamp(30px,7.9vw,44px);margin-top:6px}.hm-deck{font-size:13px;line-height:1.55;margin-top:8px}.hm-deck br{display:none}.hm-handoff-art{display:none}.hm-role-intro{display:block}.hm-role{grid-template-columns:minmax(0,1fr);gap:8px;padding:17px 0}.hm-role h3{gap:9px}.hm-role h3 i{width:28px;height:28px}.hm-role h3 svg{width:17px;height:17px}.hm-role-copy{padding-left:37px}.hm-role-copy p{font-size:14px}.hm-role-copy strong{font-size:15px}}
-@media(max-width:380px){.hm-wrap{padding-inline:13px}.hm-nav{gap:8px}.hm-brand{gap:6px}.hm-brand>span{font-size:10px;margin:0;padding-left:6px}.hm-top-enter{padding:6px 9px}}
+@media(max-width:700px){.hm-wrap{padding-inline:18px}.hm-nav{min-height:54px}.hm-nav nav{gap:0}.hm-navlink{display:none}.hm-nav-actions{gap:8px}.hm-top-enter,.hm-top-primary{min-height:36px;padding:7px 11px;font-size:12.5px}.hm-brand img{width:28px;height:28px}.hm-brand>b{font-size:20px}.hm-hero{display:block;padding:22px 0 17px}.hm-intro h1{font-size:clamp(30px,7.9vw,44px);margin-top:6px}.hm-deck{font-size:13px;line-height:1.55;margin-top:8px}.hm-deck br{display:none}.hm-handoff-art{display:none}.hm-role-intro{display:block}.hm-role{grid-template-columns:minmax(0,1fr);gap:8px;padding:17px 0}.hm-role h3{gap:9px}.hm-role h3 i{width:28px;height:28px}.hm-role h3 svg{width:17px;height:17px}.hm-role-copy{padding-left:37px}.hm-role-copy p{font-size:14px}.hm-role-copy strong{font-size:15px}}
+@media(max-width:440px){.hm-top-enter{display:none}}
+@media(max-width:380px){.hm-wrap{padding-inline:13px}.hm-nav{gap:8px}.hm-brand{gap:6px}.hm-brand>span{font-size:10px;margin:0;padding-left:6px}.hm-top-primary{padding:6px 10px}}
 
 </style><style>
 /* The film is a separate illustrated workspace. All type sizes here are camera-space pixels. */
@@ -5478,7 +5481,7 @@ host.LimuFilmWorld=Object.freeze({mount});
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
     <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
-    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
+    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><div class="hm-nav-actions"><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍</button><button type="button" class="hm-top-primary" data-page="space">登入工作台 ${arrow(false)}</button></div></nav>
    </div></header>
    <div class="hm-wrap">
     <section class="hm-hero" aria-labelledby="hm-title">
