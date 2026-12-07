@@ -16,7 +16,7 @@ function guidance(s){
  const open=s.requests.filter(q=>q.status==='open').length;
  let label,detail,button='';
  if(s.phase==='opening'){label='清单已发出，还差一份范围说明';detail='双方约定两份齐备后一起验收，沈悦无需回复“收到”。点击右侧按钮触发权限阻塞，亲手体验自动脱敏与拍板。';button='<button class="sp-btn sp-primary" type="button" data-sp-action="advance">'+ic('play',14)+'触发权限阻塞 · 开始 90 秒演练</button>'}
- else if(s.phase==='done'){label='演练完成！林可已验收归档';detail=open?'另一个事项还有一条脱敏草稿可顺手发送，也可以直接进入真实的 J3 跨部门工作台。':'你已走完「自动脱敏 → 拍板发送 → 实测解锁 → 验收」全流程，下一步进入 J3 跨部门工作台！';button='<button class="sp-btn sp-primary" type="button" data-page="space">'+ic('arrow',14)+'进入 J3 跨部门工作台</button>'}
+ else if(s.phase==='done'){label='演练完成！林可已验收归档';detail=open?'另一个事项还有一条脱敏草稿可顺手发送，也可以直接进入跨部门示例工作台。':'你已走完「自动脱敏 → 拍板发送 → 实测解锁 → 验收」全流程，下一步进入跨部门示例工作台！';button='<button class="sp-btn sp-primary" type="button" data-page="space">'+ic('arrow',14)+'进入跨部门工作台</button>'}
  else if(s.phase==='delivered'){label='顾宁已实测权限，提交了两份材料';detail='林可正在按约定验收。你可以在左侧查看顾宁的核验记录。'}
  else if(s.canVerify||s.phase==='answered'){label='脱敏答复已公开，顾宁正在实测权限';detail='只有顾宁实际打开资料夹并保存文件后，@Agent 才会解除阻塞。'}
  else {label='@Agent 发来了事项协调请求';detail=open>1?'右侧已默认展开私人依据并用删除线标出被屏蔽的敏感句。核对后点击确认发送（或勾选批量发送）。':'还有一条请求等你拍板，发送后可在左侧原问题下查看公开结果。'}
@@ -50,7 +50,7 @@ function left(s){
  const feed=first&&isMain?'<div class="sp-recent">'+reqs.map(reqMarkup).join('')+'</div>'+history:history+reqs.map(reqMarkup).join('');
  return '<article class="sp-pane sp-left" id="split-public" aria-label="顾宁看到的事项视角"><header class="sp-panehead sp-pane-head"><div class="sp-person sp-who">'+av('gu',36)+'<div><small>观察视角 · 交付负责人顾宁</small><h2>顾宁看到的事项讨论</h2></div></div><span class="sp-badge">'+ic('eye',13)+'👥 仅 3 位参与人可见</span></header><div class="sp-content">'+tabs+'<section class="sp-item-card"><div class="sp-itemline"><small>'+ic('items',13)+' 当前事项</small><span class="sp-status '+(s.phase==='done'&&isMain?'good':isMain&&first&&!verified?'warn':'')+'">'+e(status)+'</span></div><h3>'+e(it.title)+'</h3><p>'+e(goal)+'</p><div class="sp-people">'+ic('users',14)+' 沈悦、顾宁、林可</div></section><section class="sp-thread"><div class="sp-sectionhead"><b>'+ic('thread',16)+' 事项讨论</b><small>敏感私聊绝不出现在这里</small></div>'+feed+'</section>'+(isMain?origin(s,it):'')+'</div></article>';
 }
-function foot(){return '<footer class="sp-notes"><span>'+ic('lock',14)+' Step 2 独立演练 · 进度自动保存</span><button type="button" class="sp-link" data-page="solo">'+ic('play',13)+'从频道建项走一遍</button><button type="button" class="sp-link" data-sp-action="reset">'+ic('reload',13)+'重新演练</button><button type="button" class="sp-btn sp-primary" data-page="space">Step 3：进入 J3 跨部门工作台 →</button></footer>';}
+function foot(){return '<footer class="sp-notes"><span>'+ic('lock',14)+' Step 2 独立演练 · 进度自动保存</span><button type="button" class="sp-link" data-page="solo">'+ic('play',13)+'从频道建项走一遍</button><button type="button" class="sp-link" data-sp-action="reset">'+ic('reload',13)+'重新演练</button><button type="button" class="sp-btn sp-primary" data-page="space">Step 3：进入跨部门工作台 →</button></footer>';}
 function scrollPanel(el){if(!el)return;el.scrollIntoView({block:'nearest',behavior:'instant'});el.focus({preventScroll:true});}
 function follow(id){if(!visible())return;const s=state(),req=s.requests.find(q=>q.id===id);if(!req)return;selected=req.itemId;redrawPublic(s);
  const el=Array.from(ctx.main.querySelectorAll('[data-split-req]')).find(n=>n.dataset.splitReq===id);if(el){el.classList.add('sp-match');scrollPanel(el);}}

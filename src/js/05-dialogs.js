@@ -131,7 +131,7 @@
   function members(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return;
     const s=ctx.model.get(),list=Object.values(s.members);
-    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'J3 系列交付与运营空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验可见边界隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可关闭「队友自动响应」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
+    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'跨部门交付示例空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验可见边界隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可关闭「队友自动响应」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
     on(el,'[data-person]',b=>{ctx.closeModal();ctx.useIdentity(b.dataset.person);});
   }
   function tourHelp(ctx){
@@ -139,7 +139,7 @@
       const el=ctx.openModal('演练说明',box('90 秒双视角交互演练','你始终是对接人沈悦','左侧看顾宁可见的事项讨论，右侧是仅你可见的 @Agent 脱敏草稿箱。顾宁和林可的操作由本地演示自动模拟。')+
         '<div class="step-line"><i>1</i><div><b>看事项何时发问</b><p>顾宁发出清单时无需回执。资料夹权限影响后续交付时，@Agent 才向沈悦求助。</p></div></div>'+
         '<div class="step-line"><i>2</i><div><b>体验自动脱敏与拍板</b><p>右侧默认展开私人依据，已用删除线标出被剥离的敏感信息。核对后点击发送，或批量发送。</p></div></div>'+
-        '<div class="step-line"><i>3</i><div><b>演练完进入 J3 跨部门工作台</b><p>亲手跑通一次闭环后，点击底部按钮进入包含 6 位跨部门成员的真实 J3 工作空间继续探索。</p></div></div>'+
+        '<div class="step-line"><i>3</i><div><b>演练完进入跨部门工作台</b><p>亲手跑通一次闭环后，点击底部按钮进入包含 6 位跨部门成员的示例工作空间继续探索。</p></div></div>'+
         '<p class="demo-readout">这是本地模拟。只有你确认发送的正文会进入事项讨论。</p>'+footer(action('resume','继续演练','primary','play')));
       bind(el,'resume',ctx.closeModal);return;
     }
@@ -152,7 +152,7 @@
   }
   function guide(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return tourHelp(ctx);
-    const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','单入口 @Agent · 三道可见边界','J3 系列交付与运营空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
+    const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','单入口 @Agent · 三道可见边界','本示例空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
       '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，它会静默旁听多轮讨论，闲聊保持安静，捕捉到隐含约定才私下弹出「🔒 仅你可见」询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
       '<div class="step-line"><i>2</i><div><b>「我的工作台」脱敏草稿由你拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对 @Agent 划掉敏感话后拟好的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
       '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通自然聊天建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验可见边界隔离。</p></div></div>'+
@@ -160,7 +160,7 @@
       footer(action('reset','重置工作区','subtle','reload')+action('observe','体验静默观察建项','','eye')+action('start','进入 90 秒演练','primary','play')));
     bind(el,'start',()=>ctx.navigate('tour'));
     bind(el,'observe',()=>ctx.navigate('channel','delivery'));
-    bind(el,'reset',()=>{const n=ctx.openModal('重置工作区',box('重新开始','清除本工作区的演示操作？','J3 空间的消息、事项和日报会恢复为初始状态。独立演练的进度会保留。')+footer(action('back','保留当前进度')+action('confirm','确认重置','primary','reload')));bind(n,'back',()=>guide(ctx));bind(n,'confirm',()=>{ctx.closeModal();ctx.restoreDemo();});});
+    bind(el,'reset',()=>{const n=ctx.openModal('重置工作区',box('重新开始','清除本工作区的演示操作？','示例空间的消息、事项和日报会恢复为初始状态。独立演练的进度会保留。')+footer(action('back','保留当前进度')+action('confirm','确认重置','primary','reload')));bind(n,'back',()=>guide(ctx));bind(n,'confirm',()=>{ctx.closeModal();ctx.restoreDemo();});});
   }
   function search(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return;

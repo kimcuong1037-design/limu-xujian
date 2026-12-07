@@ -98,7 +98,7 @@ function panel(){
  if(t==='partial')return ask('你的跟进','<p>林可约定两份齐备后验收。这条“发给您了”只说明顾宁发出了清单。</p>'+actions(button('wait-pack','等材料齐备，不催回执'),button('ask-progress','问顾宁范围说明的进度',true)));
  if(t==='blocked')return daily()+ask('需要你出面','<p>客户能修改资料夹权限。你可以替顾宁说明需要编辑的内容，让她继续补齐范围说明。</p>'+actions(button('contact','向客户申请编辑权限')));
  if(t==='customer')return ask('你的客户消息',customerThread(true)+'<p>把这条原话同步给团队，顾宁就能重新试一下。</p>'+actions(button('relay','把客户回复同步到事项')));
- if(t==='done'){const r=w.LimuSpace.fromModel(M),h=i?.history||[],ok=h.filter(v=>v.actor==='lin').at(-1);return '<div class="tr-decision"><div class="tr-actionlabel">'+icon('circlecheck',16)+' 已归档</div><h3>客户验收资料交接已完成</h3><p>顾宁提交了两份材料，林可完成验收。现在可以进入真实的 J3 跨部门工作台继续体验。</p><div class="tr-stats"><div><b>'+s.beforeDone+' → '+r.counts.done+'</b><small>练习空间已完成事项</small></div><div><b>林可</b><small>验收人'+stampDate(ok?.time)+'</small></div></div><div class="tr-actions"><button type="button" class="tr-button" data-page="space">进入 J3 跨部门工作台 →</button><button type="button" class="tr-button tr-alt" data-page="tour">再看双视角脱敏演练</button></div></div>'}
+ if(t==='done'){const r=w.LimuSpace.fromModel(M),h=i?.history||[],ok=h.filter(v=>v.actor==='lin').at(-1);return '<div class="tr-decision"><div class="tr-actionlabel">'+icon('circlecheck',16)+' 已归档</div><h3>客户验收资料交接已完成</h3><p>顾宁提交了两份材料，林可完成验收。现在可以进入跨部门示例工作台继续体验。</p><div class="tr-stats"><div><b>'+s.beforeDone+' → '+r.counts.done+'</b><small>练习空间已完成事项</small></div><div><b>林可</b><small>验收人'+stampDate(ok?.time)+'</small></div></div><div class="tr-actions"><button type="button" class="tr-button" data-page="space">进入跨部门工作台 →</button><button type="button" class="tr-button tr-alt" data-page="tour">再看双视角脱敏演练</button></div></div>'}
  return '';
 }
 function evidence(){

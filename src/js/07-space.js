@@ -278,7 +278,7 @@ function compact(ctx,r,pending){
 }
 function draw(ctx,r,o){
  const isToday=o.isCurrent, itemsBy=new Map(r.items.map(i=>[i.id,i]));
- const wsName=ctx.model?.get()?.workspace || 'J3 系列交付与运营空间';
+ const wsName=ctx.model?.get()?.workspace || '跨部门交付示例空间';
  const evidence=(ids,key)=>ids.filter(id=>itemsBy.has(id)).map(id=>'<button type="button" class="spx-ref" data-spx-record="'+e(id)+'">'+ic(key||'file',12)+e(itemsBy.get(id).title)+ic('next',11)+'</button>').join('');
  const cards=[
  ['layers','事项总数',r.counts.total,'全部已收录事项','violet','all'],

@@ -21,7 +21,7 @@
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
     <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
-    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">J3 跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
+    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
    </div></header>
    <div class="hm-wrap">
     <section class="hm-hero" aria-labelledby="hm-title">
@@ -43,7 +43,7 @@
        <div class="hm-funnel-actions">
          <button type="button" class="hm-cta-primary" data-page="tour">亲手试一遍（90 秒交互演练） ${arrow(false)}</button>
          <button type="button" class="hm-cta-mint" data-page="channel" data-chan="delivery">${icon('eye',15)} 体验「自然聊天 → 静默建项」</button>
-         <button type="button" class="hm-cta-secondary" data-page="space">进入 J3 工作台 ${arrow(true)}</button>
+         <button type="button" class="hm-cta-secondary" data-page="space">进入示例工作台 ${arrow(true)}</button>
        </div>
      </div>
     </section>
@@ -62,7 +62,7 @@
       <p>序间底层采用 <strong>Router-Worker 权限域隔离架构</strong>：前台统一使用 <code>@Agent</code> 入口，后端由 Router 按数据边界自动分流至完全独立的个人私密、事项内与空间汇总执行单元，上下文物理隔离、互不共享记忆，从机制上保证私聊与未发草稿绝不外泄。</p>
      </details>
     </section>
-    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入 J3 跨部门工作台 ${arrow(true)}</button></div></footer>
+    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入跨部门工作台 ${arrow(true)}</button></div></footer>
    </div></div>`;
   // Old Base64 MP3 narration stripped (it referenced legacy 3-Agent naming); runs cleanly as silent subtitled film.
   const story=host.LimuHomeStory.mount(main.querySelector('[data-home-story-host]'),{audioSrc:''});

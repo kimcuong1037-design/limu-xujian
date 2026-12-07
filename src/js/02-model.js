@@ -149,7 +149,7 @@
         event('yang','16:40','收到盘点差异，联动信息专员与周衡核对 2 台测试机去向。','2026-12-02'),
         event('yang','09:38','已完成台账更新与重贴资产码，提交张茂复核归档。')]})
     ].map(sync);
-    return {version:VERSION,date:DAY,space:'序间',workspace:'J3 系列交付与运营空间',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'j317-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'J317 温筛加测与分批发货排期',description:'客户临时要求 J317 补做 5 天温筛与 J 检，又希望周五先发首批。周衡提出 M1 工程验证批次（周五）与 M2 完整温筛正式批次（下周三）分批方案，需确认范围与交检门禁。'},sequence:16,minute:600};
+    return {version:VERSION,date:DAY,space:'序间',workspace:'跨部门交付示例空间',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'j317-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'J317 温筛加测与分批发货排期',description:'客户临时要求 J317 补做 5 天温筛与 J 检，又希望周五先发首批。周衡提出 M1 工程验证批次（周五）与 M2 完整温筛正式批次（下周三）分批方案，需确认范围与交检把关。'},sequence:16,minute:600};
   }
   const seed = () => practice ? seedPractice() : seedWorkspace();
   const participantIds=(i,extras=[])=>[...new Set([i.follower,i.owner,i.nominated,i.reviewer,...(i.coOwners||[]),...(i.participants||[]),...extras].filter(x=>Object.hasOwn(members,x)))];
@@ -176,6 +176,8 @@
           if(!list.some(m=>m.id===ref.messageId))list.push(defaults.messages[ref.channel].find(m=>m.id===ref.messageId));
         }
       }
+    } else if(!d.workspace || d.workspace==='J3 系列交付与运营空间'){
+      d.workspace='跨部门交付示例空间';
     }
     return agentsFor(Object.assign(d,{members:clone(members),channels:clone(channels),discovery:discovery(d.discovery)}));
   }
