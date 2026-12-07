@@ -233,18 +233,22 @@ function observeCard(s,l){
   : '<span class="sv-mode-pill is-fast">⚡ 轻量直达</span>';
  const nomName=l.nominated&&s.members[l.nominated]?s.members[l.nominated].name:'待确认';
  const revName=l.reviewer&&s.members[l.reviewer]?s.members[l.reviewer].name:'待确认';
+ const authors=[...new Set(msgs.map(m=>m.author===s.identity?'你':(s.members[m.author]?.name||'同事')))];
  const quotes=msgs.map(m=>{
   const who=m.author===s.identity?'你':(s.members[m.author]?.name||'同事');
   const snippet=m.text.length>56?m.text.slice(0,55)+'…':m.text;
   return '<button type="button" class="obs-quote" data-obs-jump="'+esc(m.id)+'"><b>'+esc(who)+'</b><span>“'+esc(snippet)+'”</span></button>';
  }).join('');
+ const evidenceBody=(l.reason?'<p class="obs-reason">'+esc(l.reason)+'</p>':'')+(quotes?'<div class="obs-quotes">'+quotes+'</div>':'')+(l.summary?'<p class="obs-summary">'+esc(l.summary)+'</p>':'');
+ const evidenceLabel=msgs.length>1?'查看串联的 '+msgs.length+' 条原话':'查看关联原话';
+ const evidenceToggle=evidenceBody
+  ? '<details class="obs-evidence"><summary>'+icon('chev',12)+'<span>'+evidenceLabel+(authors.length?'（'+esc(authors.join('、'))+'）':'')+'</span></summary><div class="obs-evidence-body">'+evidenceBody+'</div></details>'
+  : '';
  return '<aside class="obs-card" data-obs-card="'+esc(l.id)+'" aria-label="@Agent 静默观察询问卡（仅你可见）">'+
   '<header class="obs-head"><span class="obs-private-pill">'+icon('lock',12)+' 仅你可见 · @Agent 私下提醒</span><span class="obs-turn-tag">'+(msgs.length>1?'串联 '+msgs.length+' 句原话':'捕捉到隐含约定')+'</span></header>'+
   '<h3 class="obs-title">要把「'+esc(l.title)+'」建项跟进吗？</h3>'+
-  '<p class="obs-reason">'+esc(l.reason||'在讨论中捕捉到隐含的工作承诺与时间节点。')+'</p>'+
-  (quotes?'<div class="obs-quotes">'+quotes+'</div>':'')+
-  '<div class="obs-plan">'+modePill+'<span>拟议负责人：<b>'+esc(nomName)+'</b></span><span>拟议验收人：<b>'+esc(revName)+'</b></span></div>'+
-  (l.summary?'<p class="obs-summary">'+esc(l.summary)+'</p>':'')+
+  '<div class="obs-plan">'+modePill+'<span>负责：<b>'+esc(nomName)+'</b></span><span>验收：<b>'+esc(revName)+'</b></span></div>'+
+  evidenceToggle+
   '<div class="obs-actions">'+
    '<button type="button" class="button primary obs-btn-main" data-obs-accept="'+esc(l.id)+'">'+icon('check',14)+' 一键建项</button>'+
    '<button type="button" class="button obs-btn-edit" data-lead="'+esc(l.id)+'">调整后建项</button>'+
