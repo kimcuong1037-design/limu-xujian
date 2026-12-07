@@ -29,7 +29,7 @@
   const stages={draft:'待协商',proposed:'待确认',active:'进行中',review:'待验收',done:'已完成',cancelled:'已取消'};
   const state={filter:'all',query:''};
   const closed=i=>i.stage==='done'||i.stage==='cancelled';
-  const member=(s,id)=>s.members[id]||(s.agents?.[id]?{name:s.agents[id].label,role:'事项域 Worker',initial:'A'}:{name:'待约定',role:'',initial:'·'});
+  const member=(s,id)=>s.members[id]||(s.agents?.[id]?{name:s.agents[id].label,role:'@Agent · 事项跟进',initial:'A'}:{name:'待约定',role:'',initial:'·'});
   const name=(s,id)=>member(s,id).name;
   const av=(s,id)=>window.LimuUI&&s.members[id]?window.LimuUI.av(id,22):'<span class="sv-av sv-av-'+e(id||'none')+'" aria-hidden="true">'+(id?e((name(s,id)||'·').slice(-1)):'·')+'</span>';
   const badge=i=>'<span class="sv-badge sv-badge-'+e(i.stage)+'"><i></i>'+e(stages[i.stage]||i.status)+'</span>';
@@ -75,7 +75,7 @@
   }
   function renderItems(ctx){
     const s=ctx.model.get(),items=s.items,options=[['all','全部事项',items.length],['open','跟进中',items.filter(i=>!closed(i)).length],['closed','已结束',items.filter(closed).length]];
-    const html=pageHead('事项中心','沿着一件事，查看原话、双速契约、责任人与客观留痕。','<span class="scope-badge scope-item">👥 事项域 · 按参与人隔离</span>')+
+    const html=pageHead('事项中心','沿着一件事，查看原话、双速契约、责任人与客观留痕。','<span class="scope-badge scope-item">👥 仅事项参与人可见</span>')+
       '<div class="sv-toolbar"><div class="sv-seg" role="group" aria-label="事项筛选">'+options.map(([key,label,n])=>'<button type="button" data-filter="'+key+'" aria-pressed="'+(state.filter===key)+'" class="'+(state.filter===key?'selected':'')+'">'+label+'<b>'+n+'</b></button>').join('')+'</div><label class="sv-search">'+g('search',16)+'<input aria-label="搜索事项" placeholder="搜索事项、编码或负责人" maxlength="80" value="'+e(state.query)+'"></label></div>'+
       '<div class="sv-list-head"><span>事项名称</span><span>状态</span><span>负责人</span><span>当前期限</span></div><div class="sv-results"></div>';
     const el=mount(ctx,'items',html);
@@ -93,7 +93,7 @@
     const dynLeads=(s.discovery?.leads||[]).filter(l=>l.owner===me&&l.status==='new');
     const actionTotal=inbox.readyCount+(hasClue?1:0)+dynLeads.length+directMine.length;
 
-    const leadCard=hasClue?'<article class="sv-lead"><div class="sv-leadtop"><span class="sv-glyph">'+g('stars',22)+'</span><span class="sv-label">新发现建项线索 · # 项目交付与交检</span><span class="scope-badge scope-private">🔒 个人私域 · 仅你可见</span></div><h2>'+e(suggest.title)+'，要建项跟进吗？</h2><p>'+e(suggest.description)+'</p><div class="sv-quote">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检，但仍希望周五能先发首批。”<small>沈悦 · # 项目交付与交检</small></div><div class="sv-actions">'+button('suggest','查看建项建议','primary','stars')+'</div></article>':'';
+    const leadCard=hasClue?'<article class="sv-lead"><div class="sv-leadtop"><span class="sv-glyph">'+g('stars',22)+'</span><span class="sv-label">新发现建项线索 · # 项目交付与交检</span><span class="scope-badge scope-private">🔒 仅你可见</span></div><h2>'+e(suggest.title)+'，要建项跟进吗？</h2><p>'+e(suggest.description)+'</p><div class="sv-quote">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检，但仍希望周五能先发首批。”<small>沈悦 · # 项目交付与交检</small></div><div class="sv-actions">'+button('suggest','查看建项建议','primary','stars')+'</div></article>':'';
     const restoreClue=(me==='shen'&&suggest.status==='ignored')?'<div class="sv-restore">'+button('restore','重新查看被忽略的 J317 建项建议','text')+'</div>':'';
     const dynCards=dynLeads.map(l=>{
       const turns=(l.sourceIds&&l.sourceIds.length)||1;
@@ -103,8 +103,8 @@
     const directCards=directMine.map(i=>'<button type="button" class="sv-followrow" data-my-action data-sv-item="'+e(i.id)+'"><span class="sv-rowicon t-'+e(i.stage)+'">'+g(i.stage==='review'?'scope':i.scopeOpen?'alert':'flag')+'</span><span><strong>'+e(nextAction(i))+'</strong><small>'+e(i.code)+' · '+e(i.title)+' · '+e(i.mode==='fast'?'轻量直达':'里程碑')+'</small></span>'+badge(i)+g('chevron',15)+'</button>').join('');
 
     const noAction=!actionTotal?blank('check','太棒了，当前没有待你拍板的事项','其他成员接受责任或完成前置步骤前，系统不会无故打扰你。'):'';
-    const npcState=ctx.isNpcAuto?.()?'开启（操作后队友自动回应）':'关闭（可切换 6 位成员体验私域隔离）';
-    const html=pageHead('我的工作台','聚焦「待我拍板」与我参与的全部工作，所有私域依据与脱敏草稿仅你本人可见。','<span class="scope-badge scope-private">🔒 个人私域 Worker · 仅你可见</span>')+
+    const npcState=ctx.isNpcAuto?.()?'开启（操作后队友自动回应）':'关闭（可切换 6 位成员体验可见边界隔离）';
+    const html=pageHead('我的工作台','聚焦「待我拍板」与我参与的全部工作，所有私人依据与脱敏草稿仅你本人可见。','<span class="scope-badge scope-private">🔒 仅你可见 · @Agent 私下提醒</span>')+
       '<div class="sv-identityline">'+av(s,me)+'<span>当前身份 <b>'+e(who.name)+'</b><em>·</em>'+e(who.role)+'<em>·</em>队友自动响应：'+e(npcState)+'</span>'+button('switch','切换演示身份','text','swap')+'</div>'+
       '<section class="sv-layer" aria-label="第一层：待我拍板">'+
         section('stars','一、待我拍板（Action Inbox）',actionTotal?actionTotal+' 项已去重':'已清空')+
@@ -116,7 +116,7 @@
       '<details class="sv-global-wrap" open><summary>'+g('layers',16)+'<strong>二、我跟进与参与的全局视图</strong><span>'+following.length+' 项进行中</span>'+g('chevron',14)+'</summary>'+
         (following.length?'<div class="sv-followlist">'+itemRows(s,following,me)+'</div>':blank('layers','还没有参与的事项','在频道里 @Agent 建项或关联事项后，会集中呈现在这里。'))+
       '</details>'+
-      '<div class="sv-footnote">'+g('lock',14)+'个人私域 Worker 仅使用你已授权的上下文；划掉的敏感信息绝不进入事项域或空间日报。</div>';
+      '<div class="sv-footnote">'+g('lock',14)+'@Agent 在这里仅使用你已授权的私人上下文；划掉的敏感信息绝不进入事项讨论或空间日报。</div>';
     const el=mount(ctx,'personal',html);
     linked(el,ctx);
     click(el,'[data-sv-action="suggest"]',()=>ctx.openSuggest());
@@ -126,12 +126,12 @@
   function renderBrief(ctx){
     const s=ctx.model.get(),d=ctx.model.insights(), facts=d.facts||[],q=d.questions||[],risks=d.risks||[];
     const record=(r,css,icon,tag)=>'<article class="sv-record '+css+'"><span class="sv-recicon">'+g(icon,18)+'</span><div><span class="sv-kicker">'+e(tag)+'</span><h4>'+e(r.title)+'</h4><p>'+e(r.text)+'</p><div class="sv-sourcelinks">'+[...new Set(r.itemIds||(r.itemId?[r.itemId]:[]))].map(id=>{const i=s.items.find(x=>x.id===id);return i?'<button type="button" data-sv-item="'+e(id)+'">'+g('link',13)+e(i.title)+g('chevron',11)+'</button>':''}).join('')+'</div></div></article>';
-    const html=pageHead('事项动态','随事项操作实时更新的共享事实、待核实口径与排期冲突。每日归档保存在空间日报。','<span class="scope-badge scope-space">📊 空间汇总域 · 仅共享元数据</span>')+
+    const html=pageHead('事项动态','随事项操作实时更新的共享事实、待核实口径与排期冲突。每日归档保存在空间日报。','<span class="scope-badge scope-space">📊 仅看公开进度 · 不含私聊</span>')+
       '<div class="sv-summary">'+[[facts.length,'已确认变化','check','green'],[q.length,'待核实口径','scope','gold'],[risks.length,'待协调排期','layers','purple']].map(([n,label,ic,t])=>'<div class="sv-stat '+t+'"><span>'+g(ic,16)+e(label)+'</span><strong>'+n.toString().padStart(2,'0')+'</strong></div>').join('')+'</div>'+
-      section('layers','待协调排期','空间汇总 Worker 推断')+(risks.length?risks.map(r=>record(r,'sv-risk','layers','跨事项交检提醒')).join(''):blank('check','当前未发现交检验收重叠','同一位验收人的已确认安排发生重叠时，会在这里提示。'))+
+      section('layers','待协调排期','@Agent 空间汇总提示')+(risks.length?risks.map(r=>record(r,'sv-risk','layers','跨事项交检提醒')).join(''):blank('check','当前未发现交检验收重叠','同一位验收人的已确认安排发生重叠时，会在这里提示。'))+
       section('scope','待核实口径','需当事人澄清')+(q.length?q.map(r=>record(r,'sv-question','scope','等待核实')).join(''):blank('check','暂无待核实口径','已澄清的疑点不会重复提醒。'))+
       section('pulse','已确认变化','来自事项记录')+(facts.length?facts.map(r=>record(r,'sv-fact','check',r.time||'事项更新')).join(''):blank('pulse','暂无事项变化','团队确认的交付和验收会在这里呈现。'))+
-      '<div class="sv-footnote">'+g('lock',14)+'汇总范围仅限已共享的事项、约定和期限，不包含个人私域数据。</div>';
+      '<div class="sv-footnote">'+g('lock',14)+'汇总范围仅限已公开的事项状态、约定和期限，绝不触达任何个人私聊与未发草稿。</div>';
     const el=mount(ctx,'brief',html);linked(el,ctx);
   }
   const svTabs=[['talk','讨论','msg'],['overview','概览','list'],['record','记录','pulse']];
@@ -174,9 +174,9 @@
       const verifyButtons=verify?'<div class="sv-verify-actions" aria-label="记录核验结果">'+button('verify-pass','核验通过，解除阻塞','primary','check')+button('verify-return','仍受阻，退回协调','alt','flag')+'</div>':'';
       const continuation=!mine&&handoff?'<div class="sv-verify-actions">'+button('handoff','已解决，转交'+next+'核验','primary','send')+'</div>':'';
       const actions=(mine?'<div class="sv-talk-response">'+replyForm+draft+'</div>':'')+verifyButtons+continuation;
-      return '<article class="sv-talk-row sv-talk-request'+(mine?' is-mine':'')+'" data-work-request="'+e(c.requestId)+'" tabindex="-1"><div class="sv-talk-by"><span class="sv-talk-agent" aria-hidden="true">'+g('stars',14)+'</span><strong>'+e(agent?.label||c.agentLabel||'事项域 Worker')+'</strong><time>'+when(c)+'</time>'+flag+'</div><p class="sv-talk-text"><b>@'+e(name(s,c.to))+'</b> '+e(c.text)+'</p>'+nested+actions+'</article>';
+      return '<article class="sv-talk-row sv-talk-request'+(mine?' is-mine':'')+'" data-work-request="'+e(c.requestId)+'" tabindex="-1"><div class="sv-talk-by"><span class="sv-talk-agent" aria-hidden="true">'+g('stars',14)+'</span><strong>'+e(agent?.label||c.agentLabel||'@Agent · 事项跟进')+'</strong><time>'+when(c)+'</time>'+flag+'</div><p class="sv-talk-text"><b>@'+e(name(s,c.to))+'</b> '+e(c.text)+'</p>'+nested+actions+'</article>';
     }
-    const ask=memberCanSee&&openItem?'<details class="sv-talk-write sv-talk-ask" data-work-ask-open><summary>'+g('stars',13)+' 请 @Agent 提问</summary><form data-work-ask><label class="sv-field">向谁提问<select name="to" required><option value="" selected disabled>选择事项参与人</option>'+participants.map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+' · '+e(member(s,id).role)+'</option>').join('')+'</select></label><label class="sv-field">需要对方确认什么？<textarea name="text" rows="2" maxlength="1200" required placeholder="写下一个具体问题…"></textarea></label><div class="sv-talk-submit"><small>由事项域 Worker 署名，仅本事项参与人可见。</small><button type="submit" class="sv-b sv-primary">'+g('send',14)+'确认发送事项请求</button></div><p class="sv-form-error" role="status"></p></form></details>':'';
+    const ask=memberCanSee&&openItem?'<details class="sv-talk-write sv-talk-ask" data-work-ask-open><summary>'+g('stars',13)+' 请 @Agent 提问</summary><form data-work-ask><label class="sv-field">向谁提问<select name="to" required><option value="" selected disabled>选择事项参与人</option>'+participants.map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+' · '+e(member(s,id).role)+'</option>').join('')+'</select></label><label class="sv-field">需要对方确认什么？<textarea name="text" rows="2" maxlength="1200" required placeholder="写下一个具体问题…"></textarea></label><div class="sv-talk-submit"><small>由 @Agent 署名发送，仅本事项参与人可见。</small><button type="submit" class="sv-b sv-primary">'+g('send',14)+'确认发送事项请求</button></div><p class="sv-form-error" role="status"></p></form></details>':'';
     const addComment=openItem?'<details class="sv-talk-write sv-talk-note" data-talk-compose><summary>'+g('msg',14)+' 写一条发言</summary><form data-sv-form="comment"><label class="sv-field">以'+e(me)+'的身份发言<textarea rows="2" name="note" maxlength="1200" required placeholder="补充这件事的进展或问题…"></textarea></label><div class="sv-talk-submit"><small>发送到本事项的讨论中。</small><button type="submit" class="sv-b sv-primary">'+g('send',14)+'发送讨论</button></div><p class="sv-form-error" aria-live="polite"></p></form></details>':'';
     const pending=priority.length?'<div class="sv-talk-priority"><strong><i></i>等你答复</strong><span>'+priority.length+' 条</span></div>'+priority.map(request).join(''):'';
     const rest=other.length?((priority.length?'<div class="sv-talk-divider">其他发言</div>':'')+other.map(c=>c.kind==='agent-request'?request(c):ordinary(c)).join('')):'';
@@ -207,7 +207,7 @@
       const hand=intent==='handoff';
       const out=q?M.workspaceResponses.answer(q,txt,{intent:hand?'handoff':'reply',verifier:fd.get('verifier')||undefined}):M.askForUpdate(id,fd.get('to'),txt);
       if(!out?.ok){error.textContent=out?.error||'暂时无法发送，请检查当前事项和身份。';return;}
-      ctx.toast(q?(out.skipped?'这条请求已有回复，无需重复发送。':hand?'已公开新事实，并转交核验人实测核验。':'你的进展回复已写回原请求。'):'事项域 Worker 已发出提问。');
+      ctx.toast(q?(out.skipped?'这条请求已有回复，无需重复发送。':hand?'已公开新事实，并转交核验人实测核验。':'你的进展回复已写回原请求。'):'@Agent 已发出定向提问。');
       ctx.refresh();update({tab:'talk',requestId:out.nextRequestId||q||out.requestId||out.id});
       if(q&&!out.skipped)ctx.onWorkspaceAction?.(hand?'handoff':'answer',id,out);
     }
@@ -250,7 +250,7 @@
       if(canDeliver(i,me))actions=hasQuestion?mainBtn('scope','核实并澄清口径','scope'):mainBtn('deliver','提交'+msLabel,'file');
     }
     if(i.stage==='review'){actionTitle=msLabel+'待验收';actionNote='已记录交付。请'+name(s,i.reviewer)+'根据约定决定是否通过。';if(me===i.reviewer)actions=mainBtn('approve','验收通过','check')+button('changes','要求修改','alt');}
-    if(closed(i)){actionTitle=i.stage==='done'?'事项已完成':'事项已取消';actionNote='事项域 Worker 已停止日常催办，所有交付记录与客观证据链永久可查。';}
+    if(closed(i)){actionTitle=i.stage==='done'?'事项已完成':'事项已取消';actionNote='@Agent 已停止日常跟进催办，所有交付记录与客观证据链永久可查。';}
     if(!closed(i)&&!can&&actor&&!actions)actions=button('switch-next','切换为'+name(s,actor)+'亲自操作','alt','swap');
     const dateField=(key,label,value)=>'<label class="sv-field">'+e(label)+'<input type="date" required name="'+e(key)+'" value="'+e(value)+'"></label>';
     const proposeDefault=i.proposal||{};
@@ -266,11 +266,11 @@
     const memberOpts=Object.values(s.members).map(p=>'<option value="'+e(p.id)+'">'+e(p.name)+' · '+e(p.role)+'</option>').join('');
     const coOwnerChecks=Object.values(s.members).filter(p=>p.id!==i.owner).map(p=>'<label class="sv-check-pill"><input type="checkbox" name="coOwner" value="'+e(p.id)+'" '+((i.coOwners||[]).includes(p.id)?'checked':'')+'>'+e(p.name)+' · '+e(p.role)+'</label>').join('');
     const fs={
-      block:['记录阻塞',noteEntry('什么情况使工作无法继续？','写下具体缺什么，以及判断的依据。')+'<label class="sv-field">下一步由谁协调<select name="who">'+(agent?.participants||[]).map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+'</option>').join('')+'</select></label>'+pickDependency+'<p class="sv-proofline">事项域 Worker 会在讨论里向这位参与人发出定向请求。</p>','记录阻塞并通知协调人'],
+      block:['记录阻塞',noteEntry('什么情况使工作无法继续？','写下具体缺什么，以及判断的依据。')+'<label class="sv-field">下一步由谁协调<select name="who">'+(agent?.participants||[]).map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+'</option>').join('')+'</select></label>'+pickDependency+'<p class="sv-proofline">@Agent 会在本事项讨论里向这位参与人发出定向请求。</p>','记录阻塞并通知协调人'],
       ...(coord?{handoff:['已解决，转交'+verifierName+'核验',noteEntry('新核实的解决事实','写明提供方、内容，以及你核实到的新进展。')+verifierChoice(s,i,blocker,'required')+'<p class="sv-proofline">提交后会公开这条进展，并请核验人实测确认。核验通过前阻塞仍保留。</p>','公开进展并转交核验']}:{}),
       ...(verifying?{'verify-pass':['核验通过，解除阻塞',noteEntry('实际核验的依据','你检查/实测了什么？写明可以恢复推进的结果。'),'确认核验通过，解除阻塞'],'verify-return':['仍受阻，退回协调',noteEntry('核验依据与仍缺的内容','写明实测结果，以及协调人还需要补充什么。'),'保留阻塞并退回协调']}:{}),
-      reassign:['转派职责（Reassign）','<label class="sv-field">转派哪项职责<select name="roleScope"><option value="owner">交付负责人</option><option value="reviewer">验收人</option>'+(blocker?'<option value="coordinator">阻塞协调人</option><option value="verifier">阻塞核验人</option>':'')+'</select></label><label class="sv-field">转派给谁<select name="target" required>'+memberOpts+'</select></label>'+noteEntry('公开转派原因','例如：原负责人休假 / 交检窗口冲突，改由其他同事接手。')+'<p class="sv-proofline">转派记录会公开写入事项历史，并自动更新事项域参与人权限。</p>','确认转派'],
-      coowners:['设置协办人（Co-owner）','<p class="sv-proofline">协办人可查看事项域讨论并协助提交材料，但主交付负责人（'+e(name(s,i.owner||i.nominated))+'）职责保持唯一。</p><div class="sv-check-grid">'+coOwnerChecks+'</div>','保存协办人'],
+      reassign:['转派职责（Reassign）','<label class="sv-field">转派哪项职责<select name="roleScope"><option value="owner">交付负责人</option><option value="reviewer">验收人</option>'+(blocker?'<option value="coordinator">阻塞协调人</option><option value="verifier">阻塞核验人</option>':'')+'</select></label><label class="sv-field">转派给谁<select name="target" required>'+memberOpts+'</select></label>'+noteEntry('公开转派原因','例如：原负责人休假 / 交检窗口冲突，改由其他同事接手。')+'<p class="sv-proofline">转派记录会公开写入事项历史，并自动更新本事项可见成员名单。</p>','确认转派'],
+      coowners:['设置协办人（Co-owner）','<p class="sv-proofline">协办人可查看本事项讨论并协助提交材料，但主交付负责人（'+e(name(s,i.owner||i.nominated))+'）职责保持唯一。</p><div class="sv-check-grid">'+coOwnerChecks+'</div>','保存协办人'],
       reschedule:['调整验收时段',slotField+noteEntry('公开的调整原因','例如：周五上午已有立项评审，将此项交检移至下午。'),'保存验收安排'],
       propose:['提出交付方案', propFields+'<label class="sv-field">验收约定<textarea name="note" rows="2" maxlength="1200" required>'+e(proposeDefault.note||(isRelease?'M1 供客户开展功能验证；M2 完成 5 天温筛与 J 检后正式放行。':''))+'</textarea></label>','提交方案'],
       negotiate:['请求调整方案',noteEntry('要调整什么？','写下需要重新协商的日期、范围或交检条件。'),'退回协商'],
@@ -290,7 +290,7 @@
     const followNote=blocker?blocker.note:actionNote;
     const fact=blocker?.fact,reason=blocker?.returnReason,latest=fact?.text?'<p class="sv-block-update"><b>'+e(name(s,fact.by))+'报告</b> '+e(fact.text)+'</p>':'';
     const returned=reason?'<p class="sv-block-update"><b>核验退回</b> '+e(typeof reason==='string'?reason:reason.text||reason.note||'请查看核验回复。')+'</p>':'';
-    const actionBlock='<section class="sv-next sv-agent-follow '+(closed(i)?'is-closed':blocker?'is-blocked':'')+'"><div class="sv-next-k">'+g(closed(i)?'check':agent?'stars':'flag',15)+(agent?'事项域 Worker 跟进':'当前进度')+'</div><strong>'+e(followTitle)+'</strong><p>'+e(followNote)+'</p>'+(upstream?'<p class="sv-proofline">跨频道依赖 · # '+e(originName(upstream))+' · '+e(upstream.title)+'</p>':'')+latest+returned+(!inlineForm&&controls?'<div class="sv-actions">'+controls+'</div>':'')+'</section>'+inlineForm;
+    const actionBlock='<section class="sv-next sv-agent-follow '+(closed(i)?'is-closed':blocker?'is-blocked':'')+'"><div class="sv-next-k">'+g(closed(i)?'check':agent?'stars':'flag',15)+(agent?'@Agent 跟进中':'当前进度')+'</div><strong>'+e(followTitle)+'</strong><p>'+e(followNote)+'</p>'+(upstream?'<p class="sv-proofline">跨频道依赖 · # '+e(originName(upstream))+' · '+e(upstream.title)+'</p>':'')+latest+returned+(!inlineForm&&controls?'<div class="sv-actions">'+controls+'</div>':'')+'</section>'+inlineForm;
     const artifact=m=>{const d=m.deliverable;if(!d)return '';const u=safeUrl(d.url);return '<div class="sv-artifact"><span class="sv-rowicon">'+g('file',18)+'</span><div><h4>'+e(d.name)+'</h4><p>'+e(m.name)+' · '+e(name(s,d.by))+'已提交'+(d.note?' · '+e(d.note):'')+'</p></div>'+(u?'<a class="sv-b sv-alt" target="_blank" rel="noopener noreferrer" href="'+e(u)+'">打开链接 '+g('arrow',14)+'</a>':'')+'</div>';};
     const reviewMilestone=!blocker&&i.stage==='review'&&current?.status==='review'?current:null;
     const artifactNodes=(i.milestones||[]).filter(m=>m!==reviewMilestone).map(artifact).join('');
@@ -303,7 +303,7 @@
     let body='';
     const stepLabels=isFast?['推进','验收','结束']:['协商','推进','验收','结束'];
     const steps=i.stage==='cancelled'?'':'<div class="sv-steps" aria-label="事项阶段">'+stepLabels.map((x,k)=>'<span '+(k===step?'aria-current="step" ':'')+'class="'+(k<step?'past':k===step?'current':'')+'"><i>'+(k<step?g('check',10):'')+'</i>'+x+'</span>').join('')+'</div>';
-    const visibility=agent?'<p class="sv-members-note">'+g('lock',14)+'权限域隔离：本事项域 Worker 的定向请求仅对 '+e(agent.participants.map(p=>name(s,p)).join('、'))+'（'+agent.participants.length+' 人）可见。</p>':'';
+    const visibility=agent?'<p class="sv-members-note">'+g('lock',14)+'可见边界：@Agent 在本事项里的定向请求仅对 '+e(agent.participants.map(p=>name(s,p)).join('、'))+'（'+agent.participants.length+' 人）可见，不会串到其他私聊或无关事项。</p>':'';
     const reviewActions=reviewMilestone?
       '<section class="sv-review-package" data-item-target="review" tabindex="-1" aria-label="本次待验收的交付物与验收操作">'+
       section('file','本次待验收','交付物')+(artifact(reviewMilestone)||'<p class="sv-proofline">这次提交没有附交付物。</p>')+scopeAgreement+actionBlock+'</section>':
@@ -311,7 +311,7 @@
     if(tab==='overview')body=reviewActions+steps+itemMeta+proposedDates+(miles?section('flag',isFast?'交付目标':'交付里程碑','')+'<div class="sv-miles">'+miles+'</div>':'')+sched+(reviewMilestone?'':scopeAgreement)+(artifactNodes?section('file','已提交的交付物','')+artifactNodes:'')+visibility+(!closed(i)&&me===i.follower&&form!=='cancel'?'<div class="sv-cancelwrap">'+button('cancel','取消事项','text')+'</div>':'');
     if(tab==='record')body=window.LimuItemRecord.render(s,i,{kind:recordKind});
     if(tab==='talk')body=workDiscussion(s,i,agent,ctx.model.workspaceInbox?.());
-    const scopeTag=agent?'<span class="scope-badge scope-item">👥 事项域 · 仅 '+agent.participants.length+' 位参与人可见</span>':'';
+    const scopeTag=agent?'<span class="scope-badge scope-item">👥 仅 '+agent.participants.length+' 位参与人可见</span>':'';
     const head='<div class="subview sv-detail"><header class="sv-detailhead"><div class="sv-crumb"><b>'+e(i.code||'事项')+'</b><i></i># '+e(channelName(s,i.channel))+' '+modePill(i)+' '+scopeTag+'</div><div class="sv-titleline"><h2>'+e(i.title)+'</h2>'+badge(i)+'</div><p>'+e(i.description||'持续跟进相关约定和交付。')+'</p></header>'+
       '<div class="sv-detailtabs" role="group" aria-label="事项详情分类">'+svTabs.map(([k,t,ic])=>'<button type="button" data-sv-tab="'+k+'" aria-pressed="'+(tab===k)+'" class="'+(tab===k?'selected':'')+'">'+g(ic,15)+t+'</button>').join('')+'</div>';
     const el=ctx.openModal('事项详情',head+'<div class="sv-detailbody">'+body+'</div><footer class="sv-detailfoot">'+g('user',14)+'当前演示身份为 '+e(person.name)+' · '+e(person.role)+'</footer></div>');

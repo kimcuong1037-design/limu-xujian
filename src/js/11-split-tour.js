@@ -15,16 +15,16 @@ function head(s){const i=stage(s);return '<header class="sp-demohead"><div class
 function guidance(s){
  const open=s.requests.filter(q=>q.status==='open').length;
  let label,detail,button='';
- if(s.phase==='opening'){label='清单已发出，还差一份范围说明';detail='双方约定两份齐备后一起验收，沈悦无需回复“收到”。点击右侧按钮触发权限阻塞，亲手体验私域脱敏拍板。';button='<button class="sp-btn sp-primary" type="button" data-sp-action="advance">'+ic('play',14)+'触发权限阻塞 · 开始 90 秒演练</button>'}
- else if(s.phase==='done'){label='演练完成！林可已验收归档';detail=open?'另一个事项还有一条脱敏草稿可顺手发送，也可以直接进入真实的 J3 跨部门工作台。':'你已走完「私域脱敏 → 拍板发送 → 实测解锁 → 验收」全流程，下一步进入 J3 跨部门工作台！';button='<button class="sp-btn sp-primary" type="button" data-page="space">'+ic('arrow',14)+'进入 J3 跨部门工作台</button>'}
+ if(s.phase==='opening'){label='清单已发出，还差一份范围说明';detail='双方约定两份齐备后一起验收，沈悦无需回复“收到”。点击右侧按钮触发权限阻塞，亲手体验自动脱敏与拍板。';button='<button class="sp-btn sp-primary" type="button" data-sp-action="advance">'+ic('play',14)+'触发权限阻塞 · 开始 90 秒演练</button>'}
+ else if(s.phase==='done'){label='演练完成！林可已验收归档';detail=open?'另一个事项还有一条脱敏草稿可顺手发送，也可以直接进入真实的 J3 跨部门工作台。':'你已走完「自动脱敏 → 拍板发送 → 实测解锁 → 验收」全流程，下一步进入 J3 跨部门工作台！';button='<button class="sp-btn sp-primary" type="button" data-page="space">'+ic('arrow',14)+'进入 J3 跨部门工作台</button>'}
  else if(s.phase==='delivered'){label='顾宁已实测权限，提交了两份材料';detail='林可正在按约定验收。你可以在左侧查看顾宁的核验记录。'}
- else if(s.canVerify||s.phase==='answered'){label='脱敏答复已公开，顾宁正在实测权限';detail='只有顾宁实际打开资料夹并保存文件后，事项域 Worker 才会解除阻塞。'}
- else {label='事项域 Worker 发来了协调请求';detail=open>1?'右侧已默认展开私人依据并用删除线标出被屏蔽的敏感句。核对后点击确认发送（或勾选批量发送）。':'还有一条请求等你拍板，发送后可在左侧原问题下查看公开结果。'}
+ else if(s.canVerify||s.phase==='answered'){label='脱敏答复已公开，顾宁正在实测权限';detail='只有顾宁实际打开资料夹并保存文件后，@Agent 才会解除阻塞。'}
+ else {label='@Agent 发来了事项协调请求';detail=open>1?'右侧已默认展开私人依据并用删除线标出被屏蔽的敏感句。核对后点击确认发送（或勾选批量发送）。':'还有一条请求等你拍板，发送后可在左侧原问题下查看公开结果。'}
  return '<section class="sp-toolbar" aria-label="本环节指引"><span class="sp-stage-icon">'+ic(s.phase==='done'?'circlecheck':s.phase==='opening'?'flag':'compass',19)+'</span><div role="status" aria-live="polite"><strong>'+e(label)+'</strong><p>'+e(detail)+'</p></div>'+button+'</section>';
 }
 function reqMarkup(q){
  const answered=q.status==='answered';
- return '<section class="sp-request" data-split-req="'+e(q.id)+'" tabindex="-1" aria-label="事项域 Worker 的公开请求"><div class="sp-msg-meta"><span class="sp-agent-icon">'+ic('bot',17)+'</span><b>事项域 Worker</b><small>向沈悦提问</small><span class="sp-status '+(answered?'good':'warn')+'">'+(answered?'已答复':'待答复')+'</span></div><p><b class="sp-mention">@沈悦</b> '+e(q.question)+'</p>'+q.publicReplies.map(r=>'<div class="sp-reply"><div class="sp-msg-meta">'+av('shen',22)+'<b>沈悦</b><small>已授权脱敏公开回复</small><time>'+e(r.time)+'</time></div><p>'+e(r.text)+'</p></div>').join('')+'</section>';
+ return '<section class="sp-request" data-split-req="'+e(q.id)+'" tabindex="-1" aria-label="@Agent 的公开请求"><div class="sp-msg-meta"><span class="sp-agent-icon">'+ic('bot',17)+'</span><b>@Agent · 事项跟进</b><small>向沈悦提问</small><span class="sp-status '+(answered?'good':'warn')+'">'+(answered?'已答复':'待答复')+'</span></div><p><b class="sp-mention">@沈悦</b> '+e(q.question)+'</p>'+q.publicReplies.map(r=>'<div class="sp-reply"><div class="sp-msg-meta">'+av('shen',22)+'<b>沈悦</b><small>已授权脱敏公开回复</small><time>'+e(r.time)+'</time></div><p>'+e(r.text)+'</p></div>').join('')+'</section>';
 }
 function origin(s,it){
  const refs=it.sources||[],src=refs.map(r=>s.model.messages[r.channel]?.find(m=>m.id===r.messageId)).find(m=>m&&!m.kind);
@@ -48,7 +48,7 @@ function left(s){
  if(isMain&&verified)history+='<div class="sp-reply sp-verification"><div class="sp-msg-meta">'+av('gu',22)+'<b>顾宁</b><small>实测记录</small></div><p>'+e(s.verification?.evidence||'已重新打开资料夹，成功创建并保存测试文件。')+'</p></div><div class="sp-event">'+ic('document',14)+' 验收清单、范围说明已一并提交给林可。</div>';
  if(isMain&&s.phase==='done')history+='<div class="sp-msg sp-completed"><div class="sp-msg-meta">'+av('lin',24)+'<b>林可</b><small>验收人</small></div><p>两份资料齐全，验收通过。</p></div>';
  const feed=first&&isMain?'<div class="sp-recent">'+reqs.map(reqMarkup).join('')+'</div>'+history:history+reqs.map(reqMarkup).join('');
- return '<article class="sp-pane sp-left" id="split-public" aria-label="顾宁的事项域视角"><header class="sp-panehead sp-pane-head"><div class="sp-person sp-who">'+av('gu',36)+'<div><small>观察视角 · 交付负责人顾宁</small><h2>顾宁看到的事项域</h2></div></div><span class="sp-badge">'+ic('eye',13)+'👥 事项域 · 仅 3 人可见</span></header><div class="sp-content">'+tabs+'<section class="sp-item-card"><div class="sp-itemline"><small>'+ic('items',13)+' 当前事项</small><span class="sp-status '+(s.phase==='done'&&isMain?'good':isMain&&first&&!verified?'warn':'')+'">'+e(status)+'</span></div><h3>'+e(it.title)+'</h3><p>'+e(goal)+'</p><div class="sp-people">'+ic('users',14)+' 沈悦、顾宁、林可</div></section><section class="sp-thread"><div class="sp-sectionhead"><b>'+ic('thread',16)+' 事项讨论</b><small>敏感私聊绝不出现在这里</small></div>'+feed+'</section>'+(isMain?origin(s,it):'')+'</div></article>';
+ return '<article class="sp-pane sp-left" id="split-public" aria-label="顾宁看到的事项视角"><header class="sp-panehead sp-pane-head"><div class="sp-person sp-who">'+av('gu',36)+'<div><small>观察视角 · 交付负责人顾宁</small><h2>顾宁看到的事项讨论</h2></div></div><span class="sp-badge">'+ic('eye',13)+'👥 仅 3 位参与人可见</span></header><div class="sp-content">'+tabs+'<section class="sp-item-card"><div class="sp-itemline"><small>'+ic('items',13)+' 当前事项</small><span class="sp-status '+(s.phase==='done'&&isMain?'good':isMain&&first&&!verified?'warn':'')+'">'+e(status)+'</span></div><h3>'+e(it.title)+'</h3><p>'+e(goal)+'</p><div class="sp-people">'+ic('users',14)+' 沈悦、顾宁、林可</div></section><section class="sp-thread"><div class="sp-sectionhead"><b>'+ic('thread',16)+' 事项讨论</b><small>敏感私聊绝不出现在这里</small></div>'+feed+'</section>'+(isMain?origin(s,it):'')+'</div></article>';
 }
 function foot(){return '<footer class="sp-notes"><span>'+ic('lock',14)+' Step 2 独立演练 · 进度自动保存</span><button type="button" class="sp-link" data-page="solo">'+ic('play',13)+'从频道建项走一遍</button><button type="button" class="sp-link" data-sp-action="reset">'+ic('reload',13)+'重新演练</button><button type="button" class="sp-btn sp-primary" data-page="space">Step 3：进入 J3 跨部门工作台 →</button></footer>';}
 function scrollPanel(el){if(!el)return;el.scrollIntoView({block:'nearest',behavior:'instant'});el.focus({preventScroll:true});}
@@ -81,12 +81,12 @@ function resetDialog(){
 function render(context){
  ctx=context;if(!flow)flow=host.LimuSplitFlow.open(ctx.model);const s=state();
  if(!selected||s.phase==='opening')selected=s.item.id;
- ctx.main.innerHTML='<section class="split-tour" data-phase="'+e(s.phase)+'"><div class="sp-top-slot">'+head(s)+guidance(s)+'</div><nav class="sp-jump" aria-label="页内定位"><button type="button" data-sp-jump="split-public">'+ic('items',14)+'事项管理</button><button type="button" data-sp-jump="split-private">'+ic('lock',14)+'我的个人 Agent</button></nav><div class="sp-layout">'+left(s)+host.LimuSplitInbox.html(s)+'</div>'+foot()+'</section>';
+ ctx.main.innerHTML='<section class="split-tour" data-phase="'+e(s.phase)+'"><div class="sp-top-slot">'+head(s)+guidance(s)+'</div><nav class="sp-jump" aria-label="页内定位"><button type="button" data-sp-jump="split-public">'+ic('items',14)+'事项讨论</button><button type="button" data-sp-jump="split-private">'+ic('lock',14)+'仅你可见 · 脱敏草稿</button></nav><div class="sp-layout">'+left(s)+host.LimuSplitInbox.html(s)+'</div>'+foot()+'</section>';
  const root=ctx.main.querySelector('.split-tour');
  host.LimuSplitInbox.bind(root,flow,{refresh:()=>paint(false),notify:ctx.toast,follow});
  root.onclick=evt=>{const b=evt.target.closest('button');if(!b)return;
  if(b.dataset.splitItem){selected=b.dataset.splitItem;redrawPublic(state());Array.from(root.querySelectorAll('[data-split-item]')).find(el=>el.dataset.splitItem===selected)?.focus({preventScroll:true});}
- else if(b.dataset.spAction==='advance'){const r=flow.advance();if(!r.ok)return ctx.toast(r.error);paint();ctx.toast('事项域 Worker 已提问，个人私域为你准备了两条脱敏草稿');}
+ else if(b.dataset.spAction==='advance'){const r=flow.advance();if(!r.ok)return ctx.toast(r.error);paint();ctx.toast('@Agent 已发出协调请求，并在右侧为你准备了两条脱敏草稿（仅你可见）');}
  else if(b.dataset.spAction==='reset')resetDialog();
  else if(b.dataset.spJump){const target=document.getElementById(b.dataset.spJump);target?.setAttribute('tabindex','-1');scrollPanel(target);}
  };

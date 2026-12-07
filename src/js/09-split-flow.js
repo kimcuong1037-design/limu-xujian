@@ -6,10 +6,10 @@
  const Q=[
    {id:'access-confirm',draft:'access-draft',question:'顾宁目前只能查看客户资料夹。请确认编辑权限是否已开通，方便顾宁重新打开验证。',short:'核对资料夹编辑权限',
     original:'客户已为顾宁开启编辑权限，请顾宁重新打开资料夹验证。',
-    evidence:{id:'private-client-access',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（个人私域 Worker）',time:'10:10',visibility:'private',authorized:true,text:'已为顾宁开启编辑权限，请重新打开验证。另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。',redacted:'另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。'}},
+    evidence:{id:'private-client-access',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（仅你可见）',time:'10:10',visibility:'private',authorized:true,text:'已为顾宁开启编辑权限，请重新打开验证。另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。',redacted:'另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。'}},
    {id:'review-time',draft:'review-draft',question:'客户希望什么时候收到试用说明用于评审？请确认交接时段。',short:'确认试用说明收件时间',
     original:'客户约定周五下午评审，请在周五中午前把试用说明发给客户。',
-    evidence:{id:'private-client-time',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（个人私域 Worker）',time:'10:11',visibility:'private',authorized:true,text:'客户约定周五下午评审，试用说明请在周五中午前发给我。内部预算还在讨论，请把预算安排留在我们这次私聊里。',redacted:'内部预算还在讨论，请把预算安排留在我们这次私聊里。'}}
+    evidence:{id:'private-client-time',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（仅你可见）',time:'10:11',visibility:'private',authorized:true,text:'客户约定周五下午评审，试用说明请在周五中午前发给我。内部预算还在讨论，请把预算安排留在我们这次私聊里。',redacted:'内部预算还在讨论，请把预算安排留在我们这次私聊里。'}}
  ];
  const sentText='验收清单已发给您了，范围说明还没齐。';
  const verifyText='顾宁重新打开资料夹，创建并保存测试文件成功，已核实编辑权限。';

@@ -1502,10 +1502,27 @@ h1,h2,h3,p{margin:0}
 .hm-cta-secondary:hover{background:#f7f5fc}
 .hm-cta-mint{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:10px;border:1px solid #8de5b8;background:#e6fbf0;color:#0f5c39;font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .12s,background .15s}
 .hm-cta-mint:hover{background:#d4f7e4;transform:translateY(-1px)}
-.hm-scope-tag{display:inline-flex;align-items:center;margin-top:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#f4f1fb;color:#5b34a8;white-space:nowrap;width:fit-content}
-.hm-role h3{flex-wrap:wrap}
-.hm-role-personal .hm-scope-tag{background:#e7fbf0;color:#116b43}
-.hm-role-space .hm-scope-tag{background:#f1f2f6;color:#4a4856}
+.hm-scope-tag{display:inline-flex;align-items:center;margin-top:0;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:#f4f1fb;color:#5b34a8;white-space:nowrap;width:fit-content}
+.hm-role h3{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hm-role-head{display:inline-flex;align-items:center;gap:11px;min-width:0}
+.hm-role-title{display:inline-block;white-space:nowrap}
+.hm-role-personal .hm-scope-tag{background:#e7fbf0;color:#116b43;border:1px solid #bcefd4}
+.hm-role-item .hm-scope-tag{background:#f3effd;color:#5a32a3;border:1px solid #dfd3fa}
+.hm-role-space .hm-scope-tag{background:#f1f2f6;color:#4a4856;border:1px solid #dfdfe8}
+.hm-principle{display:grid;grid-template-columns:clamp(170px,24%,256px) minmax(0,1fr);align-items:center;gap:clamp(20px,3.5vw,52px);margin-bottom:14px;padding:16px 20px;border-radius:12px;border:1px solid #e4e1ee;background:linear-gradient(135deg,#faf9fd 0%,#f7fbf9 100%)}
+.hm-principle-head{display:flex;align-items:center;gap:12px;min-width:0}
+.hm-principle-head>i{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid #e4e1ee;color:#3d3a49}
+.hm-principle-badge{display:inline-block;font-size:11px;font-weight:650;color:#5b34a8;margin-bottom:2px}
+.hm-principle-head h3{margin:0;font-size:16.5px;line-height:1.3;font-weight:700;color:var(--ui-ink)}
+.hm-principle>p{margin:0;max-width:41em;font-size:14.5px;line-height:1.7;color:var(--ui-muted);text-wrap:pretty}
+.hm-tech-note{margin-top:16px;padding:10px 14px;border-radius:10px;border:1px solid #eae8f2;background:#faf9fc;color:var(--ui-muted);font-size:13px}
+.hm-tech-note>summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;font-weight:600;color:#524d63}
+.hm-tech-note>summary::-webkit-details-marker{display:none}
+.hm-tech-note>summary svg:last-child{margin-left:auto;transition:transform .16s ease}
+.hm-tech-note[open]>summary svg:last-child{transform:rotate(90deg)}
+.hm-tech-note>p{margin:9px 0 2px;padding-top:9px;border-top:1px dashed #e2deee;line-height:1.7;color:#565265}
+.hm-tech-note strong{color:var(--ui-ink);font-weight:650}
+@media(max-width:700px){.hm-principle{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 15px}.hm-principle>p{font-size:14px}}
 .hm-foot-actions{display:flex;flex-wrap:wrap;gap:10px}
 
 /* === Passive Observation: Quick-Try Chips, Inline Private Inquiry Card & Quiet Restraint === */
@@ -2102,7 +2119,7 @@ window.LimuUI={icon,esc,av}
       const sourceAuthors=(i.sources||[]).map(ref=>s.messages[ref.channel]?.find(m=>m.id===ref.messageId)?.author);
       i.participants=participantIds(i,[...(a.participants || []),...sourceAuthors]);
       if(!Object.hasOwn(i,'blocker'))i.blocker=null;
-      s.agents[i.agentId]={id:i.agentId,label:i.title+' · 事项域 Worker',itemId:i.id,participants:[...i.participants],scope:'item'};
+      s.agents[i.agentId]={id:i.agentId,label:i.title+' · @Agent 跟进',itemId:i.id,participants:[...i.participants],scope:'item'};
     }
     return s;
   }
@@ -2251,8 +2268,8 @@ window.LimuUI={icon,esc,av}
       state.items.unshift(i);
       if(isRelease){sg.status='created';sg.itemId=i.id;}
       history(i,fast
-        ? '通过 @Agent（Router 自动路由为轻量直达模式）建立事项。已直接进入推进阶段，由'+members[nominated].name+'执行，'+members[reviewer].name+'验收。'
-        : '通过 @Agent（Router 路由至事项域 Worker）建立里程碑事项。'+members[me].name+'接下跟进，交付责任与日期仍待协商。');
+        ? '通过 @Agent（自动识别为轻量直达模式）建立事项。已直接进入推进阶段，由'+members[nominated].name+'执行，'+members[reviewer].name+'验收。'
+        : '通过 @Agent 建立里程碑事项，仅本事项参与人可见。'+members[me].name+'接下跟进，交付责任与日期仍待协商。');
     }
     i.participants=participantIds(i,extra);i.commandKeys=[...new Set([...(i.commandKeys||[]),key])];
     for(const id of [...ids,m.id])if(!i.sources.some(s=>s.channel===c && s.messageId===id))i.sources.push(source(c,id));
@@ -2263,9 +2280,9 @@ window.LimuUI={icon,esc,av}
     if(!receipt){
       const modeTag = i.mode==='fast' ? '轻量直达' : '里程碑契约';
       receipt=newMsg(uid('receipt'),i.agentId,existing
-        ? '已找到「'+i.title+'」，继续由原事项域 Worker 跟进。'
-        : '已建立「'+i.title+'」（'+modeTag+'），并分配独立事项域 Worker。'+members[me].name+'负责跟进'+(i.mode==='fast'?'，已直接进入推进。':'，交付约定待参与人确认。'));
-      Object.assign(receipt,{kind:'item-created',itemId:i.id,agentId:i.agentId,requestedBy:me,commandId:m.id,sourceIds:i.sourceIds.slice(),invokedAgent:'router',via:'@Agent Router',agentLabel:state.agents[i.agentId].label,existing});list.push(receipt);
+        ? '已找到「'+i.title+'」，继续由 @Agent 专事跟进。'
+        : '已建立「'+i.title+'」（'+modeTag+'），由 @Agent 专事跟进且仅参与人可见。'+members[me].name+'负责跟进'+(i.mode==='fast'?'，已直接进入推进。':'，交付约定待参与人确认。'));
+      Object.assign(receipt,{kind:'item-created',itemId:i.id,agentId:i.agentId,requestedBy:me,commandId:m.id,sourceIds:i.sourceIds.slice(),invokedAgent:'router',via:'@Agent',agentLabel:state.agents[i.agentId].label,existing});list.push(receipt);
     }
     save();return {ok:true,id:m.id,itemId:i.id,agentId:i.agentId,receiptId:receipt.id,existing,mode:i.mode};
   }
@@ -2350,7 +2367,7 @@ window.LimuUI={icon,esc,av}
     const reason=msgs.length>1
       ? '串联了 '+msgs.length+' 轮自然讨论（'+names.join(' + ')+'），捕捉到隐含的交付目标与时间节点'
       : '捕捉到 # '+chName+' 中提到的待推进交付动作与时间要求';
-    const summary='拟由 '+members[nominated].name+' 负责推进，'+members[reviewer].name+' 复核/验收；'+(mode==='milestone'?'涉及跨角色协作或交检门禁，Router 推荐走里程碑契约（建项后先由负责人确认排期）。':'交付目标单一清晰，Router 推荐走轻量直达（建项即进入推进）。');
+    const summary='拟由 '+members[nominated].name+' 负责推进，'+members[reviewer].name+' 复核/验收；'+(mode==='milestone'?'涉及跨角色协作或分阶段把关，@Agent 推荐走里程碑契约（建项后先由负责人确认排期）。':'交付目标单一清晰，@Agent 推荐走轻量直达（建项即进入推进）。');
     return {mode,nominated,reviewer,coOwners,reason,summary};
   }
   function isSeedOrSettled(c,m,viewerId){
@@ -2595,8 +2612,8 @@ window.LimuUI={icon,esc,av}
       });
       const turnNote=srcIds.length>1?'（串联 '+srcIds.length+' 轮自然讨论原话）':'';
       history(i,fast
-        ? '经个人私域静默观察发现并确认，以轻量直达模式建立事项'+turnNote+'，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
-        : '经个人私域静默观察发现并确认，建立里程碑事项'+turnNote+'，待'+members[nominee].name+'确认交付方案。');
+        ? '经 @Agent 静默旁听提醒并确认，以轻量直达模式建立事项'+turnNote+'，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
+        : '经 @Agent 静默旁听提醒并确认，建立里程碑事项'+turnNote+'，待'+members[nominee].name+'确认交付方案。');
       state.items.unshift(i);
       for(const mid of srcIds)settleLead(c,mid,'created',i.id);
       l.status='created';l.itemId=i.id;
@@ -2660,7 +2677,7 @@ window.LimuUI={icon,esc,av}
       if(!participantIds(i).includes(actionActor()))return fail('仅事项参与人可升级协同模式。');
       i.mode='milestone';
       if(!i.milestones.length)i.milestones=[milestone('m1',i.title,FRIDAY,'active','')];
-      history(i,'将事项从轻量直达升级为里程碑契约模式。'+(clean(note)?' 说明：'+clean(note):' 后续可按分阶段门禁跟踪交付与验收。'));
+      history(i,'将事项从轻量直达升级为里程碑契约模式。'+(clean(note)?' 说明：'+clean(note):' 后续可按分阶段把关跟踪交付与验收。'));
       return save(id);
     },
     reassign(id,targetMemberId,roleScope='owner',reason=''){
@@ -3018,7 +3035,7 @@ window.LimuUI={icon,esc,av}
           privateSource={
             id:'private-j311-wecom',
             author:'客户技术负责人 · 陈工',
-            platform:'企业微信 · 已授权单聊（个人私域 Worker）',
+            platform:'企业微信 · 已授权单聊（仅你可见）',
             date:s.date,time:'10:08',visibility:'private',
             text:'V2.3 兼容固件包已上传到客户共享目录，联调白名单也已放通，请周衡重新拉取固件实测。另外提醒下，我们下季度 J325 采购预算准备压降 20%，这个还在内部讨论，千万别发到项目群里。',
             redacted:'另外提醒下，我们下季度 J325 采购预算准备压降 20%，这个还在内部讨论，千万别发到项目群里。'
@@ -3027,8 +3044,8 @@ window.LimuUI={icon,esc,av}
         } else if(q.requestId===perfRequest&&state.identity==='zhou'){
           privateSource={
             id:'private-perf-chain',
-            author:'个人私域 Worker · 跨事项留痕检索',
-            platform:'个人私域聚合（基于已授权事项记录）',
+            author:'@Agent · 跨事项留痕检索',
+            platform:'仅你可见 · 基于已授权事项记录',
             date:s.date,time:'09:21',visibility:'private',
             text:'检索到周衡 9 月客观交付证据：① SJ-011《J323 FH 成品交检与合格放行》出厂自检后一次通过质量部谭靖交检并放行；② SJ-014《J311 样机协议联调》已于 12 月 1 日及时上报客户侧固件兼容阻塞（属外部依赖免责）。个人备注：本季度加班工时与内部调薪诉求不写入共享评审单。',
             redacted:'个人备注：本季度加班工时与内部调薪诉求不写入共享评审单。'
@@ -3220,7 +3237,7 @@ window.LimuUI={icon,esc,av}
   const stages={draft:'待协商',proposed:'待确认',active:'进行中',review:'待验收',done:'已完成',cancelled:'已取消'};
   const state={filter:'all',query:''};
   const closed=i=>i.stage==='done'||i.stage==='cancelled';
-  const member=(s,id)=>s.members[id]||(s.agents?.[id]?{name:s.agents[id].label,role:'事项域 Worker',initial:'A'}:{name:'待约定',role:'',initial:'·'});
+  const member=(s,id)=>s.members[id]||(s.agents?.[id]?{name:s.agents[id].label,role:'@Agent · 事项跟进',initial:'A'}:{name:'待约定',role:'',initial:'·'});
   const name=(s,id)=>member(s,id).name;
   const av=(s,id)=>window.LimuUI&&s.members[id]?window.LimuUI.av(id,22):'<span class="sv-av sv-av-'+e(id||'none')+'" aria-hidden="true">'+(id?e((name(s,id)||'·').slice(-1)):'·')+'</span>';
   const badge=i=>'<span class="sv-badge sv-badge-'+e(i.stage)+'"><i></i>'+e(stages[i.stage]||i.status)+'</span>';
@@ -3266,7 +3283,7 @@ window.LimuUI={icon,esc,av}
   }
   function renderItems(ctx){
     const s=ctx.model.get(),items=s.items,options=[['all','全部事项',items.length],['open','跟进中',items.filter(i=>!closed(i)).length],['closed','已结束',items.filter(closed).length]];
-    const html=pageHead('事项中心','沿着一件事，查看原话、双速契约、责任人与客观留痕。','<span class="scope-badge scope-item">👥 事项域 · 按参与人隔离</span>')+
+    const html=pageHead('事项中心','沿着一件事，查看原话、双速契约、责任人与客观留痕。','<span class="scope-badge scope-item">👥 仅事项参与人可见</span>')+
       '<div class="sv-toolbar"><div class="sv-seg" role="group" aria-label="事项筛选">'+options.map(([key,label,n])=>'<button type="button" data-filter="'+key+'" aria-pressed="'+(state.filter===key)+'" class="'+(state.filter===key?'selected':'')+'">'+label+'<b>'+n+'</b></button>').join('')+'</div><label class="sv-search">'+g('search',16)+'<input aria-label="搜索事项" placeholder="搜索事项、编码或负责人" maxlength="80" value="'+e(state.query)+'"></label></div>'+
       '<div class="sv-list-head"><span>事项名称</span><span>状态</span><span>负责人</span><span>当前期限</span></div><div class="sv-results"></div>';
     const el=mount(ctx,'items',html);
@@ -3284,7 +3301,7 @@ window.LimuUI={icon,esc,av}
     const dynLeads=(s.discovery?.leads||[]).filter(l=>l.owner===me&&l.status==='new');
     const actionTotal=inbox.readyCount+(hasClue?1:0)+dynLeads.length+directMine.length;
 
-    const leadCard=hasClue?'<article class="sv-lead"><div class="sv-leadtop"><span class="sv-glyph">'+g('stars',22)+'</span><span class="sv-label">新发现建项线索 · # 项目交付与交检</span><span class="scope-badge scope-private">🔒 个人私域 · 仅你可见</span></div><h2>'+e(suggest.title)+'，要建项跟进吗？</h2><p>'+e(suggest.description)+'</p><div class="sv-quote">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检，但仍希望周五能先发首批。”<small>沈悦 · # 项目交付与交检</small></div><div class="sv-actions">'+button('suggest','查看建项建议','primary','stars')+'</div></article>':'';
+    const leadCard=hasClue?'<article class="sv-lead"><div class="sv-leadtop"><span class="sv-glyph">'+g('stars',22)+'</span><span class="sv-label">新发现建项线索 · # 项目交付与交检</span><span class="scope-badge scope-private">🔒 仅你可见</span></div><h2>'+e(suggest.title)+'，要建项跟进吗？</h2><p>'+e(suggest.description)+'</p><div class="sv-quote">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检，但仍希望周五能先发首批。”<small>沈悦 · # 项目交付与交检</small></div><div class="sv-actions">'+button('suggest','查看建项建议','primary','stars')+'</div></article>':'';
     const restoreClue=(me==='shen'&&suggest.status==='ignored')?'<div class="sv-restore">'+button('restore','重新查看被忽略的 J317 建项建议','text')+'</div>':'';
     const dynCards=dynLeads.map(l=>{
       const turns=(l.sourceIds&&l.sourceIds.length)||1;
@@ -3294,8 +3311,8 @@ window.LimuUI={icon,esc,av}
     const directCards=directMine.map(i=>'<button type="button" class="sv-followrow" data-my-action data-sv-item="'+e(i.id)+'"><span class="sv-rowicon t-'+e(i.stage)+'">'+g(i.stage==='review'?'scope':i.scopeOpen?'alert':'flag')+'</span><span><strong>'+e(nextAction(i))+'</strong><small>'+e(i.code)+' · '+e(i.title)+' · '+e(i.mode==='fast'?'轻量直达':'里程碑')+'</small></span>'+badge(i)+g('chevron',15)+'</button>').join('');
 
     const noAction=!actionTotal?blank('check','太棒了，当前没有待你拍板的事项','其他成员接受责任或完成前置步骤前，系统不会无故打扰你。'):'';
-    const npcState=ctx.isNpcAuto?.()?'开启（操作后队友自动回应）':'关闭（可切换 6 位成员体验私域隔离）';
-    const html=pageHead('我的工作台','聚焦「待我拍板」与我参与的全部工作，所有私域依据与脱敏草稿仅你本人可见。','<span class="scope-badge scope-private">🔒 个人私域 Worker · 仅你可见</span>')+
+    const npcState=ctx.isNpcAuto?.()?'开启（操作后队友自动回应）':'关闭（可切换 6 位成员体验可见边界隔离）';
+    const html=pageHead('我的工作台','聚焦「待我拍板」与我参与的全部工作，所有私人依据与脱敏草稿仅你本人可见。','<span class="scope-badge scope-private">🔒 仅你可见 · @Agent 私下提醒</span>')+
       '<div class="sv-identityline">'+av(s,me)+'<span>当前身份 <b>'+e(who.name)+'</b><em>·</em>'+e(who.role)+'<em>·</em>队友自动响应：'+e(npcState)+'</span>'+button('switch','切换演示身份','text','swap')+'</div>'+
       '<section class="sv-layer" aria-label="第一层：待我拍板">'+
         section('stars','一、待我拍板（Action Inbox）',actionTotal?actionTotal+' 项已去重':'已清空')+
@@ -3307,7 +3324,7 @@ window.LimuUI={icon,esc,av}
       '<details class="sv-global-wrap" open><summary>'+g('layers',16)+'<strong>二、我跟进与参与的全局视图</strong><span>'+following.length+' 项进行中</span>'+g('chevron',14)+'</summary>'+
         (following.length?'<div class="sv-followlist">'+itemRows(s,following,me)+'</div>':blank('layers','还没有参与的事项','在频道里 @Agent 建项或关联事项后，会集中呈现在这里。'))+
       '</details>'+
-      '<div class="sv-footnote">'+g('lock',14)+'个人私域 Worker 仅使用你已授权的上下文；划掉的敏感信息绝不进入事项域或空间日报。</div>';
+      '<div class="sv-footnote">'+g('lock',14)+'@Agent 在这里仅使用你已授权的私人上下文；划掉的敏感信息绝不进入事项讨论或空间日报。</div>';
     const el=mount(ctx,'personal',html);
     linked(el,ctx);
     click(el,'[data-sv-action="suggest"]',()=>ctx.openSuggest());
@@ -3317,12 +3334,12 @@ window.LimuUI={icon,esc,av}
   function renderBrief(ctx){
     const s=ctx.model.get(),d=ctx.model.insights(), facts=d.facts||[],q=d.questions||[],risks=d.risks||[];
     const record=(r,css,icon,tag)=>'<article class="sv-record '+css+'"><span class="sv-recicon">'+g(icon,18)+'</span><div><span class="sv-kicker">'+e(tag)+'</span><h4>'+e(r.title)+'</h4><p>'+e(r.text)+'</p><div class="sv-sourcelinks">'+[...new Set(r.itemIds||(r.itemId?[r.itemId]:[]))].map(id=>{const i=s.items.find(x=>x.id===id);return i?'<button type="button" data-sv-item="'+e(id)+'">'+g('link',13)+e(i.title)+g('chevron',11)+'</button>':''}).join('')+'</div></div></article>';
-    const html=pageHead('事项动态','随事项操作实时更新的共享事实、待核实口径与排期冲突。每日归档保存在空间日报。','<span class="scope-badge scope-space">📊 空间汇总域 · 仅共享元数据</span>')+
+    const html=pageHead('事项动态','随事项操作实时更新的共享事实、待核实口径与排期冲突。每日归档保存在空间日报。','<span class="scope-badge scope-space">📊 仅看公开进度 · 不含私聊</span>')+
       '<div class="sv-summary">'+[[facts.length,'已确认变化','check','green'],[q.length,'待核实口径','scope','gold'],[risks.length,'待协调排期','layers','purple']].map(([n,label,ic,t])=>'<div class="sv-stat '+t+'"><span>'+g(ic,16)+e(label)+'</span><strong>'+n.toString().padStart(2,'0')+'</strong></div>').join('')+'</div>'+
-      section('layers','待协调排期','空间汇总 Worker 推断')+(risks.length?risks.map(r=>record(r,'sv-risk','layers','跨事项交检提醒')).join(''):blank('check','当前未发现交检验收重叠','同一位验收人的已确认安排发生重叠时，会在这里提示。'))+
+      section('layers','待协调排期','@Agent 空间汇总提示')+(risks.length?risks.map(r=>record(r,'sv-risk','layers','跨事项交检提醒')).join(''):blank('check','当前未发现交检验收重叠','同一位验收人的已确认安排发生重叠时，会在这里提示。'))+
       section('scope','待核实口径','需当事人澄清')+(q.length?q.map(r=>record(r,'sv-question','scope','等待核实')).join(''):blank('check','暂无待核实口径','已澄清的疑点不会重复提醒。'))+
       section('pulse','已确认变化','来自事项记录')+(facts.length?facts.map(r=>record(r,'sv-fact','check',r.time||'事项更新')).join(''):blank('pulse','暂无事项变化','团队确认的交付和验收会在这里呈现。'))+
-      '<div class="sv-footnote">'+g('lock',14)+'汇总范围仅限已共享的事项、约定和期限，不包含个人私域数据。</div>';
+      '<div class="sv-footnote">'+g('lock',14)+'汇总范围仅限已公开的事项状态、约定和期限，绝不触达任何个人私聊与未发草稿。</div>';
     const el=mount(ctx,'brief',html);linked(el,ctx);
   }
   const svTabs=[['talk','讨论','msg'],['overview','概览','list'],['record','记录','pulse']];
@@ -3365,9 +3382,9 @@ window.LimuUI={icon,esc,av}
       const verifyButtons=verify?'<div class="sv-verify-actions" aria-label="记录核验结果">'+button('verify-pass','核验通过，解除阻塞','primary','check')+button('verify-return','仍受阻，退回协调','alt','flag')+'</div>':'';
       const continuation=!mine&&handoff?'<div class="sv-verify-actions">'+button('handoff','已解决，转交'+next+'核验','primary','send')+'</div>':'';
       const actions=(mine?'<div class="sv-talk-response">'+replyForm+draft+'</div>':'')+verifyButtons+continuation;
-      return '<article class="sv-talk-row sv-talk-request'+(mine?' is-mine':'')+'" data-work-request="'+e(c.requestId)+'" tabindex="-1"><div class="sv-talk-by"><span class="sv-talk-agent" aria-hidden="true">'+g('stars',14)+'</span><strong>'+e(agent?.label||c.agentLabel||'事项域 Worker')+'</strong><time>'+when(c)+'</time>'+flag+'</div><p class="sv-talk-text"><b>@'+e(name(s,c.to))+'</b> '+e(c.text)+'</p>'+nested+actions+'</article>';
+      return '<article class="sv-talk-row sv-talk-request'+(mine?' is-mine':'')+'" data-work-request="'+e(c.requestId)+'" tabindex="-1"><div class="sv-talk-by"><span class="sv-talk-agent" aria-hidden="true">'+g('stars',14)+'</span><strong>'+e(agent?.label||c.agentLabel||'@Agent · 事项跟进')+'</strong><time>'+when(c)+'</time>'+flag+'</div><p class="sv-talk-text"><b>@'+e(name(s,c.to))+'</b> '+e(c.text)+'</p>'+nested+actions+'</article>';
     }
-    const ask=memberCanSee&&openItem?'<details class="sv-talk-write sv-talk-ask" data-work-ask-open><summary>'+g('stars',13)+' 请 @Agent 提问</summary><form data-work-ask><label class="sv-field">向谁提问<select name="to" required><option value="" selected disabled>选择事项参与人</option>'+participants.map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+' · '+e(member(s,id).role)+'</option>').join('')+'</select></label><label class="sv-field">需要对方确认什么？<textarea name="text" rows="2" maxlength="1200" required placeholder="写下一个具体问题…"></textarea></label><div class="sv-talk-submit"><small>由事项域 Worker 署名，仅本事项参与人可见。</small><button type="submit" class="sv-b sv-primary">'+g('send',14)+'确认发送事项请求</button></div><p class="sv-form-error" role="status"></p></form></details>':'';
+    const ask=memberCanSee&&openItem?'<details class="sv-talk-write sv-talk-ask" data-work-ask-open><summary>'+g('stars',13)+' 请 @Agent 提问</summary><form data-work-ask><label class="sv-field">向谁提问<select name="to" required><option value="" selected disabled>选择事项参与人</option>'+participants.map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+' · '+e(member(s,id).role)+'</option>').join('')+'</select></label><label class="sv-field">需要对方确认什么？<textarea name="text" rows="2" maxlength="1200" required placeholder="写下一个具体问题…"></textarea></label><div class="sv-talk-submit"><small>由 @Agent 署名发送，仅本事项参与人可见。</small><button type="submit" class="sv-b sv-primary">'+g('send',14)+'确认发送事项请求</button></div><p class="sv-form-error" role="status"></p></form></details>':'';
     const addComment=openItem?'<details class="sv-talk-write sv-talk-note" data-talk-compose><summary>'+g('msg',14)+' 写一条发言</summary><form data-sv-form="comment"><label class="sv-field">以'+e(me)+'的身份发言<textarea rows="2" name="note" maxlength="1200" required placeholder="补充这件事的进展或问题…"></textarea></label><div class="sv-talk-submit"><small>发送到本事项的讨论中。</small><button type="submit" class="sv-b sv-primary">'+g('send',14)+'发送讨论</button></div><p class="sv-form-error" aria-live="polite"></p></form></details>':'';
     const pending=priority.length?'<div class="sv-talk-priority"><strong><i></i>等你答复</strong><span>'+priority.length+' 条</span></div>'+priority.map(request).join(''):'';
     const rest=other.length?((priority.length?'<div class="sv-talk-divider">其他发言</div>':'')+other.map(c=>c.kind==='agent-request'?request(c):ordinary(c)).join('')):'';
@@ -3398,7 +3415,7 @@ window.LimuUI={icon,esc,av}
       const hand=intent==='handoff';
       const out=q?M.workspaceResponses.answer(q,txt,{intent:hand?'handoff':'reply',verifier:fd.get('verifier')||undefined}):M.askForUpdate(id,fd.get('to'),txt);
       if(!out?.ok){error.textContent=out?.error||'暂时无法发送，请检查当前事项和身份。';return;}
-      ctx.toast(q?(out.skipped?'这条请求已有回复，无需重复发送。':hand?'已公开新事实，并转交核验人实测核验。':'你的进展回复已写回原请求。'):'事项域 Worker 已发出提问。');
+      ctx.toast(q?(out.skipped?'这条请求已有回复，无需重复发送。':hand?'已公开新事实，并转交核验人实测核验。':'你的进展回复已写回原请求。'):'@Agent 已发出定向提问。');
       ctx.refresh();update({tab:'talk',requestId:out.nextRequestId||q||out.requestId||out.id});
       if(q&&!out.skipped)ctx.onWorkspaceAction?.(hand?'handoff':'answer',id,out);
     }
@@ -3441,7 +3458,7 @@ window.LimuUI={icon,esc,av}
       if(canDeliver(i,me))actions=hasQuestion?mainBtn('scope','核实并澄清口径','scope'):mainBtn('deliver','提交'+msLabel,'file');
     }
     if(i.stage==='review'){actionTitle=msLabel+'待验收';actionNote='已记录交付。请'+name(s,i.reviewer)+'根据约定决定是否通过。';if(me===i.reviewer)actions=mainBtn('approve','验收通过','check')+button('changes','要求修改','alt');}
-    if(closed(i)){actionTitle=i.stage==='done'?'事项已完成':'事项已取消';actionNote='事项域 Worker 已停止日常催办，所有交付记录与客观证据链永久可查。';}
+    if(closed(i)){actionTitle=i.stage==='done'?'事项已完成':'事项已取消';actionNote='@Agent 已停止日常跟进催办，所有交付记录与客观证据链永久可查。';}
     if(!closed(i)&&!can&&actor&&!actions)actions=button('switch-next','切换为'+name(s,actor)+'亲自操作','alt','swap');
     const dateField=(key,label,value)=>'<label class="sv-field">'+e(label)+'<input type="date" required name="'+e(key)+'" value="'+e(value)+'"></label>';
     const proposeDefault=i.proposal||{};
@@ -3457,11 +3474,11 @@ window.LimuUI={icon,esc,av}
     const memberOpts=Object.values(s.members).map(p=>'<option value="'+e(p.id)+'">'+e(p.name)+' · '+e(p.role)+'</option>').join('');
     const coOwnerChecks=Object.values(s.members).filter(p=>p.id!==i.owner).map(p=>'<label class="sv-check-pill"><input type="checkbox" name="coOwner" value="'+e(p.id)+'" '+((i.coOwners||[]).includes(p.id)?'checked':'')+'>'+e(p.name)+' · '+e(p.role)+'</label>').join('');
     const fs={
-      block:['记录阻塞',noteEntry('什么情况使工作无法继续？','写下具体缺什么，以及判断的依据。')+'<label class="sv-field">下一步由谁协调<select name="who">'+(agent?.participants||[]).map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+'</option>').join('')+'</select></label>'+pickDependency+'<p class="sv-proofline">事项域 Worker 会在讨论里向这位参与人发出定向请求。</p>','记录阻塞并通知协调人'],
+      block:['记录阻塞',noteEntry('什么情况使工作无法继续？','写下具体缺什么，以及判断的依据。')+'<label class="sv-field">下一步由谁协调<select name="who">'+(agent?.participants||[]).map(id=>'<option value="'+e(id)+'">'+e(name(s,id))+'</option>').join('')+'</select></label>'+pickDependency+'<p class="sv-proofline">@Agent 会在本事项讨论里向这位参与人发出定向请求。</p>','记录阻塞并通知协调人'],
       ...(coord?{handoff:['已解决，转交'+verifierName+'核验',noteEntry('新核实的解决事实','写明提供方、内容，以及你核实到的新进展。')+verifierChoice(s,i,blocker,'required')+'<p class="sv-proofline">提交后会公开这条进展，并请核验人实测确认。核验通过前阻塞仍保留。</p>','公开进展并转交核验']}:{}),
       ...(verifying?{'verify-pass':['核验通过，解除阻塞',noteEntry('实际核验的依据','你检查/实测了什么？写明可以恢复推进的结果。'),'确认核验通过，解除阻塞'],'verify-return':['仍受阻，退回协调',noteEntry('核验依据与仍缺的内容','写明实测结果，以及协调人还需要补充什么。'),'保留阻塞并退回协调']}:{}),
-      reassign:['转派职责（Reassign）','<label class="sv-field">转派哪项职责<select name="roleScope"><option value="owner">交付负责人</option><option value="reviewer">验收人</option>'+(blocker?'<option value="coordinator">阻塞协调人</option><option value="verifier">阻塞核验人</option>':'')+'</select></label><label class="sv-field">转派给谁<select name="target" required>'+memberOpts+'</select></label>'+noteEntry('公开转派原因','例如：原负责人休假 / 交检窗口冲突，改由其他同事接手。')+'<p class="sv-proofline">转派记录会公开写入事项历史，并自动更新事项域参与人权限。</p>','确认转派'],
-      coowners:['设置协办人（Co-owner）','<p class="sv-proofline">协办人可查看事项域讨论并协助提交材料，但主交付负责人（'+e(name(s,i.owner||i.nominated))+'）职责保持唯一。</p><div class="sv-check-grid">'+coOwnerChecks+'</div>','保存协办人'],
+      reassign:['转派职责（Reassign）','<label class="sv-field">转派哪项职责<select name="roleScope"><option value="owner">交付负责人</option><option value="reviewer">验收人</option>'+(blocker?'<option value="coordinator">阻塞协调人</option><option value="verifier">阻塞核验人</option>':'')+'</select></label><label class="sv-field">转派给谁<select name="target" required>'+memberOpts+'</select></label>'+noteEntry('公开转派原因','例如：原负责人休假 / 交检窗口冲突，改由其他同事接手。')+'<p class="sv-proofline">转派记录会公开写入事项历史，并自动更新本事项可见成员名单。</p>','确认转派'],
+      coowners:['设置协办人（Co-owner）','<p class="sv-proofline">协办人可查看本事项讨论并协助提交材料，但主交付负责人（'+e(name(s,i.owner||i.nominated))+'）职责保持唯一。</p><div class="sv-check-grid">'+coOwnerChecks+'</div>','保存协办人'],
       reschedule:['调整验收时段',slotField+noteEntry('公开的调整原因','例如：周五上午已有立项评审，将此项交检移至下午。'),'保存验收安排'],
       propose:['提出交付方案', propFields+'<label class="sv-field">验收约定<textarea name="note" rows="2" maxlength="1200" required>'+e(proposeDefault.note||(isRelease?'M1 供客户开展功能验证；M2 完成 5 天温筛与 J 检后正式放行。':''))+'</textarea></label>','提交方案'],
       negotiate:['请求调整方案',noteEntry('要调整什么？','写下需要重新协商的日期、范围或交检条件。'),'退回协商'],
@@ -3481,7 +3498,7 @@ window.LimuUI={icon,esc,av}
     const followNote=blocker?blocker.note:actionNote;
     const fact=blocker?.fact,reason=blocker?.returnReason,latest=fact?.text?'<p class="sv-block-update"><b>'+e(name(s,fact.by))+'报告</b> '+e(fact.text)+'</p>':'';
     const returned=reason?'<p class="sv-block-update"><b>核验退回</b> '+e(typeof reason==='string'?reason:reason.text||reason.note||'请查看核验回复。')+'</p>':'';
-    const actionBlock='<section class="sv-next sv-agent-follow '+(closed(i)?'is-closed':blocker?'is-blocked':'')+'"><div class="sv-next-k">'+g(closed(i)?'check':agent?'stars':'flag',15)+(agent?'事项域 Worker 跟进':'当前进度')+'</div><strong>'+e(followTitle)+'</strong><p>'+e(followNote)+'</p>'+(upstream?'<p class="sv-proofline">跨频道依赖 · # '+e(originName(upstream))+' · '+e(upstream.title)+'</p>':'')+latest+returned+(!inlineForm&&controls?'<div class="sv-actions">'+controls+'</div>':'')+'</section>'+inlineForm;
+    const actionBlock='<section class="sv-next sv-agent-follow '+(closed(i)?'is-closed':blocker?'is-blocked':'')+'"><div class="sv-next-k">'+g(closed(i)?'check':agent?'stars':'flag',15)+(agent?'@Agent 跟进中':'当前进度')+'</div><strong>'+e(followTitle)+'</strong><p>'+e(followNote)+'</p>'+(upstream?'<p class="sv-proofline">跨频道依赖 · # '+e(originName(upstream))+' · '+e(upstream.title)+'</p>':'')+latest+returned+(!inlineForm&&controls?'<div class="sv-actions">'+controls+'</div>':'')+'</section>'+inlineForm;
     const artifact=m=>{const d=m.deliverable;if(!d)return '';const u=safeUrl(d.url);return '<div class="sv-artifact"><span class="sv-rowicon">'+g('file',18)+'</span><div><h4>'+e(d.name)+'</h4><p>'+e(m.name)+' · '+e(name(s,d.by))+'已提交'+(d.note?' · '+e(d.note):'')+'</p></div>'+(u?'<a class="sv-b sv-alt" target="_blank" rel="noopener noreferrer" href="'+e(u)+'">打开链接 '+g('arrow',14)+'</a>':'')+'</div>';};
     const reviewMilestone=!blocker&&i.stage==='review'&&current?.status==='review'?current:null;
     const artifactNodes=(i.milestones||[]).filter(m=>m!==reviewMilestone).map(artifact).join('');
@@ -3494,7 +3511,7 @@ window.LimuUI={icon,esc,av}
     let body='';
     const stepLabels=isFast?['推进','验收','结束']:['协商','推进','验收','结束'];
     const steps=i.stage==='cancelled'?'':'<div class="sv-steps" aria-label="事项阶段">'+stepLabels.map((x,k)=>'<span '+(k===step?'aria-current="step" ':'')+'class="'+(k<step?'past':k===step?'current':'')+'"><i>'+(k<step?g('check',10):'')+'</i>'+x+'</span>').join('')+'</div>';
-    const visibility=agent?'<p class="sv-members-note">'+g('lock',14)+'权限域隔离：本事项域 Worker 的定向请求仅对 '+e(agent.participants.map(p=>name(s,p)).join('、'))+'（'+agent.participants.length+' 人）可见。</p>':'';
+    const visibility=agent?'<p class="sv-members-note">'+g('lock',14)+'可见边界：@Agent 在本事项里的定向请求仅对 '+e(agent.participants.map(p=>name(s,p)).join('、'))+'（'+agent.participants.length+' 人）可见，不会串到其他私聊或无关事项。</p>':'';
     const reviewActions=reviewMilestone?
       '<section class="sv-review-package" data-item-target="review" tabindex="-1" aria-label="本次待验收的交付物与验收操作">'+
       section('file','本次待验收','交付物')+(artifact(reviewMilestone)||'<p class="sv-proofline">这次提交没有附交付物。</p>')+scopeAgreement+actionBlock+'</section>':
@@ -3502,7 +3519,7 @@ window.LimuUI={icon,esc,av}
     if(tab==='overview')body=reviewActions+steps+itemMeta+proposedDates+(miles?section('flag',isFast?'交付目标':'交付里程碑','')+'<div class="sv-miles">'+miles+'</div>':'')+sched+(reviewMilestone?'':scopeAgreement)+(artifactNodes?section('file','已提交的交付物','')+artifactNodes:'')+visibility+(!closed(i)&&me===i.follower&&form!=='cancel'?'<div class="sv-cancelwrap">'+button('cancel','取消事项','text')+'</div>':'');
     if(tab==='record')body=window.LimuItemRecord.render(s,i,{kind:recordKind});
     if(tab==='talk')body=workDiscussion(s,i,agent,ctx.model.workspaceInbox?.());
-    const scopeTag=agent?'<span class="scope-badge scope-item">👥 事项域 · 仅 '+agent.participants.length+' 位参与人可见</span>':'';
+    const scopeTag=agent?'<span class="scope-badge scope-item">👥 仅 '+agent.participants.length+' 位参与人可见</span>':'';
     const head='<div class="subview sv-detail"><header class="sv-detailhead"><div class="sv-crumb"><b>'+e(i.code||'事项')+'</b><i></i># '+e(channelName(s,i.channel))+' '+modePill(i)+' '+scopeTag+'</div><div class="sv-titleline"><h2>'+e(i.title)+'</h2>'+badge(i)+'</div><p>'+e(i.description||'持续跟进相关约定和交付。')+'</p></header>'+
       '<div class="sv-detailtabs" role="group" aria-label="事项详情分类">'+svTabs.map(([k,t,ic])=>'<button type="button" data-sv-tab="'+k+'" aria-pressed="'+(tab===k)+'" class="'+(tab===k?'selected':'')+'">'+g(ic,15)+t+'</button>').join('')+'</div>';
     const el=ctx.openModal('事项详情',head+'<div class="sv-detailbody">'+body+'</div><footer class="sv-detailfoot">'+g('user',14)+'当前演示身份为 '+e(person.name)+' · '+e(person.role)+'</footer></div>');
@@ -3564,7 +3581,7 @@ window.LimuUI={icon,esc,av}
   const {esc:e,icon} = window.LimuUI;
   const by = (el,sel)=>el.querySelector(sel);
   const on = (el,sel,fn)=>el.querySelectorAll(sel).forEach(n=>n.addEventListener('click',()=>fn(n)));
-  const member = (s,id)=>s.members[id]||(s.agents?.[id]?{name:s.agents[id].label,role:'事项域 Worker'}:{name:'未指定',role:''});
+  const member = (s,id)=>s.members[id]||(s.agents?.[id]?{name:s.agents[id].label,role:'@Agent · 事项跟进'}:{name:'未指定',role:''});
   const sourceAuthor=(s,m)=>m.external?.author || m.agentLabel || member(s,m.author).name;
   const sourceInfo=(s,m)=>m.external ? m.external.platform+' · '+member(s,m.external.importedBy).name+'手动转入' : m.kind==='item-created'?'@Agent 频道回执':member(s,m.author).role;
   const channel = (s,id)=>s.channels.find(c=>c.id===id)||{name:'频道'};
@@ -3589,19 +3606,19 @@ window.LimuUI={icon,esc,av}
   const bind=(el,key,fn)=>on(el,'[data-dact="'+key+'"]',fn);
   function suggest(ctx){
     const s=ctx.model.get(),sg=s.suggestion;
-    if(s.identity!=='shen'){let n=ctx.openModal('个人私域建议',privacy('每位成员的建项建议仅本人可见。切换为沈悦（市场部），可体验 J317 温筛加测的建项与分批协商流程。')+footer(action('members','切换演示身份','primary','switch')));bind(n,'members',()=>members(ctx));return;}
+    if(s.identity!=='shen'){let n=ctx.openModal('仅本人可见的建议',privacy('每位成员的建项建议仅本人可见。切换为沈悦（市场部），可体验 J317 温筛加测的建项与分批协商流程。')+footer(action('members','切换演示身份','primary','switch')));bind(n,'members',()=>members(ctx));return;}
     if(sg.itemId){ctx.openItem(sg.itemId);return;}
     const hidden=sg.status==='ignored';
-    const el=ctx.openModal('跟进建议',box('🔒 个人私域 Worker · 仅你可见',hidden?'这条建议已忽略':'把 J317 温筛加测与分批排期建项跟进？',sg.description)
+    const el=ctx.openModal('跟进建议',box('🔒 仅你可见 · @Agent 私下提醒',hidden?'这条建议已忽略':'把 J317 温筛加测与分批排期建项跟进？',sg.description)
       +sg.sourceIds.map(id=>quote(s,sg.channel,message(s,sg.channel,id))).join('')
-      +privacy('建项只表示这件事值得跟进。周衡的分批交付方案与谭靖的温筛交检门禁，仍需当事人亲自确认。')
+      +privacy('建项只表示这件事值得跟进。周衡的分批交付方案与谭靖的温筛交检把关，仍需当事人亲自确认。')
       +footer((hidden?'':action('ignore','这次忽略','subtle'))+action('link','关联已有事项','','link')+action('create','建立事项','primary','plus')));
     bindSources(ctx,el);bind(el,'ignore',()=>resultAction(ctx,ctx.model.ignoreSuggestion(),'已忽略本次建议。'));bind(el,'link',()=>link(ctx,sg.channel,sg.sourceIds[0],true));bind(el,'create',()=>create(ctx));
   }
   function create(ctx){
     const s=ctx.model.get(),sg=s.suggestion;
     if(s.identity!=='shen'){suggest(ctx);return;}if(sg.itemId){ctx.openItem(sg.itemId);return;}
-    const el=ctx.openModal('从讨论建立事项',box('建项草稿 · Router 推荐里程碑模式','确认要跟进的工作','涉及 5 天温筛与 M1/M2 分批交检，推荐采用里程碑契约模式，由研发亲自提出排期方案。')+
+    const el=ctx.openModal('从讨论建立事项',box('建项草稿 · @Agent 推荐里程碑模式','确认要跟进的工作','涉及 5 天温筛与 M1/M2 分批交检，推荐采用里程碑契约模式，由研发亲自提出排期方案。')+
       '<form data-form="new"><label class="form-label">事项名称<input class="field" name="title" maxlength="90" required value="'+e(sg.title)+'"></label>'+
       '<label class="form-label">协同模式<select class="field" name="mode"><option value="milestone" selected>里程碑契约（待协商 → 分批交付 → 交检验收）</option><option value="fast">轻量直达（建项即进入推进 → 验收）</option></select></label>'+
       '<label class="form-label">目标与已知情况<textarea class="field" name="description" maxlength="1600">'+e(sg.description)+'</textarea></label>'+
@@ -3630,7 +3647,7 @@ window.LimuUI={icon,esc,av}
     const defNom=fromLead?.nominated||m.author;
     const defRev=fromLead?.reviewer||s.identity;
     const defDesc=fromLead?((fromLead.summary?fromLead.summary+'\n':'')+leadMsgs.map(x=>sourceAuthor(s,x)+'：'+x.text).join('\n')):m.text;
-    const el=ctx.openModal('从讨论建立事项',quotesHtml+'<form data-form="new"><label class="form-label">事项名称<input class="field" name="title" required maxlength="90" placeholder="写清楚要跟进什么"></label><label class="form-label">协同模式（Router 推荐）<select class="field" name="mode"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进行中 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段交付 → 验收）</option></select></label><label class="form-label">目标与已知情况<textarea class="field" name="description" maxlength="1600">'+e(defDesc)+'</textarea></label><label class="form-label">交付负责人 / 邀请谁提出方案<select class="field" name="nominated">'+peopleOptions(s,defNom)+'</select></label><label class="form-label">拟邀请谁验收<select class="field" name="reviewer">'+peopleOptions(s,defRev)+'</select></label>'+privacy('你将担任跟进人。里程碑模式下受邀同事可协商或拒绝；轻量直达模式建项即进入推进，中途可随时升级。')+footer(action('back','返回讨论')+submit('我来跟进，建立事项','check'))+'</form>');
+    const el=ctx.openModal('从讨论建立事项',quotesHtml+'<form data-form="new"><label class="form-label">事项名称<input class="field" name="title" required maxlength="90" placeholder="写清楚要跟进什么"></label><label class="form-label">协同模式（@Agent 推荐）<select class="field" name="mode"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进行中 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段交付 → 验收）</option></select></label><label class="form-label">目标与已知情况<textarea class="field" name="description" maxlength="1600">'+e(defDesc)+'</textarea></label><label class="form-label">交付负责人 / 邀请谁提出方案<select class="field" name="nominated">'+peopleOptions(s,defNom)+'</select></label><label class="form-label">拟邀请谁验收<select class="field" name="reviewer">'+peopleOptions(s,defRev)+'</select></label>'+privacy('你将担任跟进人。里程碑模式下受邀同事可协商或拒绝；轻量直达模式建项即进入推进，中途可随时升级。')+footer(action('back','返回讨论')+submit('我来跟进，建立事项','check'))+'</form>');
     if(fromLead){by(el,'[name="title"]').value=fromLead.title;by(el,'[data-dact="back"]').textContent='返回建议';}
     bind(el,'back',()=>fromLead?lead(ctx,fromLead.id):thread(ctx,c,mid));by(el,'form').addEventListener('submit',ev=>{
       ev.preventDefault();const v=Object.fromEntries(new FormData(ev.currentTarget));
@@ -3660,18 +3677,18 @@ window.LimuUI={icon,esc,av}
     const title=isMain?sg.title:existing?.title||(m?m.text.split(/[。！？\n]/)[0].slice(0,36):'');
     const me=member(s,s.identity),nom=isMain?'zhou':(m&&m.author!==s.identity?m.author:s.identity),rev=isMain?(s.members.tan?'tan':'lin'):s.identity;
     const recMode=isMain?'milestone':(ctx.model.inferMode?.(m?.text||'',title)||'fast');
-    const el=ctx.openModal('@Agent 建项',box('# '+channel(s,c).name,'统一入口 @Agent · Router 自动路由','不再需要区分个人或空间助手。建项后频道留下公开回执，底层自动分配独立事项域 Worker 保障权限隔离。')+
+    const el=ctx.openModal('@Agent 建项',box('# '+channel(s,c).name,'统一入口 @Agent · 自动按边界隔离','不再需要区分个人或空间助手。建项后频道留下公开回执，由 @Agent 专事跟进，且仅对本事项参与人可见。')+
       (m?quote(s,c,m,false):'')+'<form data-form="summon">'+
       '<label class="form-label">事项名称<input class="field" name="title" value="'+e(title)+'" required maxlength="90" placeholder="例如：核对客户回执编号"></label>'+
-      '<label class="form-label">协同模式（Router 推荐）<select name="mode" class="field"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进入推进 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段推进 → 验收）</option></select></label>'+
+      '<label class="form-label">协同模式（@Agent 推荐）<select name="mode" class="field"><option value="fast"'+(recMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进入推进 → 验收）</option><option value="milestone"'+(recMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段推进 → 验收）</option></select></label>'+
       '<label class="form-label">交付负责人 / 请谁提出方案<select class="field" name="nominated">'+peopleOptions(s,nom)+'</select></label><label class="form-label">拟邀请谁验收<select class="field" name="reviewer">'+peopleOptions(s,rev)+'</select></label>'+
-      '<div class="form-label">协办人（选填，可协助提交材料但主责唯一）<div class="inline-picks">'+Object.values(s.members).filter(p=>p.id!==s.identity).map(p=>'<label><input type="checkbox" name="coOwner" value="'+e(p.id)+'"> '+e(p.name)+'</label>').join('')+'</div></div>'+privacy('此操作以'+me.name+'的身份公开发起 @Agent 指令。定向请求与私域草稿严格按权限域隔离。')+
+      '<div class="form-label">协办人（选填，可协助提交材料但主责唯一）<div class="inline-picks">'+Object.values(s.members).filter(p=>p.id!==s.identity).map(p=>'<label><input type="checkbox" name="coOwner" value="'+e(p.id)+'"> '+e(p.name)+'</label>').join('')+'</div></div>'+privacy('此操作以'+me.name+'的身份公开发起 @Agent 指令。定向请求仅事项参与人可见，私人草稿始终仅你可见。')+
       footer(action('cancel','取消')+submit('发送 @Agent 建项指令','send'))+'</form>');
     bind(el,'cancel',()=>ctx.closeModal());by(el,'form').addEventListener('submit',ev=>{
       ev.preventDefault();const f=new FormData(ev.currentTarget),titleVal=String(f.get('title')||'').trim();if(!titleVal){ctx.toast('请填写事项名称。');return;}
       const coOwners=f.getAll('coOwner');
       const r=ctx.model.send(c,'@Agent 建项：'+titleVal,{title:titleVal,mode:f.get('mode'),sourceIds:m?[m.id]:[],nominated:f.get('nominated'),reviewer:f.get('reviewer'),coOwners,participants:coOwners});
-      resultAction(ctx,r,r.existing?'相同来源已有关联事项，沿用原事项域 Worker。':'事项已建立，@Agent 回执已发到频道。',x=>{ctx.openSource(c,x.receiptId);ctx.onWorkspaceAction?.('create',x.itemId,x);});
+      resultAction(ctx,r,r.existing?'相同来源已有关联事项，继续由 @Agent 跟进。':'事项已建立，@Agent 回执已发到频道。',x=>{ctx.openSource(c,x.receiptId);ctx.onWorkspaceAction?.('create',x.itemId,x);});
     });
   }
   function link(ctx,c,mid,isSuggestion,fromLeadId){
@@ -3691,14 +3708,14 @@ window.LimuUI={icon,esc,av}
   function members(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return;
     const s=ctx.model.get(),list=Object.values(s.members);
-    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'J3 系列交付与运营空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验个人私域隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可关闭「队友自动响应」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
+    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'J3 系列交付与运营空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验可见边界隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可关闭「队友自动响应」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
     on(el,'[data-person]',b=>{ctx.closeModal();ctx.useIdentity(b.dataset.person);});
   }
   function tourHelp(ctx){
     if(ctx.getState?.().page==='tour'){
-      const el=ctx.openModal('演练说明',box('90 秒双视角交互演练','你始终是对接人沈悦','左侧看顾宁负责的事项域讨论，右侧是你自己的个人私域 Worker。顾宁和林可的操作由本地演示自动模拟。')+
-        '<div class="step-line"><i>1</i><div><b>看事项何时发问</b><p>顾宁发出清单时无需回执。资料夹权限影响后续交付时，事项域 Worker 才向沈悦求助。</p></div></div>'+
-        '<div class="step-line"><i>2</i><div><b>体验私域脱敏与拍板</b><p>右侧默认展开私人依据，已用删除线标出被剥离的敏感信息。核对后点击发送，或批量发送。</p></div></div>'+
+      const el=ctx.openModal('演练说明',box('90 秒双视角交互演练','你始终是对接人沈悦','左侧看顾宁可见的事项讨论，右侧是仅你可见的 @Agent 脱敏草稿箱。顾宁和林可的操作由本地演示自动模拟。')+
+        '<div class="step-line"><i>1</i><div><b>看事项何时发问</b><p>顾宁发出清单时无需回执。资料夹权限影响后续交付时，@Agent 才向沈悦求助。</p></div></div>'+
+        '<div class="step-line"><i>2</i><div><b>体验自动脱敏与拍板</b><p>右侧默认展开私人依据，已用删除线标出被剥离的敏感信息。核对后点击发送，或批量发送。</p></div></div>'+
         '<div class="step-line"><i>3</i><div><b>演练完进入 J3 跨部门工作台</b><p>亲手跑通一次闭环后，点击底部按钮进入包含 6 位跨部门成员的真实 J3 工作空间继续探索。</p></div></div>'+
         '<p class="demo-readout">这是本地模拟。只有你确认发送的正文会进入事项讨论。</p>'+footer(action('resume','继续演练','primary','play')));
       bind(el,'resume',ctx.closeModal);return;
@@ -3712,10 +3729,10 @@ window.LimuUI={icon,esc,av}
   }
   function guide(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return tourHelp(ctx);
-    const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','Router-Worker 跨部门协同空间','J3 系列交付与运营空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
-      '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，个人私域 Worker 会静默观察多轮讨论，闲聊保持安静，捕捉到隐含约定才在私域浮现询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
-      '<div class="step-line"><i>2</i><div><b>「我的工作台」私域脱敏拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对个人私域 Worker 剥离敏感信息后的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
-      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通自然聊天建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验权限隔离。</p></div></div>'+
+    const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','单入口 @Agent · 三道可见边界','J3 系列交付与运营空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
+      '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，它会静默旁听多轮讨论，闲聊保持安静，捕捉到隐含约定才私下弹出「🔒 仅你可见」询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
+      '<div class="step-line"><i>2</i><div><b>「我的工作台」脱敏草稿由你拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对 @Agent 划掉敏感话后拟好的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
+      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通自然聊天建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验可见边界隔离。</p></div></div>'+
       '<p class="demo-readout">所有数据保存在当前浏览器 localStorage，未连接外部服务器。</p>'+
       footer(action('reset','重置工作区','subtle','reload')+action('observe','体验静默观察建项','','eye')+action('start','进入 90 秒演练','primary','play')));
     bind(el,'start',()=>ctx.navigate('tour'));
@@ -3759,7 +3776,7 @@ window.LimuUI={icon,esc,av}
     const nomName=l.nominated&&s.members[l.nominated]?s.members[l.nominated].name:'待确认';
     const revName=l.reviewer&&s.members[l.reviewer]?s.members[l.reviewer].name:'待确认';
     const planHtml='<div class="obs-modal-plan"><span class="sv-mode-pill '+(l.mode==='milestone'?'is-mile':'is-fast')+'">'+modeLabel+'</span><span>拟议负责人：<b>'+e(nomName)+'</b></span><span>拟议验收人：<b>'+e(revName)+'</b></span></div>'+(l.summary?'<p class="lead" style="margin-top:6px">'+e(l.summary)+'</p>':'');
-    const el=ctx.openModal('私人跟进建议',box('🔒 个人私域 Worker · 仅你可见',l.status==='ignored'?'这条建议已忽略':'要把「'+l.title+'」建项跟进吗？',l.reason||'你在已授权频道提到了要推进的工作。可以先关联已有事项，也可以建立一个新事项。')+msgs.map(x=>quote(s,l.channel,x)).join('')+planHtml+privacy('只有你能看到这条建议，不会污染公屏。点「忽略」后同类话题不再打扰；建项后才会带入共享事项。')+
+    const el=ctx.openModal('私人跟进建议',box('🔒 仅你可见 · @Agent 私下提醒',l.status==='ignored'?'这条建议已忽略':'要把「'+l.title+'」建项跟进吗？',l.reason||'你在已授权频道提到了要推进的工作。可以先关联已有事项，也可以建立一个新事项。')+msgs.map(x=>quote(s,l.channel,x)).join('')+planHtml+privacy('只有你能看到这条建议，不会污染公屏。点「忽略」后同类话题不再打扰；建项后才会带入共享事项。')+
       footer((l.status==='new'?action('ignore','只是闲聊，忽略','subtle'):'')+action('link','关联已有事项','','link')+action('edit','调整后建项','','plus')+action('quick','一键建项','primary','check')));
     bindSources(ctx,el);
     bind(el,'ignore',()=>resultAction(ctx,ctx.model.ignoreLead(id),'已记为普通讨论，同类话题不再打扰。'));
@@ -3785,12 +3802,12 @@ function txt(){return document.getElementById('msg')}
 function options(){
  const members=Object.values(ctx.model.get().members);
  return mode==='emoji'?['👍','✅','🙌','📎','👀'].map(x=>({val:x,name:x,caption:'',icon:null})):
- [{val:'@Agent',name:'@Agent（统一入口）',caption:'Router 自动识别建项与数据域隔离',icon:'spark'},...members.map(p=>({val:'@'+p.name,name:p.name,caption:p.role,icon:'users'}))];
+ [{val:'@Agent',name:'@Agent（统一入口）',caption:'建项并专事跟进，自动按边界隔离',icon:'spark'},...members.map(p=>({val:'@'+p.name,name:p.name,caption:p.role,icon:'users'}))];
 }
 function getSource(){const d=draft(),s=ctx.model.get();return d.source?s.messages[ctx.getState().channel]?.find(m=>m.id===d.source):null}
 function isAgent(t){return /[@＠]\s*(?:(?:我[的]?|个人|空间)\s*)?(?:agent|序间|助手|智能体)/i.test(t)}
 function commandOnly(t){return /^[\s，,。:：]*$/.test(t)}
-function roleButton(){const d=draft(),m=getSource();const modeLabel=d.roles?.mode==='fast'?'轻量直达':d.roles?.mode==='milestone'?'里程碑':'Router 自动判定';return (m?'<div class="cx-quote">'+icon('link',14)+'<div><b>引用'+esc(m.external?.author||ctx.model.get().members[m.author]?.name||'成员')+'的原话</b><span>'+esc(m.text)+'</span></div><button type="button" data-cx="unquote" aria-label="取消引用">'+icon('close',14)+'</button></div>':'')+(isAgent(d.text)?'<div class="cx-hint">'+icon('users',13)+'<span>模式：'+esc(modeLabel)+' · 仅事项域参与人可见</span><button type="button" data-cx="roles">'+(d.roles?'编辑模式与参与人':'设置模式 / 参与人')+'</button></div>':'')}
+function roleButton(){const d=draft(),m=getSource();const modeLabel=d.roles?.mode==='fast'?'轻量直达':d.roles?.mode==='milestone'?'里程碑':'@Agent 自动推荐';return (m?'<div class="cx-quote">'+icon('link',14)+'<div><b>引用'+esc(m.external?.author||ctx.model.get().members[m.author]?.name||'成员')+'的原话</b><span>'+esc(m.text)+'</span></div><button type="button" data-cx="unquote" aria-label="取消引用">'+icon('close',14)+'</button></div>':'')+(isAgent(d.text)?'<div class="cx-hint">'+icon('users',13)+'<span>模式：'+esc(modeLabel)+' · 仅事项参与人可见</span><button type="button" data-cx="roles">'+(d.roles?'编辑模式与参与人':'设置模式 / 参与人')+'</button></div>':'')}
 function drawQuote(){const el=document.getElementById('cx-context');if(el)el.innerHTML=roleButton()}
 function drawMenu(){const box=document.querySelector('#pick'),input=txt();if(!box||!input)return;
  if(!mode){box.innerHTML='';input.removeAttribute('aria-activedescendant');input.setAttribute('aria-expanded','false');return}
@@ -3811,7 +3828,7 @@ function quote(mid){const s=ctx.model.get(),m=s.messages[ctx.getState().channel]
 }
 function roles(){const s=ctx.model.get(),d=draft(),m=getSource();const nomin=d.roles?.nominated||((m&&s.members[m.author])?m.author:s.identity);
  const reviewer=d.roles?.reviewer||s.identity;const coSet=new Set(d.roles?.coOwners||[]);const curMode=d.roles?.mode||'auto';const opts=(id)=>Object.values(s.members).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===id?'selected':'')+'>'+esc(x.name)+' · '+esc(x.role)+'</option>').join('');
- const body=ctx.openModal('建项设置（模式与参与人）','<div class="modal-kicker">'+icon('users',15)+' @Agent 频道建项</div><h3 class="modal-h">选择协同模式与参与人</h3><p class="lead">Router 会根据内容推荐轻量直达或里程碑契约；你也可以在这里手动指定负责人、验收人与协办人。</p><form id="cx-roles"><label class="form-label">协同模式<select name="mode" class="field"><option value="auto"'+(curMode==='auto'?' selected':'')+'>Router 自动推荐</option><option value="fast"'+(curMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进入推进 → 验收）</option><option value="milestone"'+(curMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段推进 → 验收）</option></select></label><label class="form-label">交付负责人 / 邀请谁提出方案<select name="nominated" class="field">'+opts(nomin)+'</select></label><label class="form-label">拟邀请谁验收<select name="reviewer" class="field">'+opts(reviewer)+'</select></label><fieldset class="cx-people"><legend>协办人（选填）</legend>'+Object.values(s.members).map(x=>'<label><input name="coOwner" type="checkbox" value="'+esc(x.id)+'" '+(coSet.has(x.id)?'checked':'')+' '+(x.id===s.identity?'disabled':'')+'>'+esc(x.name)+'</label>').join('')+'</fieldset><div class="modal-actions"><button type="button" data-back class="button">取消</button><button class="button primary" type="submit">保存设置</button></div></form>');
+ const body=ctx.openModal('建项设置（模式与参与人）','<div class="modal-kicker">'+icon('users',15)+' @Agent 频道建项</div><h3 class="modal-h">选择协同模式与参与人</h3><p class="lead">@Agent 会根据内容推荐轻量直达或里程碑契约；你也可以在这里手动指定负责人、验收人与协办人。</p><form id="cx-roles"><label class="form-label">协同模式<select name="mode" class="field"><option value="auto"'+(curMode==='auto'?' selected':'')+'>@Agent 自动推荐</option><option value="fast"'+(curMode==='fast'?' selected':'')+'>⚡ 轻量直达（建项即进入推进 → 验收）</option><option value="milestone"'+(curMode==='milestone'?' selected':'')+'>🏁 里程碑契约（待协商 → 分阶段推进 → 验收）</option></select></label><label class="form-label">交付负责人 / 邀请谁提出方案<select name="nominated" class="field">'+opts(nomin)+'</select></label><label class="form-label">拟邀请谁验收<select name="reviewer" class="field">'+opts(reviewer)+'</select></label><fieldset class="cx-people"><legend>协办人（选填）</legend>'+Object.values(s.members).map(x=>'<label><input name="coOwner" type="checkbox" value="'+esc(x.id)+'" '+(coSet.has(x.id)?'checked':'')+' '+(x.id===s.identity?'disabled':'')+'>'+esc(x.name)+'</label>').join('')+'</fieldset><div class="modal-actions"><button type="button" data-back class="button">取消</button><button class="button primary" type="submit">保存设置</button></div></form>');
  body.querySelector('[data-back]').onclick=ctx.closeModal;body.querySelector('form').onsubmit=ev=>{ev.preventDefault();const data=new FormData(ev.target);const n=data.get('nominated'),r=data.get('reviewer'),co=data.getAll('coOwner'),md=data.get('mode');d.roles={nominated:n,reviewer:r,coOwners:co,participants:[...new Set([s.identity,n,r,...co])],...(md!=='auto'?{mode:md}:{})};ctx.closeModal();drawQuote();ctx.toast('建项设置会随 @Agent 指令一起提交')};
 }
 const quickScenarios={
@@ -3880,7 +3897,7 @@ function dispatchMessage(value,cfg,preset){
  if(!r.ok){ctx.toast(r.error);return}
  drafts.delete(key());mode='';tokenStart=null;ctx.afterSend(r);
  if(r.itemId){ctx.toast(r.existing?'这条工作已建项，已定位原频道回执':(r.mode==='fast'?'轻量直达事项已建立，已直接进入推进':'里程碑事项已建立，@Agent 回执已发到频道'));if(!r.existing)ctx.onWorkspaceAction?.('create',r.itemId,r);}
- else if(r.leadId)ctx.toast('个人私域 Worker 捕获一条私人跟进线索');
+ else if(r.leadId)ctx.toast('@Agent 私下捕获一条跟进线索（仅你可见）');
  else if(isAgent(value))ctx.toast('已发送 @Agent 提及。需要建项时，可明确写“建项：…”。');
 }
 function submit(){const t=txt(),d=draft();if(!t)return;const value=t.value.trim();if(!value){ctx.toast('请先输入消息');t.focus();return}
@@ -3952,7 +3969,7 @@ function fixture(date){
   if(day3){
     items.push(item(rev,'SJ-012','J323 FH 批次 260万确收口径核实','active','shen','huang','huang','ERP 发货金额与市场回款口径差 260 万，客户签收单尚未归档。',date,'09:25',[src('finance','f1','月度经营台账核对到 J323 FH 批次，ERP 发货金额与市场回款口径差 260 万，客户签收单尚未归档。','黄峻',date,'09:10')]));
     issues.push({id:'scope-'+rev,category:'verify',label:'待核实',title:'J323 FH 批次 260万确收口径核实',reason:'计划管理部台账与市场回款口径差 260 万，客户签收单尚未归档。',who:'沈悦',next:'核实客户签收单回执编号与确收归属期。',itemIds:[rev],source:'经营数据核对 · 频道原话'});
-    issues.push({id:'risk-tan-fri-am',category:'schedule',label:'排期推断',title:'谭靖的交检验收安排重叠',reason:'2026-12-04 上午，谭靖同时需要评审/验收「样机联调与预审记录」和「立项指标与必检清单」。请提前确认顺序。',who:'谭靖',next:'决定交检评审先后，必要时调整其中一个时段。',itemIds:[proto,j325],source:'空间汇总 Worker · 对照已确认排期'});
+    issues.push({id:'risk-tan-fri-am',category:'schedule',label:'排期推断',title:'谭靖的交检验收安排重叠',reason:'2026-12-04 上午，谭靖同时需要评审/验收「样机联调与预审记录」和「立项指标与必检清单」。请提前确认顺序。',who:'谭靖',next:'决定交检评审先后，必要时调整其中一个时段。',itemIds:[proto,j325],source:'@Agent 空间日报 · 对照已确认排期'});
     progress.push({itemId:qa,title:'J323 FH 成品交检与合格放行',text:'质量部谭靖完成全部例行交检项并签发合格证，本事项归档。',date,time:'09:32',source:'谭靖 · 交检记录'});
   }
   progress.push({itemId:asset,title:'2台异动笔记本台账更新与重贴码',text:day3?'杨舒已提交盘点核销表与重贴码照片，等待张茂复核。':'杨舒开始联动核对 2 台测试机去向。',date,time:day3?'09:38':'16:40',source:'杨舒 · 事项记录'});
@@ -4004,7 +4021,7 @@ function fromModel(model,date=iso(new Date()),at=new Date()){
       const m=(s.messages?.[ref.channel]||[]).find(n=>n.id===ref.messageId);if(!m)return null;
       return src(ref.channel,m.id,String(m.text||''),m.external?.author||who(s,m.author),m.date||'',m.time||'',m.external?m.external.platform+' · '+who(s,m.external.importedBy)+'转入':'');
     }).filter(Boolean);
-    const item={id:i.id,channel:i.channel||'',code:i.code||'',title:i.title,stage:i.stage,mode:i.mode||'milestone',owner:i.owner?who(s,i.owner):'',reviewer:i.reviewer?who(s,i.reviewer):'',follower:i.follower?who(s,i.follower):'',summary:statusText(last,s.members?.[last.nextActor]?.name)||i.description||'',lastDate:last.date||'',lastTime:last.time||'',sources,assignee:i.blocker?.nextActor?who(s,i.blocker.nextActor):'',trace:log.map(l=>({id:l.id||'',kind:movementKind(l),nextName:s.members?.[l.nextActor]?.name||'',author:s.members?.[l.actor]?.name||'事项域 Worker',text:statusText(l,s.members?.[l.nextActor]?.name),date:l.date||'',time:l.time||''})), milestone:i.nextMilestone||'',due:i.due||''};
+    const item={id:i.id,channel:i.channel||'',code:i.code||'',title:i.title,stage:i.stage,mode:i.mode||'milestone',owner:i.owner?who(s,i.owner):'',reviewer:i.reviewer?who(s,i.reviewer):'',follower:i.follower?who(s,i.follower):'',summary:statusText(last,s.members?.[last.nextActor]?.name)||i.description||'',lastDate:last.date||'',lastTime:last.time||'',sources,assignee:i.blocker?.nextActor?who(s,i.blocker.nextActor):'',trace:log.map(l=>({id:l.id||'',kind:movementKind(l),nextName:s.members?.[l.nextActor]?.name||'',author:s.members?.[l.actor]?.name||'@Agent · 事项跟进',text:statusText(l,s.members?.[l.nextActor]?.name),date:l.date||'',time:l.time||''})), milestone:i.nextMilestone||'',due:i.due||''};
     byId.set(i.id,i);items.push(item);
     if(done(i))continue;
     if(i.blocker){
@@ -4023,7 +4040,7 @@ function fromModel(model,date=iso(new Date()),at=new Date()){
   }
   for(const r of asArray(d.risks)){
     const ids=asArray(r.itemIds).filter(id=>byId.has(id));if(!ids.length)continue;
-    issues.push({id:r.id,category:'schedule',label:'排期推断',title:r.title,reason:r.text,who:who(s,r.reviewer),next:'决定交检验收先后，必要时调整其中一个时段。',itemIds:[...new Set(ids)],source:'空间汇总 Worker · 对照已确认排期'});
+    issues.push({id:r.id,category:'schedule',label:'排期推断',title:r.title,reason:r.text,who:who(s,r.reviewer),next:'决定交检验收先后，必要时调整其中一个时段。',itemIds:[...new Set(ids)],source:'@Agent 空间日报 · 对照已确认排期'});
   }
   const severity={blocked:0,verify:1,schedule:2,decision:3};
   issues.sort((a,b)=>severity[a.category]-severity[b.category]||a.title.localeCompare(b.title,'zh'));
@@ -4228,11 +4245,11 @@ function draw(ctx,r,o){
  const selector='<label class="spx-select">'+ic('calendar',15)+'<select aria-label="选择日报日期">'+o.dates.map(date=>'<option value="'+e(date)+'" '+(date===r.date?'selected':'')+'>'+e(date)+(date===o.today?'（今天）':'')+'</option>').join('')+'</select>'+ic('down',13)+'</label>';
  const revisionPicker=o.revs.length>1?'<label class="spx-select sm"><select aria-label="选择日报版本">'+o.revs.slice().reverse().map(v=>'<option value="'+v.revision+'" '+(v.revision===r.revision?'selected':'')+'>第 '+v.revision+' 版 · '+e(v.time)+'</option>').join('')+'</select>'+ic('down',13)+'</label>':'';
  const controls='<div class="spx-actions">'+selector+revisionPicker+(isToday?'<button class="spx-refresh" type="button" data-spx-refresh>'+ic('reload',15)+'更新今日日报</button>':'<button class="spx-historyback" type="button" data-spx-today>回到今天 '+ic('arrow',14)+'</button>')+'</div>';
- ctx.main.innerHTML='<div class="spx"><header class="spx-header"><div class="spx-cover-copy"><div class="spx-eyebrow">'+ic('book',15)+'<span>'+e(wsName)+'</span><i></i><span class="scope-badge scope-space">📊 空间汇总域 · 仅共享元数据</span></div><h1>空间日报</h1><p>'+e(labelDate(r.date))+'的快照收录 '+r.counts.total+' 个跨部门事项，'+(r.counts.exceptions?'有 <b>'+r.counts.exceptions+' 个问题</b>需要协调。':'没有待协调的问题。')+'</p></div>'+coverInk+'</header>'+
+ ctx.main.innerHTML='<div class="spx"><header class="spx-header"><div class="spx-cover-copy"><div class="spx-eyebrow">'+ic('book',15)+'<span>'+e(wsName)+'</span><i></i><span class="scope-badge scope-space">📊 仅看公开进度 · 不含私聊</span></div><h1>空间日报</h1><p>'+e(labelDate(r.date))+'的快照收录 '+r.counts.total+' 个跨部门事项，'+(r.counts.exceptions?'有 <b>'+r.counts.exceptions+' 个问题</b>需要协调。':'没有待协调的问题。')+'</p></div>'+coverInk+'</header>'+
   '<div class="spx-tour-slot">'+(typeof ctx.tourPromo==='function'?ctx.tourPromo():'')+'</div>'+
-  '<section class="spx-stats"><div class="spx-stat-head"><div class="spx-report-head"><div>'+ic('agent',19)+'<h2>空间汇总 Worker 日报</h2>'+intro+'</div><small><span>'+e(fullDate)+'</span> '+e(r.time)+' 生成 · 第 '+r.revision+' 版</small></div>'+controls+'</div><div class="spx-kpis">'+metrics+'</div></section>'+
+  '<section class="spx-stats"><div class="spx-stat-head"><div class="spx-report-head"><div>'+ic('agent',19)+'<h2>@Agent 空间日报</h2>'+intro+'</div><small><span>'+e(fullDate)+'</span> '+e(r.time)+' 生成 · 第 '+r.revision+' 版</small></div>'+controls+'</div><div class="spx-kpis">'+metrics+'</div></section>'+
   '<div class="spx-grid spx-report-pair">'+updates+trouble+'</div><div class="spx-grid spx-bottom"><section class="spx-card">'+chart+'</section>'+table+'</div>'+
-  '<footer class="spx-foot">'+ic('lock',14)+'<span>'+(o.isolated?'演练空间独立生成快照，不影响主空间。':'空间汇总 Worker 仅消费已公开的事项状态、交期与记录，不触达任何个人私聊与未发送草稿。')+' 按浏览器本地日期留档。'+(!o.storageOk&&!o.isolated?' 当前浏览器无法使用本地存储，快照只在本次打开期间保留。':'')+'</span></footer></div>';
+  '<footer class="spx-foot">'+ic('lock',14)+'<span>'+(o.isolated?'演练空间独立生成快照，不影响主空间。':'@Agent 生成空间日报时仅读取已公开的事项状态、交期与记录，绝不触达任何个人私聊与未发送草稿。')+' 按浏览器本地日期留档。'+(!o.storageOk&&!o.isolated?' 当前浏览器无法使用本地存储，快照只在本次打开期间保留。':'')+'</span></footer></div>';
  const el=ctx.main.querySelector('.spx');
  el.querySelector('[aria-label="选择日报日期"]').onchange=ev=>o.select(ev.target.value);
  const versionSelect=el.querySelector('[aria-label="选择日报版本"]');if(versionSelect)versionSelect.onchange=ev=>o.select(r.date,ev.target.value);
@@ -4361,7 +4378,7 @@ function panel(){
    if(t==='await-review')proof='<div class="tr-attachment">'+icon('document',16)+' '+esc(i?.deliverable?.name||'客户验收资料包')+' · 已交林可验收</div>';
    return proof+'<div class="tr-wait" role="status">'+esc(waiting[t])+'…</div>';
  }
- if(t==='start')return ask('你的下一步','<p>使用统一入口 <code>@Agent</code> 把这段对话建成事项，Router 会自动分配独立事项域 Worker 跟进两份材料。</p><div class="tr-command">@Agent 建项：客户验收资料交接</div>'+actions(button('start','发送 @Agent 建项指令')));
+ if(t==='start')return ask('你的下一步','<p>使用统一入口 <code>@Agent</code> 把这段对话建成事项，由 @Agent 专事跟进两份材料，且仅对参与人可见。</p><div class="tr-command">@Agent 建项：客户验收资料交接</div>'+actions(button('start','发送 @Agent 建项指令')));
  if(t==='offer'||t==='revised')return ask('等你确认',offer(i)+actions(button('accept','接受顾宁的方案'),...(t==='offer'?[button('amend','请补充验收标准',true)]:[])));
  if(t==='partial')return ask('你的跟进','<p>林可约定两份齐备后验收。这条“发给您了”只说明顾宁发出了清单。</p>'+actions(button('wait-pack','等材料齐备，不催回执'),button('ask-progress','问顾宁范围说明的进度',true)));
  if(t==='blocked')return daily()+ask('需要你出面','<p>客户能修改资料夹权限。你可以替顾宁说明需要编辑的内容，让她继续补齐范围说明。</p>'+actions(button('contact','向客户申请编辑权限')));
@@ -4438,10 +4455,10 @@ w.LimuTour={render(ctx){init(ctx);frame(ctx)},getProgress(){return s?{phase:phas
  const Q=[
    {id:'access-confirm',draft:'access-draft',question:'顾宁目前只能查看客户资料夹。请确认编辑权限是否已开通，方便顾宁重新打开验证。',short:'核对资料夹编辑权限',
     original:'客户已为顾宁开启编辑权限，请顾宁重新打开资料夹验证。',
-    evidence:{id:'private-client-access',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（个人私域 Worker）',time:'10:10',visibility:'private',authorized:true,text:'已为顾宁开启编辑权限，请重新打开验证。另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。',redacted:'另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。'}},
+    evidence:{id:'private-client-access',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（仅你可见）',time:'10:10',visibility:'private',authorized:true,text:'已为顾宁开启编辑权限，请重新打开验证。另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。',redacted:'另外，我下周要休假，新的内部联系人还没公布，这部分别发到项目群。'}},
    {id:'review-time',draft:'review-draft',question:'客户希望什么时候收到试用说明用于评审？请确认交接时段。',short:'确认试用说明收件时间',
     original:'客户约定周五下午评审，请在周五中午前把试用说明发给客户。',
-    evidence:{id:'private-client-time',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（个人私域 Worker）',time:'10:11',visibility:'private',authorized:true,text:'客户约定周五下午评审，试用说明请在周五中午前发给我。内部预算还在讨论，请把预算安排留在我们这次私聊里。',redacted:'内部预算还在讨论，请把预算安排留在我们这次私聊里。'}}
+    evidence:{id:'private-client-time',author:'客户接口人 · 陈岚',platform:'企业微信 · 已授权单聊（仅你可见）',time:'10:11',visibility:'private',authorized:true,text:'客户约定周五下午评审，试用说明请在周五中午前发给我。内部预算还在讨论，请把预算安排留在我们这次私聊里。',redacted:'内部预算还在讨论，请把预算安排留在我们这次私聊里。'}}
  ];
  const sentText='验收清单已发给您了，范围说明还没齐。';
  const verifyText='顾宁重新打开资料夹，创建并保存测试文件成功，已核实编辑权限。';
@@ -4570,19 +4587,19 @@ function entryScope(key){
 function saveOwn(){try{host.sessionStorage.setItem(activeKey,JSON.stringify({active:[...writing],buffers:[...ownBuffers]}));}catch(_){}}
 function lookup(s){const drafts=list(s.drafts||s.right?.drafts),reqs=list(s.requests||s.right?.requests),byReq=new Map(reqs.map(q=>[q.id,q]));return {drafts,reqs,byReq,ready:drafts.filter(d=>d.status==='ready'&&byReq.get(d.requestId)?.status==='open')};}
 const title=(d,q)=>q?.itemTitle||d?.target||'关联事项';
-function target(d,q){return q?.agentLabel||d?.recipient||title(d,q)+' · 事项域 Worker';}
+function target(d,q){return q?.agentLabel||d?.recipient||title(d,q)+' · @Agent 跟进';}
 function btn(act,text,opts={}){const {id='',cls='sp-secondary',ic='',disabled=false,aria=''}=opts;return '<button type="button" class="sp-btn '+e(cls)+'" data-inbox="'+e(act)+'"'+(id?' data-id="'+e(id)+'"':'')+(disabled?' disabled':'')+(aria?' aria-label="'+e(aria)+'"':'')+'>'+(ic?icon(ic,14):'')+e(text)+'</button>';}
 function renderEvidenceText(a){
  const full=String(a.text||''), red=String(a.redacted||'');
  if(!red || !full.includes(red)) return e(full);
  const idx=full.indexOf(red);
- return e(full.slice(0,idx))+'<del class="sp-redacted" title="个人私域 Worker 已脱敏屏蔽，不会写入共享事项">'+e(red)+'</del><span class="sp-redacted-tag">已脱敏屏蔽</span>'+e(full.slice(idx+red.length));
+ return e(full.slice(0,idx))+'<del class="sp-redacted" title="@Agent 已自动脱敏屏蔽，不会写入共享事项">'+e(red)+'</del><span class="sp-redacted-tag">已脱敏屏蔽</span>'+e(full.slice(idx+red.length));
 }
 function personalSource(d,workspace,who,index=0){
  const a=d.privateSource;if(!a)return '';
  const isPrivate=a.visibility!=='shared';
  const openAttr=(index===0 || !!a.redacted)?' open':'';
- return '<details class="sp-basis"'+openAttr+'><summary>'+icon(isPrivate?'lock':'link',13)+'<span>'+(isPrivate?'个人私域依据（已自动脱敏）':'草稿关联依据')+'</span><small>'+e(isPrivate?'仅 '+who+' 可见':'事项关联来源')+'</small>'+icon('down',13)+'</summary><div class="sp-basis-content"><b>'+e(a.author||'事项记录')+'</b><small> · '+e(a.platform||'已授权来源')+'</small><blockquote>'+renderEvidenceText(a)+'</blockquote><p>'+e(a.redacted?'划掉的敏感信息仅保留在你的个人私域中，点击发送时绝不会进入共享事项或空间日报。':'这段依据用于拟稿，发送时只公开你确认的正文。')+'</p></div></details>';
+ return '<details class="sp-basis"'+openAttr+'><summary>'+icon(isPrivate?'lock':'link',13)+'<span>'+(isPrivate?'你的私人依据（已自动脱敏）':'草稿关联依据')+'</span><small>'+e(isPrivate?'仅 '+who+' 可见':'事项关联来源')+'</small>'+icon('down',13)+'</summary><div class="sp-basis-content"><b>'+e(a.author||'事项记录')+'</b><small> · '+e(a.platform||'已授权来源')+'</small><blockquote>'+renderEvidenceText(a)+'</blockquote><p>'+e(a.redacted?'划掉的敏感信息始终只保留在你这里，点击发送时绝不会进入共享事项或空间日报。':'这段依据用于拟稿，发送时只公开你确认的正文。')+'</p></div></details>';
 }
 function verifyPanel(q){
  return '<section class="sp-block-choice" aria-label="核验结果"><strong>'+icon('check',14)+'请实测后记录核验结论</strong><p>实测通过后解除阻塞；若仍无法推进，则退回协调人补充条件。</p><div class="sp-block-buttons">'+btn('verify-pass','核验通过，解除阻塞',{id:q.id,cls:'sp-primary',ic:'check'})+btn('verify-return','仍受阻，退回协调',{id:q.id,cls:'sp-secondary',ic:'flag'})+'</div><div data-inbox-verify-box hidden><label>实测核验依据<textarea rows="2" maxlength="1200" data-inbox-verify-evidence placeholder="写明实际测试的内容、结果或仍缺的条件。"></textarea></label><div class="sp-block-buttons">'+btn('confirm-verify','确认记录核验结果',{id:q.id,cls:'sp-primary',disabled:true})+btn('cancel-verify','取消',{id:q.id,cls:'sp-link'})+'</div></div></section>';
@@ -4600,9 +4617,9 @@ function draftCard(d,q,index,workspace,who,s){
      btn(manual?'send-own-handoff':'send-one-handoff','已解决，转交'+verifierName+'核验',{id:manual?q.id:d.id,cls:'sp-primary',ic:'send',disabled:!value.trim()})+
      '</div>'
    : btn(manual?'send-own':'send-one',manual?'确认发送我的回复':'确认发送脱敏草稿',{id:manual?q.id:d.id,cls:'sp-primary',ic:'send',disabled:!value.trim()});
- return '<article class="sp-draft-card'+(d.selected&&!manual?' selected':'')+'" data-draft="'+e(d.id)+'" data-request="'+e(q.id)+'"><div class="sp-draft-top"><label class="sp-draft-check"><input type="checkbox" data-select-draft="'+e(d.id)+'" aria-label="选中'+e(subject)+'的草稿" '+(d.selected&&!manual?'checked ':'')+(manual?'disabled':'')+'><span class="sp-draft-tag">待我拍板</span></label><span class="scope-badge scope-private">🔒 个人私域 · 仅'+e(who)+'可见</span></div>'+
+ return '<article class="sp-draft-card'+(d.selected&&!manual?' selected':'')+'" data-draft="'+e(d.id)+'" data-request="'+e(q.id)+'"><div class="sp-draft-top"><label class="sp-draft-check"><input type="checkbox" data-select-draft="'+e(d.id)+'" aria-label="选中'+e(subject)+'的草稿" '+(d.selected&&!manual?'checked ':'')+(manual?'disabled':'')+'><span class="sp-draft-tag">待我拍板</span></label><span class="scope-badge scope-private">🔒 仅'+e(who)+'可见 · 私人草稿</span></div>'+
  '<h3 class="sp-destination">'+e(subject)+'</h3><div class="sp-question"><div>'+icon('message',14)+'<b>'+e(dest)+'</b><small>定向提问</small></div><p>'+e(q.question||d.question)+'</p>'+btn('follow','定位公开请求',{id:q.id,cls:'sp-link',ic:'link'})+'</div>'+
- personalSource(d,workspace,who,index)+'<div class="sp-draft-label"><label for="sp-write-'+e(d.id)+'">'+e(manual?'我自己写的公开回复':unsupported?'暂无私域依据，请补充你核实的信息':'个人私域 Worker 拟好的脱敏草稿')+'</label>'+btn(manual?'use-draft':'use-own',manual?'改用草稿':'自己写回复',{id:d.id,cls:'sp-link',ic:'switch'})+'</div>'+
+ personalSource(d,workspace,who,index)+'<div class="sp-draft-label"><label for="sp-write-'+e(d.id)+'">'+e(manual?'我自己写的公开回复':unsupported?'暂无私人依据，请补充你核实的信息':'@Agent 拟好的脱敏草稿（仅你可见）')+'</label>'+btn(manual?'use-draft':'use-own',manual?'改用草稿':'自己写回复',{id:d.id,cls:'sp-link',ic:'switch'})+'</div>'+
  '<div class="'+(manual?'sp-own':'sp-writebox')+'"><textarea class="sp-textarea" id="sp-write-'+e(d.id)+'" rows="3" maxlength="'+LIMIT+'" data-'+(manual?'own':'draft')+'-input="'+e(manual?q.id:d.id)+'" aria-label="'+e((manual?'我的公开回复':'可编辑草稿')+' · '+subject)+'" '+(manual||unsupported?'placeholder="写下你确认可以公开的答复。"':'')+'>'+e(value)+'</textarea></div>'+
  verifierPicker+
  '<div class="sp-draft-actions"><small class="sp-send-to">'+icon('thread',13)+'<span>写回 <b>'+e(subject)+'</b>'+(list(d.recipients).length?' · '+e(d.recipients.join('、'))+'可见':'')+'</span></small>'+actionButtons+'</div>'+(workspace&&q.blockerAction==='verify'?verifyPanel(q):'')+'<p class="sp-inbox-error" data-error="'+e(d.id)+'" role="status" hidden></p></article>';
@@ -4616,7 +4633,7 @@ function batch(state,workspace=false){
  (pending?'<div class="sp-batch-confirm" role="group" aria-label="核对所选公开答复"><p>请核对每条答复的去向和正文。</p><ul>'+sel.map(d=>'<li><b>'+e(title(d,byReq.get(d.requestId)))+'</b><p>'+e(d.text)+'</p></li>').join('')+'</ul><div class="sp-draft-actions">'+btn('back-batch','返回修改',{cls:'sp-secondary'})+btn('send-batch','确认发送 '+n+' 条',{cls:'sp-primary',ic:'send'})+'</div></div>':'')+
  (blank?'<p>选中的草稿有空白回复，请先补全或取消勾选。</p>':'')+'</div>';
 }
-function monitor(){return '<section class="sp-watch"><div>'+icon('eye',16)+'<strong>个人私域 Worker 在留意什么</strong></div><p>仅读取你已授权的私聊与指向你的事项请求。敏感信息会自动脱敏剥离，未获你点击发送绝不公开。</p></section>';}
+function monitor(){return '<section class="sp-watch"><div>'+icon('eye',16)+'<strong>@Agent 在这里留意什么</strong></div><p>仅读取你已授权的私聊与指向你的事项请求。敏感信息会自动脱敏剥离，未获你点击发送绝不公开。</p></section>';}
 function history(s,workspace=false){const {drafts,reqs}=lookup(s),answered=reqs.filter(q=>q.status==='answered');if(!answered.length)return '';
  return '<section class="sp-inbox-history"><div class="sp-inbox-meta"><b>本次已处理</b><small>'+answered.length+' 条</small></div>'+answered.map(q=>{
    const d=drafts.find(d=>d.requestId===q.id),reply=list(q.publicReplies).at(-1);
@@ -4634,12 +4651,12 @@ function html(s,options={}){
  if(!reqs.length&&s.phase==='opening'){writing.clear();ownBuffers.clear();batchReview=null;saveOwn();}
  const f=host.document?.activeElement;focusMark=f?.matches?.('#split-private textarea')?{id:f.id,start:f.selectionStart,end:f.selectionEnd,top:f.scrollTop}:null;
  if(workspace&&options.compact&&!ready.length&&!reqs.filter(q=>q.status==='answered').length)return '';
- const noNew=ready.length?'':(workspace?'':'<div class="sp-empty">'+icon(reqs.length?'circlecheck':'bot',23)+'<strong>'+e(reqs.length?'当前没有待发送的答复':'目前没有需要你回答的请求')+'</strong><p>'+e(reqs.length?'已确认的回复可从事项原线程回看。':'事项域 Worker 发来问题后，个人私域 Worker 会为你准备脱敏草稿。')+'</p></div>');
+ const noNew=ready.length?'':(workspace?'':'<div class="sp-empty">'+icon(reqs.length?'circlecheck':'bot',23)+'<strong>'+e(reqs.length?'当前没有待发送的答复':'目前没有需要你回答的请求')+'</strong><p>'+e(reqs.length?'已确认的回复可从事项原线程回看。':'事项遇阻需要协调时，@Agent 会在这里为你准备好脱敏草稿。')+'</p></div>');
  if(workspace&&options.compact){
    return '<div class="sp-pane sp-right sp-compact-inbox" id="split-private" data-workspace-inbox aria-label="'+e(who)+'的待拍板请求"><div class="sp-right-body">'+
      ready.map((d,i)=>draftCard(d,byReq.get(d.requestId),i,true,who,s)).join('')+'<div class="sp-batch-host">'+batch(s,true)+'</div>'+history(s,true)+'</div></div>';
  }
- return '<article class="sp-pane sp-right" id="split-private"'+(workspace?' data-workspace-inbox':'')+' aria-label="'+e(who)+'的个人私域工作台"><header class="sp-pane-head"><div class="sp-who">'+avatar(me,34)+'<div><small>'+e(workspace?who+' · '+role:'你的视角 · 客户对接人沈悦')+'</small><h2>'+e(workspace?'待拍板的定向请求':who+'的个人私域 Worker')+'</h2></div></div><span class="sp-badge">'+icon('lock',12)+'个人私域 · 仅你可见</span></header><div class="sp-right-body"><div class="sp-inbox-meta"><b>待授权的回复</b><small>'+ready.length+' 条</small></div>'+noNew+
+ return '<article class="sp-pane sp-right" id="split-private"'+(workspace?' data-workspace-inbox':'')+' aria-label="'+e(who)+'的私密草稿箱"><header class="sp-pane-head"><div class="sp-who">'+avatar(me,34)+'<div><small>'+e(workspace?who+' · '+role:'你的视角 · 客户对接人沈悦')+'</small><h2>'+e(workspace?'待拍板的定向请求':who+'的脱敏草稿箱')+'</h2></div></div><span class="sp-badge">'+icon('lock',12)+'仅你可见 · 私下提醒</span></header><div class="sp-right-body"><div class="sp-inbox-meta"><b>待授权的回复</b><small>'+ready.length+' 条</small></div>'+noNew+
  ready.map((d,i)=>draftCard(d,byReq.get(d.requestId),i,workspace,who,s)).join('')+'<div class="sp-batch-host">'+batch(s,workspace)+'</div>'+history(s,workspace)+(workspace?'':monitor(s))+'</div></article>';
 }
 function bind(root,flow,cb={}){
@@ -4729,16 +4746,16 @@ function head(s){const i=stage(s);return '<header class="sp-demohead"><div class
 function guidance(s){
  const open=s.requests.filter(q=>q.status==='open').length;
  let label,detail,button='';
- if(s.phase==='opening'){label='清单已发出，还差一份范围说明';detail='双方约定两份齐备后一起验收，沈悦无需回复“收到”。点击右侧按钮触发权限阻塞，亲手体验私域脱敏拍板。';button='<button class="sp-btn sp-primary" type="button" data-sp-action="advance">'+ic('play',14)+'触发权限阻塞 · 开始 90 秒演练</button>'}
- else if(s.phase==='done'){label='演练完成！林可已验收归档';detail=open?'另一个事项还有一条脱敏草稿可顺手发送，也可以直接进入真实的 J3 跨部门工作台。':'你已走完「私域脱敏 → 拍板发送 → 实测解锁 → 验收」全流程，下一步进入 J3 跨部门工作台！';button='<button class="sp-btn sp-primary" type="button" data-page="space">'+ic('arrow',14)+'进入 J3 跨部门工作台</button>'}
+ if(s.phase==='opening'){label='清单已发出，还差一份范围说明';detail='双方约定两份齐备后一起验收，沈悦无需回复“收到”。点击右侧按钮触发权限阻塞，亲手体验自动脱敏与拍板。';button='<button class="sp-btn sp-primary" type="button" data-sp-action="advance">'+ic('play',14)+'触发权限阻塞 · 开始 90 秒演练</button>'}
+ else if(s.phase==='done'){label='演练完成！林可已验收归档';detail=open?'另一个事项还有一条脱敏草稿可顺手发送，也可以直接进入真实的 J3 跨部门工作台。':'你已走完「自动脱敏 → 拍板发送 → 实测解锁 → 验收」全流程，下一步进入 J3 跨部门工作台！';button='<button class="sp-btn sp-primary" type="button" data-page="space">'+ic('arrow',14)+'进入 J3 跨部门工作台</button>'}
  else if(s.phase==='delivered'){label='顾宁已实测权限，提交了两份材料';detail='林可正在按约定验收。你可以在左侧查看顾宁的核验记录。'}
- else if(s.canVerify||s.phase==='answered'){label='脱敏答复已公开，顾宁正在实测权限';detail='只有顾宁实际打开资料夹并保存文件后，事项域 Worker 才会解除阻塞。'}
- else {label='事项域 Worker 发来了协调请求';detail=open>1?'右侧已默认展开私人依据并用删除线标出被屏蔽的敏感句。核对后点击确认发送（或勾选批量发送）。':'还有一条请求等你拍板，发送后可在左侧原问题下查看公开结果。'}
+ else if(s.canVerify||s.phase==='answered'){label='脱敏答复已公开，顾宁正在实测权限';detail='只有顾宁实际打开资料夹并保存文件后，@Agent 才会解除阻塞。'}
+ else {label='@Agent 发来了事项协调请求';detail=open>1?'右侧已默认展开私人依据并用删除线标出被屏蔽的敏感句。核对后点击确认发送（或勾选批量发送）。':'还有一条请求等你拍板，发送后可在左侧原问题下查看公开结果。'}
  return '<section class="sp-toolbar" aria-label="本环节指引"><span class="sp-stage-icon">'+ic(s.phase==='done'?'circlecheck':s.phase==='opening'?'flag':'compass',19)+'</span><div role="status" aria-live="polite"><strong>'+e(label)+'</strong><p>'+e(detail)+'</p></div>'+button+'</section>';
 }
 function reqMarkup(q){
  const answered=q.status==='answered';
- return '<section class="sp-request" data-split-req="'+e(q.id)+'" tabindex="-1" aria-label="事项域 Worker 的公开请求"><div class="sp-msg-meta"><span class="sp-agent-icon">'+ic('bot',17)+'</span><b>事项域 Worker</b><small>向沈悦提问</small><span class="sp-status '+(answered?'good':'warn')+'">'+(answered?'已答复':'待答复')+'</span></div><p><b class="sp-mention">@沈悦</b> '+e(q.question)+'</p>'+q.publicReplies.map(r=>'<div class="sp-reply"><div class="sp-msg-meta">'+av('shen',22)+'<b>沈悦</b><small>已授权脱敏公开回复</small><time>'+e(r.time)+'</time></div><p>'+e(r.text)+'</p></div>').join('')+'</section>';
+ return '<section class="sp-request" data-split-req="'+e(q.id)+'" tabindex="-1" aria-label="@Agent 的公开请求"><div class="sp-msg-meta"><span class="sp-agent-icon">'+ic('bot',17)+'</span><b>@Agent · 事项跟进</b><small>向沈悦提问</small><span class="sp-status '+(answered?'good':'warn')+'">'+(answered?'已答复':'待答复')+'</span></div><p><b class="sp-mention">@沈悦</b> '+e(q.question)+'</p>'+q.publicReplies.map(r=>'<div class="sp-reply"><div class="sp-msg-meta">'+av('shen',22)+'<b>沈悦</b><small>已授权脱敏公开回复</small><time>'+e(r.time)+'</time></div><p>'+e(r.text)+'</p></div>').join('')+'</section>';
 }
 function origin(s,it){
  const refs=it.sources||[],src=refs.map(r=>s.model.messages[r.channel]?.find(m=>m.id===r.messageId)).find(m=>m&&!m.kind);
@@ -4762,7 +4779,7 @@ function left(s){
  if(isMain&&verified)history+='<div class="sp-reply sp-verification"><div class="sp-msg-meta">'+av('gu',22)+'<b>顾宁</b><small>实测记录</small></div><p>'+e(s.verification?.evidence||'已重新打开资料夹，成功创建并保存测试文件。')+'</p></div><div class="sp-event">'+ic('document',14)+' 验收清单、范围说明已一并提交给林可。</div>';
  if(isMain&&s.phase==='done')history+='<div class="sp-msg sp-completed"><div class="sp-msg-meta">'+av('lin',24)+'<b>林可</b><small>验收人</small></div><p>两份资料齐全，验收通过。</p></div>';
  const feed=first&&isMain?'<div class="sp-recent">'+reqs.map(reqMarkup).join('')+'</div>'+history:history+reqs.map(reqMarkup).join('');
- return '<article class="sp-pane sp-left" id="split-public" aria-label="顾宁的事项域视角"><header class="sp-panehead sp-pane-head"><div class="sp-person sp-who">'+av('gu',36)+'<div><small>观察视角 · 交付负责人顾宁</small><h2>顾宁看到的事项域</h2></div></div><span class="sp-badge">'+ic('eye',13)+'👥 事项域 · 仅 3 人可见</span></header><div class="sp-content">'+tabs+'<section class="sp-item-card"><div class="sp-itemline"><small>'+ic('items',13)+' 当前事项</small><span class="sp-status '+(s.phase==='done'&&isMain?'good':isMain&&first&&!verified?'warn':'')+'">'+e(status)+'</span></div><h3>'+e(it.title)+'</h3><p>'+e(goal)+'</p><div class="sp-people">'+ic('users',14)+' 沈悦、顾宁、林可</div></section><section class="sp-thread"><div class="sp-sectionhead"><b>'+ic('thread',16)+' 事项讨论</b><small>敏感私聊绝不出现在这里</small></div>'+feed+'</section>'+(isMain?origin(s,it):'')+'</div></article>';
+ return '<article class="sp-pane sp-left" id="split-public" aria-label="顾宁看到的事项视角"><header class="sp-panehead sp-pane-head"><div class="sp-person sp-who">'+av('gu',36)+'<div><small>观察视角 · 交付负责人顾宁</small><h2>顾宁看到的事项讨论</h2></div></div><span class="sp-badge">'+ic('eye',13)+'👥 仅 3 位参与人可见</span></header><div class="sp-content">'+tabs+'<section class="sp-item-card"><div class="sp-itemline"><small>'+ic('items',13)+' 当前事项</small><span class="sp-status '+(s.phase==='done'&&isMain?'good':isMain&&first&&!verified?'warn':'')+'">'+e(status)+'</span></div><h3>'+e(it.title)+'</h3><p>'+e(goal)+'</p><div class="sp-people">'+ic('users',14)+' 沈悦、顾宁、林可</div></section><section class="sp-thread"><div class="sp-sectionhead"><b>'+ic('thread',16)+' 事项讨论</b><small>敏感私聊绝不出现在这里</small></div>'+feed+'</section>'+(isMain?origin(s,it):'')+'</div></article>';
 }
 function foot(){return '<footer class="sp-notes"><span>'+ic('lock',14)+' Step 2 独立演练 · 进度自动保存</span><button type="button" class="sp-link" data-page="solo">'+ic('play',13)+'从频道建项走一遍</button><button type="button" class="sp-link" data-sp-action="reset">'+ic('reload',13)+'重新演练</button><button type="button" class="sp-btn sp-primary" data-page="space">Step 3：进入 J3 跨部门工作台 →</button></footer>';}
 function scrollPanel(el){if(!el)return;el.scrollIntoView({block:'nearest',behavior:'instant'});el.focus({preventScroll:true});}
@@ -4795,12 +4812,12 @@ function resetDialog(){
 function render(context){
  ctx=context;if(!flow)flow=host.LimuSplitFlow.open(ctx.model);const s=state();
  if(!selected||s.phase==='opening')selected=s.item.id;
- ctx.main.innerHTML='<section class="split-tour" data-phase="'+e(s.phase)+'"><div class="sp-top-slot">'+head(s)+guidance(s)+'</div><nav class="sp-jump" aria-label="页内定位"><button type="button" data-sp-jump="split-public">'+ic('items',14)+'事项管理</button><button type="button" data-sp-jump="split-private">'+ic('lock',14)+'我的个人 Agent</button></nav><div class="sp-layout">'+left(s)+host.LimuSplitInbox.html(s)+'</div>'+foot()+'</section>';
+ ctx.main.innerHTML='<section class="split-tour" data-phase="'+e(s.phase)+'"><div class="sp-top-slot">'+head(s)+guidance(s)+'</div><nav class="sp-jump" aria-label="页内定位"><button type="button" data-sp-jump="split-public">'+ic('items',14)+'事项讨论</button><button type="button" data-sp-jump="split-private">'+ic('lock',14)+'仅你可见 · 脱敏草稿</button></nav><div class="sp-layout">'+left(s)+host.LimuSplitInbox.html(s)+'</div>'+foot()+'</section>';
  const root=ctx.main.querySelector('.split-tour');
  host.LimuSplitInbox.bind(root,flow,{refresh:()=>paint(false),notify:ctx.toast,follow});
  root.onclick=evt=>{const b=evt.target.closest('button');if(!b)return;
  if(b.dataset.splitItem){selected=b.dataset.splitItem;redrawPublic(state());Array.from(root.querySelectorAll('[data-split-item]')).find(el=>el.dataset.splitItem===selected)?.focus({preventScroll:true});}
- else if(b.dataset.spAction==='advance'){const r=flow.advance();if(!r.ok)return ctx.toast(r.error);paint();ctx.toast('事项域 Worker 已提问，个人私域为你准备了两条脱敏草稿');}
+ else if(b.dataset.spAction==='advance'){const r=flow.advance();if(!r.ok)return ctx.toast(r.error);paint();ctx.toast('@Agent 已发出协调请求，并在右侧为你准备了两条脱敏草稿（仅你可见）');}
  else if(b.dataset.spAction==='reset')resetDialog();
  else if(b.dataset.spJump){const target=document.getElementById(b.dataset.spJump);target?.setAttribute('tabindex','-1');scrollPanel(target);}
  };
@@ -4818,14 +4835,14 @@ window.LimuFilmScript = {
   "shots":[
     {"id":"cast","start":0,"end":7,"title":"周五验收之前","caption":"周五要做客户验收。沈悦对接客户，顾宁备资料，林可把最后一关。","voice":"周五要做客户验收。沈悦对接客户，顾宁备资料，林可把最后一关。","cues":[[0,"周五要做客户验收。"],[1.8,"沈悦对接客户，顾宁备资料，"],[4.2,"林可把最后一关。"]]},
     {"id":"channel","start":7,"end":16,"title":"两份资料，一个约定","caption":"群里一句“发了”，指的是哪份？三人约好，清单和范围说明都齐了，林可再验收。","voice":"群里一句“发了”，指的是哪份？三人约好，清单和范围说明都齐了，林可再验收。","cues":[[7,"群里一句“发了”，指的是哪份？"],[9.35,"三人约好，清单和范围说明都齐了，"],[12.4,"林可再验收。"]]},
-    {"id":"mention","start":16,"end":24,"title":"统一入口 @Agent 建项","caption":"沈悦在频道里只需 @Agent，Router 自动将刚商量好的交付约定建为事项。","voice":"沈悦在频道里只需艾特 Agent，把刚商量好的交付约定建成事项。","cues":[[16,"沈悦在频道里只需 @Agent，"],[18.6,"Router 自动将交付约定建成事项。"]]},
-    {"id":"item","start":24,"end":30,"title":"按事项域隔离跟进","caption":"三位参与人都能看到事项、频道原话，以及专属的事项域 Worker。","voice":"三位参与人都能看到事项、频道原话，以及专属的事项域 Worker。","cues":[[24,"三位参与人都能看到事项和原话，"],[27.0,"由专属事项域 Worker 持续跟进。"]]},
-    {"id":"receipt","start":30,"end":37,"title":"清单已发，还差一份","caption":"顾宁发了清单，还差范围说明。事项域 Worker 记下进度，林可先不用验收，沈悦无需回“收到”。","voice":"顾宁发了清单，还差范围说明。事项域记下进度，林可先不用验收。","cues":[[30,"顾宁发了清单，还差范围说明。"],[32.95,"事项域记下进度，无需无意义回执。"]]},
-    {"id":"blocked","start":37,"end":44,"title":"遇阻精准找对人","caption":"客户目录只能查看，顾宁存不了文件。事项域 Worker 直接找到能联系客户的沈悦。","voice":"客户目录只能查看，顾宁存不了文件。事项域直接找到能联系客户的沈悦。","cues":[[37,"客户目录只能查看，顾宁存不了文件。"],[40.23,"事项域 Worker 找到能联系客户的沈悦。"]]},
-    {"id":"draft","start":44,"end":54,"title":"个人私域自动脱敏拟稿","caption":"客户回信说权限已开，还夹杂休假隐私。个人私域 Worker 剥离敏感句，只把公开进展写成草稿。","voice":"客户回信说权限已开。个人私域自动剥离休假隐私，把公开进展写成草稿。","cues":[[44,"客户回信说权限已开，还夹杂休假隐私。"],[46.8,"个人私域 Worker 剥离敏感句，"],[49.5,"只把可公开的进展写成草稿。"]]},
+    {"id":"mention","start":16,"end":24,"title":"统一入口 @Agent 建项","caption":"沈悦在频道里只需 @Agent，系统自动把刚商量好的交付约定建为事项。","voice":"沈悦在频道里只需艾特 Agent，把刚商量好的交付约定建成事项。","cues":[[16,"沈悦在频道里只需 @Agent，"],[18.6,"自动把交付约定建成事项。"]]},
+    {"id":"item","start":24,"end":30,"title":"仅参与人可见的事项跟进","caption":"三位参与人都能看到事项、频道原话，由 @Agent 持续跟进，外人不可见。","voice":"三位参与人都能看到事项和原话，由 Agent 专事跟进，外人不可见。","cues":[[24,"三位参与人都能看到事项和原话，"],[27.0,"由 @Agent 专事跟进，仅参与人可见。"]]},
+    {"id":"receipt","start":30,"end":37,"title":"清单已发，还差一份","caption":"顾宁发了清单，还差范围说明。@Agent 记下进度，林可先不用验收，沈悦无需回“收到”。","voice":"顾宁发了清单，还差范围说明。Agent 记下进度，林可先不用验收。","cues":[[30,"顾宁发了清单，还差范围说明。"],[32.95,"@Agent 记下进度，无需无意义回执。"]]},
+    {"id":"blocked","start":37,"end":44,"title":"遇阻精准找对人","caption":"客户目录只能查看，顾宁存不了文件。@Agent 在事项里直接找到能联系客户的沈悦。","voice":"客户目录只能查看，顾宁存不了文件。Agent 直接找到能联系客户的沈悦。","cues":[[37,"客户目录只能查看，顾宁存不了文件。"],[40.23,"@Agent 直接找到能联系客户的沈悦。"]]},
+    {"id":"draft","start":44,"end":54,"title":"仅你可见 · 自动脱敏拟稿","caption":"客户回信说权限已开，还夹杂休假隐私。@Agent 私下划掉敏感句，只把公开进展写成草稿。","voice":"客户回信说权限已开。Agent 自动划掉休假隐私，把公开进展写成草稿。","cues":[[44,"客户回信说权限已开，还夹杂休假隐私。"],[46.8,"@Agent 私下划掉敏感句，"],[49.5,"只把可公开的进展写成草稿。"]]},
     {"id":"post","start":54,"end":61,"title":"本人拍板后公开发送","caption":"沈悦看过脱敏草稿，确认发送。客户答复了，能不能写入，还得转交顾宁实测核验。","voice":"沈悦看过脱敏草稿，确认发送。能不能写入，还得转交顾宁实测。","cues":[[54,"沈悦核对脱敏草稿，确认发送。"],[56.54,"能否写入，仍须转交顾宁实测核验。"]]},
     {"id":"verify","start":61,"end":69,"title":"顾宁实测，林可验收","caption":"顾宁实际保存成功，解除阻塞并交齐两份材料。林可核对后确认验收，这件事才算完成。","voice":"顾宁实际保存成功，交齐两份材料。林可核对后确认验收，事项完成。","cues":[[61,"顾宁实测保存成功，交齐两份材料。"],[64.45,"林可核对后确认验收，事项归档。"]]},
-    {"id":"report","start":69,"end":78,"title":"拉远看空间日报","caption":"空间汇总 Worker 仅消费共享元数据生成日报。哪件已验收、哪件仍受阻，一眼就能看到。","voice":"空间汇总 Worker 仅消费共享元数据生成日报，哪件仍受阻一眼可见。","cues":[[69,"空间汇总 Worker 仅消费共享元数据生成日报。"],[72.5,"哪件已验收、哪件仍受阻，一眼就能看到。"]]}
+    {"id":"report","start":69,"end":78,"title":"拉远看空间日报","caption":"空间日报只汇总公开进度与交期，绝不翻私聊。哪件已验收、哪件仍受阻，一眼可见。","voice":"空间日报只汇总公开进度与交期，哪件仍受阻一眼可见。","cues":[[69,"空间日报只汇总公开进度，绝不翻私聊。"],[72.5,"哪件已验收、哪件仍受阻，一眼就能看到。"]]}
   ]
 };
 </script><script>
@@ -5039,7 +5056,7 @@ host.LimuFilmCast=Object.freeze({mount});
 /* Timed Chinese input-method conversions. A line becomes public only at send. */
 (function(host){
 'use strict';
-const writers={shen:['沈悦','09:02'],gu:['顾宁','09:03'],lin:['林可','09:04'],agent:['事项域 Worker','10:08']};
+const writers={shen:['沈悦','09:02'],gu:['顾宁','09:03'],lin:['林可','09:04'],agent:['@Agent · 事项跟进','10:08']};
 function take(actor,start,send,keys,clock,by){
   // A phrase marks the landing of an IME conversion. Spread glyphs around
   // that anchor, then enforce a minimum separation longer than one 24 fps frame.
@@ -5146,12 +5163,12 @@ function setHTML(){
  '<div class="fw-app" data-set="app" data-film-focus="workspace"><aside class="fw-rail"><div class="fw-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" alt=""><b>序间</b><small>LIMU</small></div><div class="fw-switch">'+icon('cube',16)+'产品交付组'+icon('chevs',12)+'</div><small>工作台</small><div data-nav="report">'+icon('layers')+'空间日报</div><div data-nav="private">'+icon('spark')+'我的工作台</div><div data-nav="item">'+icon('items')+'事项中心</div><small>团队频道</small><div data-nav="channel">'+icon('hash')+'版本交付</div><div>'+icon('hash')+'设计协作</div><div>'+icon('hash')+'团队大厅</div><div class="fw-who">'+av('shen',25)+'沈悦<em>在线</em></div></aside>'+
  '<div class="fw-appbar">'+icon('panel',15)+'<span>产品交付组</span><i>/</i><b data-location>版本交付</b><div class="fw-app-avatars">'+av('shen',21)+av('gu',21)+av('lin',21)+'</div></div>'+
  '<section class="fw-page" data-film-page="channel"><div class="fw-main fw-channel" data-film-focus="channel">'+panelhead('hash','版本交付','团队频道')+'<div class="fw-chat"><div class="fd-history"><b>上次交接</b><span>只说“发了”，结果少了一份资料。</span></div>'+dialogue().markup('shen')+dialogue().markup('gu')+dialogue().markup('lin')+'</div><div class="fw-composer" data-film-focus="command" data-at="15.7"><div data-command-editor><div class="fw-composer-label">'+icon('link',12)+'<span data-command-status>引用频道中的 3 条原话</span></div><div class="fw-input"><span data-typed></span><i data-caret></i><small data-placeholder>发消息，或 @Agent 建立事项…</small></div><div class="fw-sendrow"><span>'+icon('at',14)+' 提及 @Agent</span>'+prop('发送','fw-send-command')+'</div></div>'+pointer('command')+'<div class="fd-command-post" data-command-post hidden>'+av('shen',29)+'<div><header><b>沈悦</b><time>09:05</time><small>'+icon('check',11)+'已发至频道</small></header><p data-command-public></p><span>'+icon('link',11)+'引用 3 条频道原话</span></div></div></div></div>'+
- '<aside class="fw-side fw-context">'+panelhead('layers','协作上下文','版本交付')+'<div class="fw-context-wait" data-until="23"><div class="fw-bubble">'+icon('thread',22)+'</div><b>从原话开始</b><p>项目中的约定可以关联到事项。</p></div><article class="fw-receipt" data-film-focus="receipt" data-at="23">'+label('bot','@Agent Router · 频道回执','violet')+'<small class="fw-code">SJ-014</small><h3>客户验收资料交接</h3>'+pill('已建项','violet')+'<div class="fw-rule"></div><dl><div><dt>跟进</dt><dd>'+person('shen')+'</dd></div><div><dt>交付</dt><dd>'+person('gu')+'</dd></div><div><dt>验收</dt><dd>'+person('lin')+'</dd></div></dl><div class="fw-receipt-bottom">'+icon('link',14)+'关联 3 条原话 · 事项域 Worker</div></article></aside></section>'+
- '<section class="fw-page" data-film-page="dispatch"><div class="fw-main fw-delivery" data-film-focus="dispatch">'+panelhead('items','客户验收资料交接','SJ-014')+dialogue().markup('dispatch')+'<div class="fw-tracker" data-at="32.59">'+label('bot','事项域 Worker · 交付记录','violet')+'<div>'+file('验收清单')+pill('已发出','mint')+'</div><div>'+file('范围说明')+pill('待补齐')+'</div></div></div><aside class="fw-side fw-zero" data-film-focus="zero" data-at="32.6">'+label('bell','沈悦 · 待我拍板','mint')+'<div class="fw-zero-count">0<small>项</small></div><b>无需回复“收到”</b><p>双方没有约定收件回执。<br>下一步由顾宁补范围说明。</p></aside></section>'+
- '<section class="fw-page" data-film-page="access"><div class="fw-main fw-public">'+panelhead('thread','客户验收资料交接','事项讨论')+'<div data-film-focus="block">'+dialogue().markup('blocked')+'<div class="fw-error">'+icon('lock',13)+'只读权限 · 无法保存</div></div><article class="fw-ask" data-film-focus="request" data-at="39.72">'+label('bot','编辑权限求助','violet')+dialogue().markup('ask')+'<small>'+icon('users',13)+'👥 事项域 · 仅 3 人可见</small></article><div class="fw-published" data-film-focus="publish" data-at="56.7">'+msg('shen','10:14','')+'<div>'+icon('clock',13)+'已写回原帖 · 等待顾宁实测</div></div></div>'+
- '<aside class="fw-side fw-private" data-film-focus="draft" data-at="44">'+panelhead('lock','个人私域 Worker','🔒 仅沈悦可见')+'<div class="fw-source">'+label('chat','已授权的客户单聊（自动脱敏）','mint')+'<p>已给顾宁开了编辑权限，让她重新打开试试。<span>我下周休假，交接安排先别告诉项目组。</span></p></div><div class="fw-draftcopy">'+label('spark','<span data-draft-state>查看客户来信</span>','mint')+'<p data-draft-copy></p></div><div class="fw-publish-prop" data-film-focus="confirm">'+prop('已解决，转交顾宁核验','fw-send-public')+'</div><div class="fw-return-status" data-at="56.7">'+icon('check',13)+'本人已确认发送</div>'+pointer('private')+'</aside></section>'+
+ '<aside class="fw-side fw-context">'+panelhead('layers','协作上下文','版本交付')+'<div class="fw-context-wait" data-until="23"><div class="fw-bubble">'+icon('thread',22)+'</div><b>从原话开始</b><p>项目中的约定可以关联到事项。</p></div><article class="fw-receipt" data-film-focus="receipt" data-at="23">'+label('bot','@Agent · 频道回执','violet')+'<small class="fw-code">SJ-014</small><h3>客户验收资料交接</h3>'+pill('已建项','violet')+'<div class="fw-rule"></div><dl><div><dt>跟进</dt><dd>'+person('shen')+'</dd></div><div><dt>交付</dt><dd>'+person('gu')+'</dd></div><div><dt>验收</dt><dd>'+person('lin')+'</dd></div></dl><div class="fw-receipt-bottom">'+icon('link',14)+'关联 3 条原话 · 仅 3 人可见</div></article></aside></section>'+
+ '<section class="fw-page" data-film-page="dispatch"><div class="fw-main fw-delivery" data-film-focus="dispatch">'+panelhead('items','客户验收资料交接','SJ-014')+dialogue().markup('dispatch')+'<div class="fw-tracker" data-at="32.59">'+label('bot','@Agent · 交付记录','violet')+'<div>'+file('验收清单')+pill('已发出','mint')+'</div><div>'+file('范围说明')+pill('待补齐')+'</div></div></div><aside class="fw-side fw-zero" data-film-focus="zero" data-at="32.6">'+label('bell','沈悦 · 待我拍板','mint')+'<div class="fw-zero-count">0<small>项</small></div><b>无需回复“收到”</b><p>双方没有约定收件回执。<br>下一步由顾宁补范围说明。</p></aside></section>'+
+ '<section class="fw-page" data-film-page="access"><div class="fw-main fw-public">'+panelhead('thread','客户验收资料交接','事项讨论')+'<div data-film-focus="block">'+dialogue().markup('blocked')+'<div class="fw-error">'+icon('lock',13)+'只读权限 · 无法保存</div></div><article class="fw-ask" data-film-focus="request" data-at="39.72">'+label('bot','编辑权限求助','violet')+dialogue().markup('ask')+'<small>'+icon('users',13)+'👥 仅 3 位参与人可见</small></article><div class="fw-published" data-film-focus="publish" data-at="56.7">'+msg('shen','10:14','')+'<div>'+icon('clock',13)+'已写回原帖 · 等待顾宁实测</div></div></div>'+
+ '<aside class="fw-side fw-private" data-film-focus="draft" data-at="44">'+panelhead('lock','@Agent · 脱敏草稿','🔒 仅沈悦可见')+'<div class="fw-source">'+label('chat','已授权的客户单聊（自动脱敏）','mint')+'<p>已给顾宁开了编辑权限，让她重新打开试试。<span>我下周休假，交接安排先别告诉项目组。</span></p></div><div class="fw-draftcopy">'+label('spark','<span data-draft-state>查看客户来信</span>','mint')+'<p data-draft-copy></p></div><div class="fw-publish-prop" data-film-focus="confirm">'+prop('已解决，转交顾宁核验','fw-send-public')+'</div><div class="fw-return-status" data-at="56.7">'+icon('check',13)+'本人已确认发送</div>'+pointer('private')+'</aside></section>'+
  '<section class="fw-page" data-film-page="outcome"><div class="fw-main fw-result" data-film-focus="acceptance">'+panelhead('items','客户验收资料交接','SJ-014')+'<div class="fw-checkline" data-film-focus="saved">'+icon('circlecheck',19)+'<span><b>顾宁实测，保存成功</b><small>重新打开资料夹，修改内容已保存。</small></span></div><div class="fw-twofiles" data-at="63.25">'+label('document','顾宁交齐两份资料')+'<div>'+file('验收清单')+file('范围说明')+'</div></div><div class="fw-pass" data-at="65.6">'+av('lin',28)+'<div><b>林可 <em>验收通过</em></b><p>已逐项核对，两份资料齐全且一致。</p></div>'+icon('check',16)+'</div></div>'+
- '<aside class="fw-side fw-report" data-film-focus="daily" data-at="69">'+label('brief','空间汇总 Worker 日报','violet')+'<h3>项目交付简报</h3><div class="fw-report-tally" aria-label="本次跟踪的两项事项"><div data-film-stat="tracked"><b>2</b><span>跟踪事项</span></div><div data-film-stat="accepted"><b>1</b><span>已验收</span></div><div data-film-stat="pending"><b>1</b><span>待协调</span></div></div><div class="fw-report-row"><span class="fw-report-key mint">'+icon('circlecheck',14)+'本次新增</span><strong>验收资料交接已完成</strong><p>顾宁交齐两份资料，林可验收通过。</p></div><div class="fw-report-row"><span class="fw-report-key amber">'+icon('flag',14)+'仍需协调</span><strong>客户测试环境仍缺依赖包</strong><p>沈悦向客户确认提供时间。</p></div></aside></section>'+
+ '<aside class="fw-side fw-report" data-film-focus="daily" data-at="69">'+label('brief','@Agent 空间日报 · 仅看公开进度','violet')+'<h3>项目交付简报</h3><div class="fw-report-tally" aria-label="本次跟踪的两项事项"><div data-film-stat="tracked"><b>2</b><span>跟踪事项</span></div><div data-film-stat="accepted"><b>1</b><span>已验收</span></div><div data-film-stat="pending"><b>1</b><span>待协调</span></div></div><div class="fw-report-row"><span class="fw-report-key mint">'+icon('circlecheck',14)+'本次新增</span><strong>验收资料交接已完成</strong><p>顾宁交齐两份资料，林可验收通过。</p></div><div class="fw-report-row"><span class="fw-report-key amber">'+icon('flag',14)+'仍需协调</span><strong>客户测试环境仍缺依赖包</strong><p>沈悦向客户确认提供时间。</p></div></aside></section>'+
  '</div></div></div>';
 }
 // Camera boxes are expressed in the 1000 × 500 set. Each mobile box is separately composed.
@@ -5433,11 +5450,10 @@ host.LimuFilmWorld=Object.freeze({mount});
  'use strict';
  const {icon}=host.LimuUI;
  const arrow=(diagonal=false)=>'<svg class="hm-arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(diagonal?'<path d="M5 15 15 5M5.5 5H15v9.5"/>':'<path d="M3 10h13m-5-5 5 5-5 5"/>')+'</svg>';
- const roles=[
-  ['users','人类同事','商量约定，亲手拍板','在频道里自由讨论与协商。交付人确认能做到什么、什么时候交；所有公开发言与最终验收始终由人拍板，AI 绝不越权承诺。','people','👥 决策主体'],
-  ['items','事项域 Worker','盯住缺口、门禁与实测核验','通过统一 @Agent 建项后自动激活。按双速模式跟进：轻量事直达推进，复杂交付走里程碑门禁；遇阻精准找对人，实测通过才解除。','item','👥 事项域 · 仅参与人可见'],
-  ['spark','个人私域 Worker','静默观察聊天、自动脱敏拟稿','在已授权频道静默观察多轮讨论，普通闲聊保持安静，捕捉到隐含约定才私下问你是否建项；遇阻时自动划掉预算或休假等敏感句拟好草稿，始终由你拍板。','personal','🔒 个人私域 · 仅你可见'],
-  ['layers','空间汇总 Worker','只看共享元数据，提前暴露风险','绝不触达任何个人私聊与未发草稿。每天汇总变化、滞留阻塞、例外对账与交检验收排期冲突，让团队一眼看清哪里需要介入。','space','📊 空间汇总域 · 仅共享元数据']
+ const boundaries=[
+  ['items','跟进具体事项','盯住缺口、卡点与实测核验','通过统一 @Agent 建项后专事跟进。轻量事直达推进，复杂交付分阶段把关；遇阻时精准找对人，实测通过才解除。','item','👥 仅事项参与人可见'],
+  ['spark','私下提醒与拟稿','静默旁听、自动划掉敏感话','在已授权频道静默观察多轮讨论，普通闲聊保持安静，聊出隐含约定才私下问你是否建项；遇阻时自动划掉预算或休假等敏感句拟好草稿，始终由你拍板。','personal','🔒 仅你可见'],
+  ['layers','汇总空间日报','不翻私聊，提前暴露风险','绝不触达任何个人私聊与未发草稿，只汇总公开的状态与交期。每天梳理变化、滞留阻塞、例外对账与交检验收排期冲突，让团队一眼看清哪里需要介入。','space','📊 仅看公开进度']
  ];
  const handoffArt=`<svg class="hm-handoff-art" viewBox="0 0 216 112" fill="none" aria-hidden="true" focusable="false">
    <g stroke="#393740" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -5452,13 +5468,13 @@ host.LimuFilmWorld=Object.freeze({mount});
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
     <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
-    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">Router-Worker 架构</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">J3 跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
+    <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><button type="button" class="hm-navlink" data-page="channel" data-chan="delivery">自然聊天静默建项</button><button type="button" class="hm-navlink" data-page="space">J3 跨部门工作台</button><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍 ${arrow(false)}</button></nav>
    </div></header>
    <div class="hm-wrap">
     <section class="hm-hero" aria-labelledby="hm-title">
       <div class="hm-intro"><div class="hm-eyebrow"><span class="hm-eyemark" aria-hidden="true"></span>Agentic 企业协同空间 · 单入口 @Agent</div>
        <h1 id="hm-title" tabindex="-1"><span>和 Agent 一起，</span><span>把说好的事<span class="hm-title-mark">做完<svg aria-hidden="true" viewBox="0 0 112 12" preserveAspectRatio="none"><path d="M4 8Q44 2 107 5" fill="none" stroke="#54eb9b" stroke-width="6.5" stroke-linecap="round"/></svg></span>。</span></h1>
-      </div><p class="hm-deck">不用刻意 <code>@Agent</code>，平时自然聊天也能被静默兜住；遇阻自动脱敏拟稿，底层按数据域严格隔离。<br>看故事 → 90 秒亲手试 → 进频道体验自然聊天静默建项。</p>
+      </div><p class="hm-deck">不用刻意 <code>@Agent</code>，平时自然聊天也能被静默兜住；遇阻自动脱敏拟稿，私聊与群聊边界严格隔开。<br>看故事 → 90 秒亲手试 → 进频道体验自然聊天静默建项。</p>
     </section>
     <section class="hm-story" id="hm-story" aria-labelledby="hm-story-title">
      <h2 id="hm-story-title" class="hm-sr" tabindex="-1">演示短片《周五验收之前》</h2>
@@ -5479,11 +5495,19 @@ host.LimuFilmWorld=Object.freeze({mount});
      </div>
     </section>
     <section class="hm-roles" id="hm-roles" aria-labelledby="hm-roles-title">
-     <div class="hm-role-intro"><div><div class="hm-label"><span></span>ROUTER-WORKER 权限域隔离</div>
-      <h2 id="hm-roles-title" tabindex="-1">一个 @Agent 入口，按数据域隔离执行</h2>
-      <p><strong>你不需要记“个人助手 / 空间助手 / 事项助手”。</strong>在序间里统一使用 <code>@Agent</code>，底层 Router 自动按个人私域、事项域和空间汇总域隔离上下文，并通过显式徽章标明每一条信息的可见边界。</p>
+     <div class="hm-role-intro"><div><div class="hm-label"><span></span>边界清晰 · 绝不串话</div>
+      <h2 id="hm-roles-title" tabindex="-1">只有一个 @Agent，但在不同场合只看该看的话</h2>
+      <p><strong>你不需要记“个人助手 / 空间助手 / 事项助手”。</strong>在序间里只有一个 <code>@Agent</code>，但在私聊、事项、空间三个场合里看到的资料严格隔开，并通过醒目的可见徽章随时告诉你：这段话谁能看见。</p>
      </div>${handoffArt}</div>
-     <ul class="hm-rolelist" role="list">${roles.map(([ic,title,action,text,k,scope])=>`<li class="hm-role hm-role-${k}"><h3><i aria-hidden="true">${icon(ic,20)}</i>${title}<span class="hm-scope-tag">${scope}</span></h3><div class="hm-role-copy"><strong>${action}</strong><p>${text}</p></div></li>`).join('')}</ul>
+     <div class="hm-principle" role="note" aria-label="核心协作原则">
+      <div class="hm-principle-head"><i aria-hidden="true">${icon('users',19)}</i><div><span class="hm-principle-badge">👥 决策底线 · 始终由人拍板</span><h3>人来拍板，AI 只打下手</h3></div></div>
+      <p>在频道里自由讨论与协商。交付人确认能做到什么、什么时候交；所有公开发言与最终验收始终由人拍板，AI 绝不越权承诺。</p>
+     </div>
+     <ul class="hm-rolelist" role="list">${boundaries.map(([ic,title,action,text,k,scope])=>`<li class="hm-role hm-role-${k}"><h3><span class="hm-role-head"><i aria-hidden="true">${icon(ic,20)}</i><span class="hm-role-title">${title}</span></span><span class="hm-scope-tag">${scope}</span></h3><div class="hm-role-copy"><strong>${action}</strong><p>${text}</p></div></li>`).join('')}</ul>
+     <details class="hm-tech-note">
+      <summary>${icon('lock',14)}<span>为什么能做到绝不串话？查看底层隔离原理</span>${icon('chev',13)}</summary>
+      <p>序间底层采用 <strong>Router-Worker 权限域隔离架构</strong>：前台统一使用 <code>@Agent</code> 入口，后端由 Router 按数据边界自动分流至完全独立的个人私密、事项内与空间汇总执行单元，上下文物理隔离、互不共享记忆，从机制上保证私聊与未发草稿绝不外泄。</p>
+     </details>
     </section>
     <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入 J3 跨部门工作台 ${arrow(true)}</button></div></footer>
    </div></div>`;
@@ -5515,7 +5539,7 @@ function rowHtml(row,names,detail=false){
   return '<button type="button" class="itemrow cpr-row" data-item="'+e(i.id)+'"><span class="itemrow-top"><span class="item-code">'+e(i.code)+'</span><span class="mini-status '+color+'">'+e(phase)+'</span></span><b>'+e(i.title)+'</b>'+dependencies(row,names)+(detail?row.issues.map(q=>'<small class="cpr-reason">'+e(q.label)+' · '+e(q.next||q.reason)+'</small>').join(''):'')+'</button>';
 }
 function card(v,name){
-  return '<section class="panel cpr-card" aria-label="本频道进展"><header><h2>'+icon('chart',16)+'本频道进展</h2>'+tag(name)+'</header><div class="cpr-metrics">'+['open','review','coordinate'].map(k=>'<button type="button" data-ch-group="'+k+'" aria-label="'+groups[k]+' '+v.groups[k].length+' 项，查看清单"><b>'+v.groups[k].length+'</b><span>'+groups[k]+'</span></button>').join('')+'</div><div class="cpr-meta">空间汇总 Worker 更新 · '+e(shortDate(v))+' 快照</div>'+(v.pending?'<button type="button" class="cpr-update" data-ch-refresh>本频道 '+v.pending+' 项有变化 · 更新快照</button>':'')+'<footer><button data-ch-group="all">查看本频道事项</button><button data-ch-global>查看空间日报 '+icon('arrow',12)+'</button></footer></section>';
+  return '<section class="panel cpr-card" aria-label="本频道进展"><header><h2>'+icon('chart',16)+'本频道进展</h2>'+tag(name)+'</header><div class="cpr-metrics">'+['open','review','coordinate'].map(k=>'<button type="button" data-ch-group="'+k+'" aria-label="'+groups[k]+' '+v.groups[k].length+' 项，查看清单"><b>'+v.groups[k].length+'</b><span>'+groups[k]+'</span></button>').join('')+'</div><div class="cpr-meta">@Agent 空间日报 · '+e(shortDate(v))+' 快照</div>'+(v.pending?'<button type="button" class="cpr-update" data-ch-refresh>本频道 '+v.pending+' 项有变化 · 更新快照</button>':'')+'<footer><button data-ch-group="all">查看本频道事项</button><button data-ch-global>查看空间日报 '+icon('arrow',12)+'</button></footer></section>';
 }
 function mini(v,names){
   return '<section class="panel side-items cpr-mini"><div class="section-head"><h2 class="panel-title">'+icon('layers',17)+'本频道事项</h2><span class="tiny-count">'+v.rows.length+'</span><button class="subtle" data-ch-group="all">全部'+icon('chev',12)+'</button></div>'+ (v.rows.length?v.rows.slice(0,3).map(r=>rowHtml(r,names)).join(''):'<p class="empty-small">此快照尚无本频道关联事项。</p>')+'</section>';
@@ -5546,7 +5570,7 @@ function setNpcAuto(next){
   try{localStorage.setItem(NPC_KEY,String(npcAuto));}catch(_){}
   if(!npcAuto){while(npcTimers.length)clearTimeout(npcTimers.pop());}
   refresh();
-  toast(npcAuto?'🤖 队友自动响应已开启：操作后对应同事会自动协同回应':'🤖 队友自动响应已关闭：可自由切换 6 位成员体验私域隔离');
+  toast(npcAuto?'🤖 队友自动响应已开启：操作后对应同事会自动协同回应':'🤖 队友自动响应已关闭：可自由切换 6 位成员体验可见边界隔离');
 }
 const ch=(s,id=channel)=>s.channels.find(c=>c.id===id), personal=s=>s.identity===s.suggestion.owner, showCue=s=>personal(s)&&s.suggestion.status==='new';
 const leads=s=>(s.discovery?.leads||[]).filter(l=>l.owner===s.identity&&l.status==='new');
@@ -5715,7 +5739,7 @@ function onWorkspaceAction(act,itemId){
 }
 
 const ctx={main,model:M,icon,esc,av,toast,refresh,navigate,openItem,openSource,openModal,closeModal,switchIdentity,useIdentity,createFromSuggestion,openSuggest,openThread,openMembers:members,restoreDemo,tourPromo,onWorkspaceAction,sendChannelMessage,isNpcAuto:()=>npcAuto,afterSend:r=>{filter='all';refresh();const f=document.getElementById('feed');if(f){f.scrollTop=f.scrollHeight;if(r?.existing&&r.receiptId){const prior=[...f.querySelectorAll('[data-mid]')].find(el=>el.dataset.mid===r.receiptId);prior?.scrollIntoView({block:'nearest'});prior?.classList.add('source-flash')}}document.getElementById('msg')?.focus({preventScroll:true})},getState:()=>({channel,page})};
-function tourPromo(){return '<div class="tour-promo tour-promo-bar"><span class="tour-promo-mark">'+icon('spark',22)+'</span><span class="tour-promo-copy"><b>两种核心体验：自然聊天静默建项 + 私域脱敏拍板</b><small>去 #项目交付与交检 体验「不用 @Agent，聊着聊着被兜住（闲聊不打扰）」，或在「我的工作台」体验脱敏草稿与阻塞核验。</small></span><span class="tour-promo-btns"><button type="button" class="tour-promo-cta is-alt" data-page="channel" data-chan="delivery">'+icon('eye',14)+' 体验静默建项</button><button type="button" class="tour-promo-cta" data-page="personal">'+icon('arrow',14)+' 我的工作台</button></span></div>'}
+function tourPromo(){return '<div class="tour-promo tour-promo-bar"><span class="tour-promo-mark">'+icon('spark',22)+'</span><span class="tour-promo-copy"><b>两种核心体验：自然聊天静默建项 + 自动脱敏拍板</b><small>去 #项目交付与交检 体验「不用 @Agent，聊着聊着被兜住（闲聊不打扰）」，或在「我的工作台」体验仅你可见的脱敏草稿与阻塞核验。</small></span><span class="tour-promo-btns"><button type="button" class="tour-promo-cta is-alt" data-page="channel" data-chan="delivery">'+icon('eye',14)+' 体验静默建项</button><button type="button" class="tour-promo-cta" data-page="personal">'+icon('arrow',14)+' 我的工作台</button></span></div>'}
 function tourSide(){return '<button class="brand" data-page="space" aria-label="离开演练，进入 J3 跨部门工作台"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" alt=""><span class="brand-lockup"><strong>序间</strong><small><b>LIMU</b> 旗下产品</small></span></button>'+
 '<div class="workspace-selector"><span class="team-icon">'+icon('compass',20)+'</span><span><b>90 秒交互演练</b><small>独立沙盒空间</small></span></div>'+
 '<nav aria-label="演练导航"><div class="nav-group"><div class="navcaption">Step 2 · 亲手试一遍</div><button class="navlink '+(page==='tour'?'active':'')+'" '+(page==='tour'?'aria-current="page"':'')+' data-page="tour">'+icon('panel',17)+'双视角脱敏演练</button><button class="navlink '+(page==='solo'?'active':'')+'" '+(page==='solo'?'aria-current="page"':'')+' data-page="solo">'+icon('message',17)+'从频道建项走一遍</button><button class="navlink" data-act="tour-help">'+icon('help',17)+'演练说明</button></div><div class="nav-group"><div class="navcaption">Step 3 · 进工作台</div><button class="navlink" data-page="channel" data-chan="delivery">'+icon('eye',17)+'自然聊天静默建项</button><button class="navlink" data-page="space">'+icon('home',17)+'进入 J3 跨部门工作台</button></div></nav>'+
@@ -5725,9 +5749,9 @@ function sideHtml(s){if(guided())return tourSide();const me=s.members[s.identity
 '<button class="workspace-selector" data-act="workspace"><span class="team-icon">'+icon('cube',20)+'</span><span><b>'+esc(s.workspace||'J3 跨部门空间')+'</b><small>'+Object.keys(s.members).length+' 位成员 · 跨部门协同</small></span>'+icon('chevs',15)+'</button>'+
 '<nav aria-label="主导航"><div class="nav-group"><div class="navcaption">工作台</div>'+[['space','layers','空间日报'],['personal','spark','我的工作台'],['items','items','事项中心'],['brief','brief','事项动态']].map(([p,i,name])=>'<button data-page="'+p+'" class="navlink '+(page===p?'active':'')+'" '+(page===p?'aria-current="page"':'')+'>'+icon(i,18)+name+(p==='personal'&&badgeN?'<span class="count">'+badgeN+'</span>':'')+'</button>').join('')+'</div>'+
 '<div class="nav-group"><div class="navcaption">业务频道</div>'+s.channels.map(c=>'<button data-page="channel" data-chan="'+c.id+'" class="navlink '+(page==='channel'&&channel===c.id?'active':'')+'" '+(page==='channel'&&channel===c.id?'aria-current="page"':'')+'>'+icon('hash',17)+esc(c.name)+'</button>').join('')+'</div></nav>'+
-'<div class="sidebar-bottom"><button class="npc-switch '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="开启后队友会自动协同回应；关闭后可切换 6 位成员体验私域隔离"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>🤖 队友自动响应：'+(npcAuto?'开启':'关闭')+'</span></button><button class="navlink tour-nav" data-page="tour">'+icon('play',17)+'90 秒交互演练</button><button class="demo-flag demo-tools" data-act="guide" title="查看使用说明或重置工作区"><i class="status-led"></i> 使用说明 · 重置</button><button class="who" data-act="members" title="切换 6 位跨部门成员身份">'+av(me.id,35)+'<span><b>'+esc(me.name)+'</b><small>'+esc(me.role)+' · 切换视角</small></span>'+icon('chevs',16)+'</button></div>'}
+'<div class="sidebar-bottom"><button class="npc-switch '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="开启后队友会自动协同回应；关闭后可切换 6 位成员体验可见边界隔离"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>🤖 队友自动响应：'+(npcAuto?'开启':'关闭')+'</span></button><button class="navlink tour-nav" data-page="tour">'+icon('play',17)+'90 秒交互演练</button><button class="demo-flag demo-tools" data-act="guide" title="查看使用说明或重置工作区"><i class="status-led"></i> 使用说明 · 重置</button><button class="who" data-act="members" title="切换 6 位跨部门成员身份">'+av(me.id,35)+'<span><b>'+esc(me.name)+'</b><small>'+esc(me.role)+' · 切换视角</small></span>'+icon('chevs',16)+'</button></div>'}
 function topHtml(s){if(guided())return tourTop();return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('panel',16)+'<span class="limu-crumb">LIMU<span class="mobile-product"> 序间</span></span><i>/</i><button data-page="space" class="crumb-home">J3 交付与运营</button><i>/</i>'+(page==='channel'?'<span>业务频道</span><i>/</i>':'')+'<b>'+esc(page==='channel'?ch(s).name:pages[page])+'</b></div><div class="top-tools"><button class="npc-top-pill '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="点击切换队友自动响应开关"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>队友自动响应：'+(npcAuto?'开':'关')+'</span></button><button class="search-trigger" data-act="search" aria-label="搜索工作空间">'+icon('search',15)+'<span>搜索</span><kbd class="key">⌘K</kbd></button><button class="help-trigger quick-tour" data-page="tour" aria-label="90 秒交互演练">'+icon('play',14)+'<span>90秒演练</span></button></div>'}
-function hero(s){const c=ch(s),memberCount=Object.keys(s.members).length;return '<section class="channel-hero"><img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTQ4IiBmaWxsPSJub25lIj4KIDx0aXRsZT7popHpgZPph4znmoTkuqTmjqXotYTmlpk8L3RpdGxlPgogPGRlZnM+CiAgPHBhdHRlcm4gaWQ9ImxpbmVzIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtLTEgMSAyLTJtLTIgNiA2LTZtLTIgNiAyLTIiIHN0cm9rZT0iI2NiYzNkYSIgc3Ryb2tlLXdpZHRoPSIuNzUiLz48L3BhdHRlcm4+CiA8L2RlZnM+CiA8IS0tIFR3byBtZXNzYWdlcyBtZWV0IGF0IHRoZSBzYW1lIHNoZWFmIG9mIHBhcGVyLiAtLT4KIDxnIHN0cm9rZT0iIzIzMjMyMSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0ibTcxIDEwMCA4OC0yMyA5OSAyNy05NCAzMnoiIGZpbGw9InVybCgjbGluZXMpIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJtODAgOTIgMTE0LTMxIDQzIDM3LTExMCAzMy01Mi0zNHoiIGZpbGw9IiNlZGU0ZmYiLz4KICA8cGF0aCBkPSJtNzUgOTMgMTA4LTMyIDUxIDMyLTEwOSAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzUgOTIgNTIgMzIgMTA4LTMyIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cGF0aCBkPSJtNzQgODUgMTA4LTMxIDUyIDMyLTEwOCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzggODAgMTAyLTI5IDUyIDI5LTEwNCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtODYgNzYgNTQtNTYgODEgMjkgMTEgMzMtMTA1IDI4eiIgZmlsbD0iI2JhOTZmZiIvPgogIDxwYXRoIGQ9Ik0xMDUgNzZjMTUtNiAyMC0xOSAzMC0zNWwxMC0xNyA3MCAyM2MyIDE0IDExIDI1IDE3IDMybC05OCAyOGMtOC0xMy0xNi0yNC0yOS0zMVoiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtMTQyIDM4IDM1IDExbS00MS00IDQ1IDE0bS01MC02IDIzIDciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Im0xMzcgNzIgOC0zIDggOS04IDJ6IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0iI2FjZmZkMCIvPgogIDxwYXRoIGQ9Im0xNDAgNzEgNCAyIDItNyIgc3Ryb2tlPSIjMDg3MDQ5IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Im0xNTQgNzMgMjktOW0tMjYgMTMgMTctNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8cGF0aCBkPSJtMTU5IDIzIDUtN2MzLTUgMTEgMCA4IDVsLTkgMTRjLTIgNC04IDItNi0ybDYtOSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KICA8cGF0aCBkPSJNMzkgNDhjMC02IDQtMTAgMTEtMTBoMjRjNiAwIDEwIDQgOSAxMGwtMSAxMWMwIDUtNCA4LTkgOEg1OWwtMTEgOSAxLTEwYy03IDAtMTEtMy0xMS05WiIgZmlsbD0iI2ZmZiIvPgogIDxnIGZpbGw9IiMyNjI2MjQiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNTEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNjEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSI1MyIgcj0iMi4xIi8+PC9nPgogIDxwYXRoIGQ9Ik0yNDcgNDRjMTEtOCAxOS02IDIyIDEgMyA3LTIgMTUtOSAxN20tMi03LTIgOCA4IDEiIHN0cm9rZS13aWR0aD0iMS43Ii8+CiAgPHBhdGggZD0ibTIzMSAyNSAzLTggMiA4IDcgMi03IDItMiA3LTItNy03LTJ6IiBmaWxsPSIjZDVmZmU3IiBzdHJva2U9IiMyMTgzNTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><div class="hero-copy"><div class="eyebrow">'+(channelEnglish[channel]||'TEAM CHANNEL')+'</div><h1><span>#</span>'+esc(c.name)+'</h1><p>'+esc(c.description)+'</p><div class="hero-meta"><button data-act="members"><span class="avatar-stack">'+Object.keys(s.members).map(id=>av(id,19)).join('')+'</span>'+memberCount+' 位成员</button><span class="sep"></span><button class="agent-on" data-act="discovery" title="设置个人私域 Worker 对本频道的静默观察"><i class="status-led '+(watching(s)?'':'off')+'"></i>静默观察 '+(watching(s)?'已开启':'已暂停')+'</button><button class="mobile-hint" data-act="'+(leads(s).length?'latest':showCue(s)?'suggest':'personal')+'">'+icon('spark',12)+(cueCount(s)?'查看建项线索':'我的工作台')+'</button></div></div></section>'}
+function hero(s){const c=ch(s),memberCount=Object.keys(s.members).length;return '<section class="channel-hero"><img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTQ4IiBmaWxsPSJub25lIj4KIDx0aXRsZT7popHpgZPph4znmoTkuqTmjqXotYTmlpk8L3RpdGxlPgogPGRlZnM+CiAgPHBhdHRlcm4gaWQ9ImxpbmVzIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtLTEgMSAyLTJtLTIgNiA2LTZtLTIgNiAyLTIiIHN0cm9rZT0iI2NiYzNkYSIgc3Ryb2tlLXdpZHRoPSIuNzUiLz48L3BhdHRlcm4+CiA8L2RlZnM+CiA8IS0tIFR3byBtZXNzYWdlcyBtZWV0IGF0IHRoZSBzYW1lIHNoZWFmIG9mIHBhcGVyLiAtLT4KIDxnIHN0cm9rZT0iIzIzMjMyMSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0ibTcxIDEwMCA4OC0yMyA5OSAyNy05NCAzMnoiIGZpbGw9InVybCgjbGluZXMpIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJtODAgOTIgMTE0LTMxIDQzIDM3LTExMCAzMy01Mi0zNHoiIGZpbGw9IiNlZGU0ZmYiLz4KICA8cGF0aCBkPSJtNzUgOTMgMTA4LTMyIDUxIDMyLTEwOSAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzUgOTIgNTIgMzIgMTA4LTMyIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cGF0aCBkPSJtNzQgODUgMTA4LTMxIDUyIDMyLTEwOCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzggODAgMTAyLTI5IDUyIDI5LTEwNCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtODYgNzYgNTQtNTYgODEgMjkgMTEgMzMtMTA1IDI4eiIgZmlsbD0iI2JhOTZmZiIvPgogIDxwYXRoIGQ9Ik0xMDUgNzZjMTUtNiAyMC0xOSAzMC0zNWwxMC0xNyA3MCAyM2MyIDE0IDExIDI1IDE3IDMybC05OCAyOGMtOC0xMy0xNi0yNC0yOS0zMVoiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtMTQyIDM4IDM1IDExbS00MS00IDQ1IDE0bS01MC02IDIzIDciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Im0xMzcgNzIgOC0zIDggOS04IDJ6IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0iI2FjZmZkMCIvPgogIDxwYXRoIGQ9Im0xNDAgNzEgNCAyIDItNyIgc3Ryb2tlPSIjMDg3MDQ5IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Im0xNTQgNzMgMjktOW0tMjYgMTMgMTctNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8cGF0aCBkPSJtMTU5IDIzIDUtN2MzLTUgMTEgMCA4IDVsLTkgMTRjLTIgNC04IDItNi0ybDYtOSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KICA8cGF0aCBkPSJNMzkgNDhjMC02IDQtMTAgMTEtMTBoMjRjNiAwIDEwIDQgOSAxMGwtMSAxMWMwIDUtNCA4LTkgOEg1OWwtMTEgOSAxLTEwYy03IDAtMTEtMy0xMS05WiIgZmlsbD0iI2ZmZiIvPgogIDxnIGZpbGw9IiMyNjI2MjQiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNTEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNjEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSI1MyIgcj0iMi4xIi8+PC9nPgogIDxwYXRoIGQ9Ik0yNDcgNDRjMTEtOCAxOS02IDIyIDEgMyA3LTIgMTUtOSAxN20tMi03LTIgOCA4IDEiIHN0cm9rZS13aWR0aD0iMS43Ii8+CiAgPHBhdGggZD0ibTIzMSAyNSAzLTggMiA4IDcgMi03IDItMiA3LTItNy03LTJ6IiBmaWxsPSIjZDVmZmU3IiBzdHJva2U9IiMyMTgzNTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><div class="hero-copy"><div class="eyebrow">'+(channelEnglish[channel]||'TEAM CHANNEL')+'</div><h1><span>#</span>'+esc(c.name)+'</h1><p>'+esc(c.description)+'</p><div class="hero-meta"><button data-act="members"><span class="avatar-stack">'+Object.keys(s.members).map(id=>av(id,19)).join('')+'</span>'+memberCount+' 位成员</button><span class="sep"></span><button class="agent-on" data-act="discovery" title="设置 @Agent 对本频道的静默旁听（仅你可见）"><i class="status-led '+(watching(s)?'':'off')+'"></i>静默观察 '+(watching(s)?'已开启':'已暂停')+'</button><button class="mobile-hint" data-act="'+(leads(s).length?'latest':showCue(s)?'suggest':'personal')+'">'+icon('spark',12)+(cueCount(s)?'查看建项线索':'我的工作台')+'</button></div></div></section>'}
 let channelPanel=null;
 function railScanStatus(s){
   const on=watching(s);
@@ -5736,7 +5760,7 @@ function railScanStatus(s){
   if(observingChannel===channel)return '<div class="obs-rail-status is-scanning"><i class="obs-dot"></i><span>正在静默观察这段多轮讨论…</span></div>';
   if(scan?.status==='quiet')return '<div class="obs-rail-status is-quiet">'+icon('circlecheck',13)+'<span><b>保持安静</b> · '+esc(scan.reason)+'</span></div>';
   if(scan?.status==='ignored-skip')return '<div class="obs-rail-status is-ignored">'+icon('shield',13)+'<span><b>已记住免打扰</b> · '+esc(scan.reason)+'</span></div>';
-  if(scan?.status==='lead')return '<div class="obs-rail-status is-lead">'+icon('spark',13)+'<span>已串联上下文并在私域发问（不刷公屏）</span></div>';
+  if(scan?.status==='lead')return '<div class="obs-rail-status is-lead">'+icon('spark',13)+'<span>已串联上下文并私下提醒你（不刷公屏）</span></div>';
   return '<div class="obs-rail-status is-watching"><i class="obs-dot"></i><span>静默观察中 · 普通闲聊不打扰，捕捉到约定才私下问你</span></div>';
 }
 function rail(s){let a;const g=s.suggestion;
@@ -5750,13 +5774,13 @@ if(recent){
   a='<div class="cue-label">'+icon('spark',13)+' 静默观察捕获 · '+turns+' 句原话</div><h3>'+esc(recent.title)+'</h3><p>'+esc(recent.reason||'在 # '+c.name+' 捕捉到隐含约定。')+'</p><div class="cue-source"><b>'+modeTag+'</b> · 拟由 '+esc(nomName)+' 推进</div><div class="obs-rail-actions"><button class="button primary full" data-obs-accept="'+esc(recent.id)+'">'+icon('check',14)+' 一键建项</button><button class="button full" data-lead="'+esc(recent.id)+'">调整或关联</button></div>'+(showCue(s)?'<button type="button" class="obs-rail-secondary" data-act="suggest">'+icon('spark',12)+'<span>初始线索：'+esc(g.title)+'</span>'+icon('chev',12)+'</button>':'');
 }
 else if(showCue(s))a='<div class="cue-label">'+icon('spark',13)+' 新的建项线索</div><h3>'+esc(g.title)+'？</h3><p>客户加测 5 天温筛与 J 检，研发提出了 M1/M2 分批方案。你可以先接下跟进。</p><div class="cue-source">“客户临时要求 J317 补做 5 天成品温度筛选和 J 检……”</div><button class="button primary full" data-act="suggest">'+icon('spark',15)+' 查看建项建议</button>';
-else if(personal(s)&&g.itemId){const it=s.items.find(i=>i.id===g.itemId);a='<div class="cue-label">'+icon('link',13)+' 已关联事项</div><h3>'+esc(it?.title||'J317 分批交付')+'</h3><p>原话和事项已关联。可在事项中查看最新约定与交检门禁。</p><button class="button primary full" data-item="'+esc(g.itemId)+'">'+icon('items',15)+' 查看事项</button>'}
-else{const n=actionBadgeCount(s);a='<div class="cue-label">'+icon('eye',13)+' 个人私域视图</div><h3>'+(n?'你有 '+n+' 项待拍板':'当前没有待你拍板的事项')+'</h3><p>个人私域 Worker 会把指向你的脱敏草稿与待决定事项汇集在工作台。</p><button class="button full" data-page="personal">'+icon('spark',15)+' 打开我的工作台</button>'}
+else if(personal(s)&&g.itemId){const it=s.items.find(i=>i.id===g.itemId);a='<div class="cue-label">'+icon('link',13)+' 已关联事项</div><h3>'+esc(it?.title||'J317 分批交付')+'</h3><p>原话和事项已关联。可在事项中查看最新约定与交检把关。</p><button class="button primary full" data-item="'+esc(g.itemId)+'">'+icon('items',15)+' 查看事项</button>'}
+else{const n=actionBadgeCount(s);a='<div class="cue-label">'+icon('eye',13)+' 我的私密视图</div><h3>'+(n?'你有 '+n+' 项待拍板':'当前没有待你拍板的事项')+'</h3><p>@Agent 会把指向你的脱敏草稿与待决定事项汇集在工作台，仅你本人可见。</p><button class="button full" data-page="personal">'+icon('spark',15)+' 打开我的工作台</button>'}
 const v=window.LimuSpace.channelReport(channel),name=ch(s).name,names=Object.fromEntries(s.channels.map(c=>[c.id,c.name])),ui=window.LimuChannelProgress;
 channelPanel={v,name,names};
-return '<aside class="rail" aria-label="协作上下文">'+ui.card(v,name)+'<section class="panel agent-panel"><div class="rail-heading"><span class="agent-emblem">'+icon('bot',21)+'</span>个人私域 Worker<span class="private-tag">'+icon('lock',12)+' 仅你可见</span></div><div class="rail-rule"></div>'+statusBar+a+'</section>'+ui.mini(v,names)+'<div class="footnote">'+icon('lock',11)+' Router 按数据域隔离：私域不外泄</div></aside>'}
+return '<aside class="rail" aria-label="协作上下文">'+ui.card(v,name)+'<section class="panel agent-panel"><div class="rail-heading"><span class="agent-emblem">'+icon('bot',21)+'</span>@Agent · 私下提醒<span class="private-tag">'+icon('lock',12)+' 仅你可见</span></div><div class="rail-rule"></div>'+statusBar+a+'</section>'+ui.mini(v,names)+'<div class="footnote">'+icon('lock',11)+' 可见边界隔离：私聊与草稿仅你可见，不串入群聊</div></aside>'}
 function receipt(s,m){const it=s.items.find(i=>i.id===m.itemId),a=s.agents?.[m.agentId],by=s.members[m.requestedBy]?.name||'频道成员';const who=(a?.participants||[]).map(id=>s.members[id]?.name).filter(Boolean);
- return '<article class="message receipt-msg" data-mid="'+esc(m.id)+'"><span class="receipt-av">'+icon('bot',19)+'</span><div class="receipt-inner"><div class="row-head"><strong>'+esc(m.agentLabel||a?.label||'事项域 Worker')+'</strong><span class="role-pill">@Agent 回执</span><time class="msg-time">'+esc(m.time)+'</time></div><p>'+esc(m.text)+'</p><div class="receipt-card"><div class="receipt-heading">'+icon('items',16)+'<b>'+esc(it?.title||'已关联事项')+'</b><span>'+esc(it?.code||'')+'</span></div><small>'+esc(by)+' 通过 @Agent 发起'+(who.length?' · 事项域参与人 '+esc(who.join('、')):'')+'</small>'+(it?'<button class="button" data-item="'+esc(it.id)+'">'+icon('bot',14)+' '+(a?'打开事项讨论':'查看共享事项')+'</button>':'')+'</div></div></article>'}
+ return '<article class="message receipt-msg" data-mid="'+esc(m.id)+'"><span class="receipt-av">'+icon('bot',19)+'</span><div class="receipt-inner"><div class="row-head"><strong>'+esc(m.agentLabel||a?.label||'@Agent · 事项跟进')+'</strong><span class="role-pill">@Agent 回执</span><time class="msg-time">'+esc(m.time)+'</time></div><p>'+esc(m.text)+'</p><div class="receipt-card"><div class="receipt-heading">'+icon('items',16)+'<b>'+esc(it?.title||'已关联事项')+'</b><span>'+esc(it?.code||'')+'</span></div><small>'+esc(by)+' 通过 @Agent 发起'+(who.length?' · 仅 '+esc(who.join('、'))+' 可见':'')+'</small>'+(it?'<button class="button" data-item="'+esc(it.id)+'">'+icon('bot',14)+' '+(a?'打开事项讨论':'查看共享事项')+'</button>':'')+'</div></div></article>'}
 function observeCard(s,l){
  const srcIds=l.sourceIds&&l.sourceIds.length?l.sourceIds:[l.mid];
  const msgs=srcIds.map(id=>(s.messages[l.channel]||[]).find(m=>m.id===id)).filter(Boolean);
@@ -5770,8 +5794,8 @@ function observeCard(s,l){
   const snippet=m.text.length>56?m.text.slice(0,55)+'…':m.text;
   return '<button type="button" class="obs-quote" data-obs-jump="'+esc(m.id)+'"><b>'+esc(who)+'</b><span>“'+esc(snippet)+'”</span></button>';
  }).join('');
- return '<aside class="obs-card" data-obs-card="'+esc(l.id)+'" aria-label="个人私域静默观察询问卡（仅你可见）">'+
-  '<header class="obs-head"><span class="obs-private-pill">'+icon('lock',12)+' 仅你可见 · 个人私域 Worker</span><span class="obs-turn-tag">'+(msgs.length>1?'串联 '+msgs.length+' 句原话':'捕捉到隐含约定')+'</span></header>'+
+ return '<aside class="obs-card" data-obs-card="'+esc(l.id)+'" aria-label="@Agent 静默观察询问卡（仅你可见）">'+
+  '<header class="obs-head"><span class="obs-private-pill">'+icon('lock',12)+' 仅你可见 · @Agent 私下提醒</span><span class="obs-turn-tag">'+(msgs.length>1?'串联 '+msgs.length+' 句原话':'捕捉到隐含约定')+'</span></header>'+
   '<h3 class="obs-title">要把「'+esc(l.title)+'」建项跟进吗？</h3>'+
   '<p class="obs-reason">'+esc(l.reason||'在讨论中捕捉到隐含的工作承诺与时间节点。')+'</p>'+
   (quotes?'<div class="obs-quotes">'+quotes+'</div>':'')+
@@ -5786,7 +5810,7 @@ function observeCard(s,l){
   '<footer class="obs-foot">'+icon('shield',12)+' 仅你本人可见，不会发到频道公屏；点「忽略」后同类话题不再打扰。</footer>'+
  '</aside>';
 }
-function row(s,m){if(m.kind==='item-created'||m.kind==='item-linked')return receipt(s,m);const person=s.members[m.author]||{name:m.agentLabel||'事项域 Worker',role:'事项域 Worker'},ext=m.external,item=s.items.find(i=>i.sources.some(o=>o.messageId===m.id&&o.channel===channel));return '<article class="message" data-mid="'+esc(m.id)+'">'+(ext?'<span class="external-av">'+icon('document',20)+'</span>':av(m.author,34))+'<div class="msg-content"><div class="row-head"><strong>'+esc(ext?ext.author:person.name)+'</strong><span class="role-pill">'+esc(ext?ext.platform:person.role)+'</span>'+(ext?'<span class="msg-time">'+esc(person.name)+' 转入</span>':'')+' <time class="msg-time">'+esc(m.time)+'</time></div><p class="message-text">'+esc(m.text)+'</p><div class="row-foot">'+(m.kind==='agent-command'?'<span class="cmd-tag">'+icon('at',12)+' @Agent 指令</span>':'<button class="small-link summon-row" data-summon="'+esc(m.id)+'" aria-label="引用'+esc(ext?ext.author:person.name)+' '+esc(m.time)+' 的原话提及 @Agent">'+icon('at',12)+' @Agent 建项</button>')+(m.replies.length?'<button class="small-link" data-thread="'+esc(m.id)+'">'+icon('thread',13)+' '+m.replies.length+' 条回复</button>':'')+(item?'<button class="small-link" data-item="'+esc(item.id)+'">'+icon('link',12)+' '+esc(item.title)+'</button>':'')+'</div></div><button class="msg-action" data-thread="'+esc(m.id)+'" aria-label="查看'+esc(ext?ext.author:person.name)+' '+esc(m.time)+' 的讨论串">'+icon('thread',16)+'</button></article>'}
+function row(s,m){if(m.kind==='item-created'||m.kind==='item-linked')return receipt(s,m);const person=s.members[m.author]||{name:m.agentLabel||'@Agent · 事项跟进',role:'@Agent · 事项跟进'},ext=m.external,item=s.items.find(i=>i.sources.some(o=>o.messageId===m.id&&o.channel===channel));return '<article class="message" data-mid="'+esc(m.id)+'">'+(ext?'<span class="external-av">'+icon('document',20)+'</span>':av(m.author,34))+'<div class="msg-content"><div class="row-head"><strong>'+esc(ext?ext.author:person.name)+'</strong><span class="role-pill">'+esc(ext?ext.platform:person.role)+'</span>'+(ext?'<span class="msg-time">'+esc(person.name)+' 转入</span>':'')+' <time class="msg-time">'+esc(m.time)+'</time></div><p class="message-text">'+esc(m.text)+'</p><div class="row-foot">'+(m.kind==='agent-command'?'<span class="cmd-tag">'+icon('at',12)+' @Agent 指令</span>':'<button class="small-link summon-row" data-summon="'+esc(m.id)+'" aria-label="引用'+esc(ext?ext.author:person.name)+' '+esc(m.time)+' 的原话提及 @Agent">'+icon('at',12)+' @Agent 建项</button>')+(m.replies.length?'<button class="small-link" data-thread="'+esc(m.id)+'">'+icon('thread',13)+' '+m.replies.length+' 条回复</button>':'')+(item?'<button class="small-link" data-item="'+esc(item.id)+'">'+icon('link',12)+' '+esc(item.title)+'</button>':'')+'</div></div><button class="msg-action" data-thread="'+esc(m.id)+'" aria-label="查看'+esc(ext?ext.author:person.name)+' '+esc(m.time)+' 的讨论串">'+icon('thread',16)+'</button></article>'}
 function dateLabel(d){const [y,m,day]=d.split('-');return (d==='2026-12-03'?'案例日 · ':'')+Number(m)+'月'+Number(day)+'日'+(d==='2026-12-03'?'，星期四':d==='2026-12-02'?'，星期三':'')}
 function feed(s){
  let prev='';
@@ -5803,7 +5827,7 @@ function feed(s){
   return (newDay?'<div class="date-rule">'+esc(dateLabel(m.date))+'</div>':'')+row(s,m)+attached;
  }).join('');
  const leftovers=chanLeads.filter(l=>!placed.has(l.id)).map(l=>observeCard(s,l)).join('');
- const scanning=observingChannel===channel?'<div class="obs-scanning" role="status" aria-live="polite"><span class="obs-pulse-dot" aria-hidden="true"></span><span><b>🔒 仅你可见</b> · 个人私域 Worker 正在静默观察这段对话…</span></div>':'';
+ const scanning=observingChannel===channel?'<div class="obs-scanning" role="status" aria-live="polite"><span class="obs-pulse-dot" aria-hidden="true"></span><span><b>🔒 仅你可见</b> · @Agent 正在静默旁听这段对话…</span></div>':'';
  return (html+leftovers+scanning)||'<div class="empty-small">这个频道暂时没有符合筛选条件的消息。</div>';
 }
 const pins={delivery:'交检门禁与分批交付日期，必须由研发与质量部亲自确认。',engineering:'样机联调阻塞须实测核验后方可解除；立项指标评审需提前附规范。',finance:'仅将 20% 存在口径差异或回执未归档的例外单建项核实，避免搬运全量账单。',hradmin:'日常交付与一次交检留痕可直接作为月度绩效客观举证。'};
@@ -5838,14 +5862,14 @@ function discovery(){
  const s=M.get(),on=watching(s);
  const ignored=(s.discovery?.ignored?.[s.identity]||[]).filter(x=>x.channel===channel);
  const ignoredNote=ignored.length?'<div class="privacy-box">'+icon('shield',15)+'<span>本频道已记住 '+ignored.length+' 条“只是闲聊”话题（'+esc(ignored.slice(0,2).map(x=>x.topic).join('、'))+'），同类讨论不会再重复打扰。</span></div>':'';
- const b=openModal('个人私域 Worker 的静默观察','<div class="modal-kicker">'+icon('lock',15)+' '+esc(s.members[s.identity].name)+'的私域设置</div><h3 class="modal-h"># '+esc(ch(s).name)+' 的静默观察</h3><p class="lead">开启后，个人私域 Worker 会静默观察本频道的多轮自然讨论。普通闲聊保持安静不打扰；只有串联出明确工作目标与时间节点时，才以「🔒 仅你可见」虚线卡私下询问你。</p><div class="privacy-box">'+icon('eye',16)+'<span>可以点击输入框上方的「试试自然聊」快捷话术，对比「客户加测」与「闲聊约饭」的触发差异。</span></div>'+ignoredNote+'<p class="empty-note">当前'+(on?'已开启':'已暂停')+'。更改仅影响之后的新消息。</p><div class="modal-actions"><button class="button" data-exit>关闭</button><button class="button primary" data-toggle>'+(on?'暂停本频道观察':'开启本频道观察')+'</button></div>');
+ const b=openModal('@Agent 静默旁听设置','<div class="modal-kicker">'+icon('lock',15)+' '+esc(s.members[s.identity].name)+'的个人设置 · 仅你可见</div><h3 class="modal-h"># '+esc(ch(s).name)+' 的静默旁听</h3><p class="lead">开启后，@Agent 会静默旁听本频道的多轮自然讨论。普通闲聊保持安静不打扰；只有串联出明确工作目标与时间节点时，才以「🔒 仅你可见」虚线卡私下询问你。</p><div class="privacy-box">'+icon('eye',16)+'<span>可以点击输入框上方的「试试自然聊」快捷话术，对比「客户加测」与「闲聊约饭」的触发差异。</span></div>'+ignoredNote+'<p class="empty-note">当前'+(on?'已开启':'已暂停')+'。更改仅影响之后的新消息。</p><div class="modal-actions"><button class="button" data-exit>关闭</button><button class="button primary" data-toggle>'+(on?'暂停本频道观察':'开启本频道观察')+'</button></div>');
  b.querySelector('[data-exit]').onclick=closeModal;b.querySelector('[data-toggle]').onclick=()=>{const r=M.setDiscovery(channel,!on);if(!r.ok)return toast(r.error);closeModal();refresh();toast(on?'已暂停本频道的静默观察':'已开启本频道的静默观察')};
 }
-function workspaceInfo(){const s=M.get();const b=openModal(s.workspace||'J3 系列交付与运营空间','<div class="modal-kicker">'+icon('cube',15)+' 跨部门协同空间</div><h3 class="modal-h">'+esc(s.workspace||'J3 系列交付与运营空间')+'</h3><p class="lead">市场、研发、质量、计划管理与人力行政 6 位同事在这里通过统一 @Agent 完成交检门禁、联调解阻、例外对账与绩效举证。</p><h3 class="result-section">空间内的频道</h3>'+s.channels.map(c=>'<button class="result-row" data-c="'+c.id+'">'+icon('hash',19)+'<span><b>'+esc(c.name)+'</b><small>'+esc(c.description)+'</small></span>'+icon('chev',15)+'</button>').join('')+'<div class="modal-actions"><button class="button" data-people>切换 6 位成员视角</button></div>');b.onclick=e=>{const a=e.target.closest('[data-c],[data-people]');if(a?.dataset.c)navigate('channel',a.dataset.c);else if(a)members()}}
+function workspaceInfo(){const s=M.get();const b=openModal(s.workspace||'J3 系列交付与运营空间','<div class="modal-kicker">'+icon('cube',15)+' 跨部门协同空间</div><h3 class="modal-h">'+esc(s.workspace||'J3 系列交付与运营空间')+'</h3><p class="lead">市场、研发、质量、计划管理与人力行政 6 位同事在这里通过统一 @Agent 完成交检把关、联调解阻、例外对账与绩效举证。</p><h3 class="result-section">空间内的频道</h3>'+s.channels.map(c=>'<button class="result-row" data-c="'+c.id+'">'+icon('hash',19)+'<span><b>'+esc(c.name)+'</b><small>'+esc(c.description)+'</small></span>'+icon('chev',15)+'</button>').join('')+'<div class="modal-actions"><button class="button" data-people>切换 6 位成员视角</button></div>');b.onclick=e=>{const a=e.target.closest('[data-c],[data-people]');if(a?.dataset.c)navigate('channel',a.dataset.c);else if(a)members()}}
 function pickFilter(){const b=openModal('筛选频道消息',Object.keys(filterNames).map(v=>'<button class="result-row" data-filter="'+v+'">'+icon(v==='all'?'message':v==='linked'?'link':'thread',17)+'<b>'+filterNames[v]+'</b>'+(filter===v?icon('check',16):'')+'</button>').join(''));b.onclick=e=>{const x=e.target.closest('[data-filter]');if(x){filter=x.dataset.filter;closeModal();refresh()}}}
-function pinInfo(){const b=openModal('频道约定','<div class="modal-kicker">'+icon('pin',15)+' # '+esc(ch(M.get()).name)+'</div><h3 class="modal-h">'+(pins[channel]||'')+'</h3><p class="lead">讨论中可以自由沟通。个人私域 Worker 会静默兜住隐含约定，也可以随时通过 @Agent 显式建项，由相关成员确认负责人、协同模式与验收条件。</p><div class="modal-actions"><button class="button primary" id="p-ok">回到讨论</button></div>');b.querySelector('#p-ok').onclick=closeModal}
+function pinInfo(){const b=openModal('频道约定','<div class="modal-kicker">'+icon('pin',15)+' # '+esc(ch(M.get()).name)+'</div><h3 class="modal-h">'+(pins[channel]||'')+'</h3><p class="lead">讨论中可以自由沟通。@Agent 会私下帮你兜住隐含约定，也可以随时通过 @Agent 显式建项，由相关成员确认负责人、协同模式与验收条件。</p><div class="modal-actions"><button class="button primary" id="p-ok">回到讨论</button></div>');b.querySelector('#p-ok').onclick=closeModal}
 function handleClick(e){const a=e.target.closest('button');if(!a||dialog.contains(a)||!(side.contains(a)||bar.contains(a)||main.contains(a)))return;if(page==='channel'&&a.dataset.chGroup&&channelPanel){const {v,name,names}=channelPanel;window.LimuChannelProgress.list(ctx,v,a.dataset.chGroup,name,names);return}
-if(page==='channel'&&a.hasAttribute('data-ch-refresh')){window.LimuSpace.refreshToday();refresh();toast('空间汇总 Worker 已更新今日快照');return}
+if(page==='channel'&&a.hasAttribute('data-ch-refresh')){window.LimuSpace.refreshToday();refresh();toast('@Agent 已更新今日空间快照');return}
 if(a.hasAttribute('data-ch-global')){window.LimuSpace.selectToday();navigate('space');return}
 if(a.dataset.obsAccept){
   const r=M.createFromLead(a.dataset.obsAccept);

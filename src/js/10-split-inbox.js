@@ -13,19 +13,19 @@ function entryScope(key){
 function saveOwn(){try{host.sessionStorage.setItem(activeKey,JSON.stringify({active:[...writing],buffers:[...ownBuffers]}));}catch(_){}}
 function lookup(s){const drafts=list(s.drafts||s.right?.drafts),reqs=list(s.requests||s.right?.requests),byReq=new Map(reqs.map(q=>[q.id,q]));return {drafts,reqs,byReq,ready:drafts.filter(d=>d.status==='ready'&&byReq.get(d.requestId)?.status==='open')};}
 const title=(d,q)=>q?.itemTitle||d?.target||'关联事项';
-function target(d,q){return q?.agentLabel||d?.recipient||title(d,q)+' · 事项域 Worker';}
+function target(d,q){return q?.agentLabel||d?.recipient||title(d,q)+' · @Agent 跟进';}
 function btn(act,text,opts={}){const {id='',cls='sp-secondary',ic='',disabled=false,aria=''}=opts;return '<button type="button" class="sp-btn '+e(cls)+'" data-inbox="'+e(act)+'"'+(id?' data-id="'+e(id)+'"':'')+(disabled?' disabled':'')+(aria?' aria-label="'+e(aria)+'"':'')+'>'+(ic?icon(ic,14):'')+e(text)+'</button>';}
 function renderEvidenceText(a){
  const full=String(a.text||''), red=String(a.redacted||'');
  if(!red || !full.includes(red)) return e(full);
  const idx=full.indexOf(red);
- return e(full.slice(0,idx))+'<del class="sp-redacted" title="个人私域 Worker 已脱敏屏蔽，不会写入共享事项">'+e(red)+'</del><span class="sp-redacted-tag">已脱敏屏蔽</span>'+e(full.slice(idx+red.length));
+ return e(full.slice(0,idx))+'<del class="sp-redacted" title="@Agent 已自动脱敏屏蔽，不会写入共享事项">'+e(red)+'</del><span class="sp-redacted-tag">已脱敏屏蔽</span>'+e(full.slice(idx+red.length));
 }
 function personalSource(d,workspace,who,index=0){
  const a=d.privateSource;if(!a)return '';
  const isPrivate=a.visibility!=='shared';
  const openAttr=(index===0 || !!a.redacted)?' open':'';
- return '<details class="sp-basis"'+openAttr+'><summary>'+icon(isPrivate?'lock':'link',13)+'<span>'+(isPrivate?'个人私域依据（已自动脱敏）':'草稿关联依据')+'</span><small>'+e(isPrivate?'仅 '+who+' 可见':'事项关联来源')+'</small>'+icon('down',13)+'</summary><div class="sp-basis-content"><b>'+e(a.author||'事项记录')+'</b><small> · '+e(a.platform||'已授权来源')+'</small><blockquote>'+renderEvidenceText(a)+'</blockquote><p>'+e(a.redacted?'划掉的敏感信息仅保留在你的个人私域中，点击发送时绝不会进入共享事项或空间日报。':'这段依据用于拟稿，发送时只公开你确认的正文。')+'</p></div></details>';
+ return '<details class="sp-basis"'+openAttr+'><summary>'+icon(isPrivate?'lock':'link',13)+'<span>'+(isPrivate?'你的私人依据（已自动脱敏）':'草稿关联依据')+'</span><small>'+e(isPrivate?'仅 '+who+' 可见':'事项关联来源')+'</small>'+icon('down',13)+'</summary><div class="sp-basis-content"><b>'+e(a.author||'事项记录')+'</b><small> · '+e(a.platform||'已授权来源')+'</small><blockquote>'+renderEvidenceText(a)+'</blockquote><p>'+e(a.redacted?'划掉的敏感信息始终只保留在你这里，点击发送时绝不会进入共享事项或空间日报。':'这段依据用于拟稿，发送时只公开你确认的正文。')+'</p></div></details>';
 }
 function verifyPanel(q){
  return '<section class="sp-block-choice" aria-label="核验结果"><strong>'+icon('check',14)+'请实测后记录核验结论</strong><p>实测通过后解除阻塞；若仍无法推进，则退回协调人补充条件。</p><div class="sp-block-buttons">'+btn('verify-pass','核验通过，解除阻塞',{id:q.id,cls:'sp-primary',ic:'check'})+btn('verify-return','仍受阻，退回协调',{id:q.id,cls:'sp-secondary',ic:'flag'})+'</div><div data-inbox-verify-box hidden><label>实测核验依据<textarea rows="2" maxlength="1200" data-inbox-verify-evidence placeholder="写明实际测试的内容、结果或仍缺的条件。"></textarea></label><div class="sp-block-buttons">'+btn('confirm-verify','确认记录核验结果',{id:q.id,cls:'sp-primary',disabled:true})+btn('cancel-verify','取消',{id:q.id,cls:'sp-link'})+'</div></div></section>';
@@ -43,9 +43,9 @@ function draftCard(d,q,index,workspace,who,s){
      btn(manual?'send-own-handoff':'send-one-handoff','已解决，转交'+verifierName+'核验',{id:manual?q.id:d.id,cls:'sp-primary',ic:'send',disabled:!value.trim()})+
      '</div>'
    : btn(manual?'send-own':'send-one',manual?'确认发送我的回复':'确认发送脱敏草稿',{id:manual?q.id:d.id,cls:'sp-primary',ic:'send',disabled:!value.trim()});
- return '<article class="sp-draft-card'+(d.selected&&!manual?' selected':'')+'" data-draft="'+e(d.id)+'" data-request="'+e(q.id)+'"><div class="sp-draft-top"><label class="sp-draft-check"><input type="checkbox" data-select-draft="'+e(d.id)+'" aria-label="选中'+e(subject)+'的草稿" '+(d.selected&&!manual?'checked ':'')+(manual?'disabled':'')+'><span class="sp-draft-tag">待我拍板</span></label><span class="scope-badge scope-private">🔒 个人私域 · 仅'+e(who)+'可见</span></div>'+
+ return '<article class="sp-draft-card'+(d.selected&&!manual?' selected':'')+'" data-draft="'+e(d.id)+'" data-request="'+e(q.id)+'"><div class="sp-draft-top"><label class="sp-draft-check"><input type="checkbox" data-select-draft="'+e(d.id)+'" aria-label="选中'+e(subject)+'的草稿" '+(d.selected&&!manual?'checked ':'')+(manual?'disabled':'')+'><span class="sp-draft-tag">待我拍板</span></label><span class="scope-badge scope-private">🔒 仅'+e(who)+'可见 · 私人草稿</span></div>'+
  '<h3 class="sp-destination">'+e(subject)+'</h3><div class="sp-question"><div>'+icon('message',14)+'<b>'+e(dest)+'</b><small>定向提问</small></div><p>'+e(q.question||d.question)+'</p>'+btn('follow','定位公开请求',{id:q.id,cls:'sp-link',ic:'link'})+'</div>'+
- personalSource(d,workspace,who,index)+'<div class="sp-draft-label"><label for="sp-write-'+e(d.id)+'">'+e(manual?'我自己写的公开回复':unsupported?'暂无私域依据，请补充你核实的信息':'个人私域 Worker 拟好的脱敏草稿')+'</label>'+btn(manual?'use-draft':'use-own',manual?'改用草稿':'自己写回复',{id:d.id,cls:'sp-link',ic:'switch'})+'</div>'+
+ personalSource(d,workspace,who,index)+'<div class="sp-draft-label"><label for="sp-write-'+e(d.id)+'">'+e(manual?'我自己写的公开回复':unsupported?'暂无私人依据，请补充你核实的信息':'@Agent 拟好的脱敏草稿（仅你可见）')+'</label>'+btn(manual?'use-draft':'use-own',manual?'改用草稿':'自己写回复',{id:d.id,cls:'sp-link',ic:'switch'})+'</div>'+
  '<div class="'+(manual?'sp-own':'sp-writebox')+'"><textarea class="sp-textarea" id="sp-write-'+e(d.id)+'" rows="3" maxlength="'+LIMIT+'" data-'+(manual?'own':'draft')+'-input="'+e(manual?q.id:d.id)+'" aria-label="'+e((manual?'我的公开回复':'可编辑草稿')+' · '+subject)+'" '+(manual||unsupported?'placeholder="写下你确认可以公开的答复。"':'')+'>'+e(value)+'</textarea></div>'+
  verifierPicker+
  '<div class="sp-draft-actions"><small class="sp-send-to">'+icon('thread',13)+'<span>写回 <b>'+e(subject)+'</b>'+(list(d.recipients).length?' · '+e(d.recipients.join('、'))+'可见':'')+'</span></small>'+actionButtons+'</div>'+(workspace&&q.blockerAction==='verify'?verifyPanel(q):'')+'<p class="sp-inbox-error" data-error="'+e(d.id)+'" role="status" hidden></p></article>';
@@ -59,7 +59,7 @@ function batch(state,workspace=false){
  (pending?'<div class="sp-batch-confirm" role="group" aria-label="核对所选公开答复"><p>请核对每条答复的去向和正文。</p><ul>'+sel.map(d=>'<li><b>'+e(title(d,byReq.get(d.requestId)))+'</b><p>'+e(d.text)+'</p></li>').join('')+'</ul><div class="sp-draft-actions">'+btn('back-batch','返回修改',{cls:'sp-secondary'})+btn('send-batch','确认发送 '+n+' 条',{cls:'sp-primary',ic:'send'})+'</div></div>':'')+
  (blank?'<p>选中的草稿有空白回复，请先补全或取消勾选。</p>':'')+'</div>';
 }
-function monitor(){return '<section class="sp-watch"><div>'+icon('eye',16)+'<strong>个人私域 Worker 在留意什么</strong></div><p>仅读取你已授权的私聊与指向你的事项请求。敏感信息会自动脱敏剥离，未获你点击发送绝不公开。</p></section>';}
+function monitor(){return '<section class="sp-watch"><div>'+icon('eye',16)+'<strong>@Agent 在这里留意什么</strong></div><p>仅读取你已授权的私聊与指向你的事项请求。敏感信息会自动脱敏剥离，未获你点击发送绝不公开。</p></section>';}
 function history(s,workspace=false){const {drafts,reqs}=lookup(s),answered=reqs.filter(q=>q.status==='answered');if(!answered.length)return '';
  return '<section class="sp-inbox-history"><div class="sp-inbox-meta"><b>本次已处理</b><small>'+answered.length+' 条</small></div>'+answered.map(q=>{
    const d=drafts.find(d=>d.requestId===q.id),reply=list(q.publicReplies).at(-1);
@@ -77,12 +77,12 @@ function html(s,options={}){
  if(!reqs.length&&s.phase==='opening'){writing.clear();ownBuffers.clear();batchReview=null;saveOwn();}
  const f=host.document?.activeElement;focusMark=f?.matches?.('#split-private textarea')?{id:f.id,start:f.selectionStart,end:f.selectionEnd,top:f.scrollTop}:null;
  if(workspace&&options.compact&&!ready.length&&!reqs.filter(q=>q.status==='answered').length)return '';
- const noNew=ready.length?'':(workspace?'':'<div class="sp-empty">'+icon(reqs.length?'circlecheck':'bot',23)+'<strong>'+e(reqs.length?'当前没有待发送的答复':'目前没有需要你回答的请求')+'</strong><p>'+e(reqs.length?'已确认的回复可从事项原线程回看。':'事项域 Worker 发来问题后，个人私域 Worker 会为你准备脱敏草稿。')+'</p></div>');
+ const noNew=ready.length?'':(workspace?'':'<div class="sp-empty">'+icon(reqs.length?'circlecheck':'bot',23)+'<strong>'+e(reqs.length?'当前没有待发送的答复':'目前没有需要你回答的请求')+'</strong><p>'+e(reqs.length?'已确认的回复可从事项原线程回看。':'事项遇阻需要协调时，@Agent 会在这里为你准备好脱敏草稿。')+'</p></div>');
  if(workspace&&options.compact){
    return '<div class="sp-pane sp-right sp-compact-inbox" id="split-private" data-workspace-inbox aria-label="'+e(who)+'的待拍板请求"><div class="sp-right-body">'+
      ready.map((d,i)=>draftCard(d,byReq.get(d.requestId),i,true,who,s)).join('')+'<div class="sp-batch-host">'+batch(s,true)+'</div>'+history(s,true)+'</div></div>';
  }
- return '<article class="sp-pane sp-right" id="split-private"'+(workspace?' data-workspace-inbox':'')+' aria-label="'+e(who)+'的个人私域工作台"><header class="sp-pane-head"><div class="sp-who">'+avatar(me,34)+'<div><small>'+e(workspace?who+' · '+role:'你的视角 · 客户对接人沈悦')+'</small><h2>'+e(workspace?'待拍板的定向请求':who+'的个人私域 Worker')+'</h2></div></div><span class="sp-badge">'+icon('lock',12)+'个人私域 · 仅你可见</span></header><div class="sp-right-body"><div class="sp-inbox-meta"><b>待授权的回复</b><small>'+ready.length+' 条</small></div>'+noNew+
+ return '<article class="sp-pane sp-right" id="split-private"'+(workspace?' data-workspace-inbox':'')+' aria-label="'+e(who)+'的私密草稿箱"><header class="sp-pane-head"><div class="sp-who">'+avatar(me,34)+'<div><small>'+e(workspace?who+' · '+role:'你的视角 · 客户对接人沈悦')+'</small><h2>'+e(workspace?'待拍板的定向请求':who+'的脱敏草稿箱')+'</h2></div></div><span class="sp-badge">'+icon('lock',12)+'仅你可见 · 私下提醒</span></header><div class="sp-right-body"><div class="sp-inbox-meta"><b>待授权的回复</b><small>'+ready.length+' 条</small></div>'+noNew+
  ready.map((d,i)=>draftCard(d,byReq.get(d.requestId),i,workspace,who,s)).join('')+'<div class="sp-batch-host">'+batch(s,workspace)+'</div>'+history(s,workspace)+(workspace?'':monitor(s))+'</div></article>';
 }
 function bind(root,flow,cb={}){

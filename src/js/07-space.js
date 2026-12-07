@@ -34,7 +34,7 @@ function fixture(date){
   if(day3){
     items.push(item(rev,'SJ-012','J323 FH 批次 260万确收口径核实','active','shen','huang','huang','ERP 发货金额与市场回款口径差 260 万，客户签收单尚未归档。',date,'09:25',[src('finance','f1','月度经营台账核对到 J323 FH 批次，ERP 发货金额与市场回款口径差 260 万，客户签收单尚未归档。','黄峻',date,'09:10')]));
     issues.push({id:'scope-'+rev,category:'verify',label:'待核实',title:'J323 FH 批次 260万确收口径核实',reason:'计划管理部台账与市场回款口径差 260 万，客户签收单尚未归档。',who:'沈悦',next:'核实客户签收单回执编号与确收归属期。',itemIds:[rev],source:'经营数据核对 · 频道原话'});
-    issues.push({id:'risk-tan-fri-am',category:'schedule',label:'排期推断',title:'谭靖的交检验收安排重叠',reason:'2026-12-04 上午，谭靖同时需要评审/验收「样机联调与预审记录」和「立项指标与必检清单」。请提前确认顺序。',who:'谭靖',next:'决定交检评审先后，必要时调整其中一个时段。',itemIds:[proto,j325],source:'空间汇总 Worker · 对照已确认排期'});
+    issues.push({id:'risk-tan-fri-am',category:'schedule',label:'排期推断',title:'谭靖的交检验收安排重叠',reason:'2026-12-04 上午，谭靖同时需要评审/验收「样机联调与预审记录」和「立项指标与必检清单」。请提前确认顺序。',who:'谭靖',next:'决定交检评审先后，必要时调整其中一个时段。',itemIds:[proto,j325],source:'@Agent 空间日报 · 对照已确认排期'});
     progress.push({itemId:qa,title:'J323 FH 成品交检与合格放行',text:'质量部谭靖完成全部例行交检项并签发合格证，本事项归档。',date,time:'09:32',source:'谭靖 · 交检记录'});
   }
   progress.push({itemId:asset,title:'2台异动笔记本台账更新与重贴码',text:day3?'杨舒已提交盘点核销表与重贴码照片，等待张茂复核。':'杨舒开始联动核对 2 台测试机去向。',date,time:day3?'09:38':'16:40',source:'杨舒 · 事项记录'});
@@ -86,7 +86,7 @@ function fromModel(model,date=iso(new Date()),at=new Date()){
       const m=(s.messages?.[ref.channel]||[]).find(n=>n.id===ref.messageId);if(!m)return null;
       return src(ref.channel,m.id,String(m.text||''),m.external?.author||who(s,m.author),m.date||'',m.time||'',m.external?m.external.platform+' · '+who(s,m.external.importedBy)+'转入':'');
     }).filter(Boolean);
-    const item={id:i.id,channel:i.channel||'',code:i.code||'',title:i.title,stage:i.stage,mode:i.mode||'milestone',owner:i.owner?who(s,i.owner):'',reviewer:i.reviewer?who(s,i.reviewer):'',follower:i.follower?who(s,i.follower):'',summary:statusText(last,s.members?.[last.nextActor]?.name)||i.description||'',lastDate:last.date||'',lastTime:last.time||'',sources,assignee:i.blocker?.nextActor?who(s,i.blocker.nextActor):'',trace:log.map(l=>({id:l.id||'',kind:movementKind(l),nextName:s.members?.[l.nextActor]?.name||'',author:s.members?.[l.actor]?.name||'事项域 Worker',text:statusText(l,s.members?.[l.nextActor]?.name),date:l.date||'',time:l.time||''})), milestone:i.nextMilestone||'',due:i.due||''};
+    const item={id:i.id,channel:i.channel||'',code:i.code||'',title:i.title,stage:i.stage,mode:i.mode||'milestone',owner:i.owner?who(s,i.owner):'',reviewer:i.reviewer?who(s,i.reviewer):'',follower:i.follower?who(s,i.follower):'',summary:statusText(last,s.members?.[last.nextActor]?.name)||i.description||'',lastDate:last.date||'',lastTime:last.time||'',sources,assignee:i.blocker?.nextActor?who(s,i.blocker.nextActor):'',trace:log.map(l=>({id:l.id||'',kind:movementKind(l),nextName:s.members?.[l.nextActor]?.name||'',author:s.members?.[l.actor]?.name||'@Agent · 事项跟进',text:statusText(l,s.members?.[l.nextActor]?.name),date:l.date||'',time:l.time||''})), milestone:i.nextMilestone||'',due:i.due||''};
     byId.set(i.id,i);items.push(item);
     if(done(i))continue;
     if(i.blocker){
@@ -105,7 +105,7 @@ function fromModel(model,date=iso(new Date()),at=new Date()){
   }
   for(const r of asArray(d.risks)){
     const ids=asArray(r.itemIds).filter(id=>byId.has(id));if(!ids.length)continue;
-    issues.push({id:r.id,category:'schedule',label:'排期推断',title:r.title,reason:r.text,who:who(s,r.reviewer),next:'决定交检验收先后，必要时调整其中一个时段。',itemIds:[...new Set(ids)],source:'空间汇总 Worker · 对照已确认排期'});
+    issues.push({id:r.id,category:'schedule',label:'排期推断',title:r.title,reason:r.text,who:who(s,r.reviewer),next:'决定交检验收先后，必要时调整其中一个时段。',itemIds:[...new Set(ids)],source:'@Agent 空间日报 · 对照已确认排期'});
   }
   const severity={blocked:0,verify:1,schedule:2,decision:3};
   issues.sort((a,b)=>severity[a.category]-severity[b.category]||a.title.localeCompare(b.title,'zh'));
@@ -310,11 +310,11 @@ function draw(ctx,r,o){
  const selector='<label class="spx-select">'+ic('calendar',15)+'<select aria-label="选择日报日期">'+o.dates.map(date=>'<option value="'+e(date)+'" '+(date===r.date?'selected':'')+'>'+e(date)+(date===o.today?'（今天）':'')+'</option>').join('')+'</select>'+ic('down',13)+'</label>';
  const revisionPicker=o.revs.length>1?'<label class="spx-select sm"><select aria-label="选择日报版本">'+o.revs.slice().reverse().map(v=>'<option value="'+v.revision+'" '+(v.revision===r.revision?'selected':'')+'>第 '+v.revision+' 版 · '+e(v.time)+'</option>').join('')+'</select>'+ic('down',13)+'</label>':'';
  const controls='<div class="spx-actions">'+selector+revisionPicker+(isToday?'<button class="spx-refresh" type="button" data-spx-refresh>'+ic('reload',15)+'更新今日日报</button>':'<button class="spx-historyback" type="button" data-spx-today>回到今天 '+ic('arrow',14)+'</button>')+'</div>';
- ctx.main.innerHTML='<div class="spx"><header class="spx-header"><div class="spx-cover-copy"><div class="spx-eyebrow">'+ic('book',15)+'<span>'+e(wsName)+'</span><i></i><span class="scope-badge scope-space">📊 空间汇总域 · 仅共享元数据</span></div><h1>空间日报</h1><p>'+e(labelDate(r.date))+'的快照收录 '+r.counts.total+' 个跨部门事项，'+(r.counts.exceptions?'有 <b>'+r.counts.exceptions+' 个问题</b>需要协调。':'没有待协调的问题。')+'</p></div>'+coverInk+'</header>'+
+ ctx.main.innerHTML='<div class="spx"><header class="spx-header"><div class="spx-cover-copy"><div class="spx-eyebrow">'+ic('book',15)+'<span>'+e(wsName)+'</span><i></i><span class="scope-badge scope-space">📊 仅看公开进度 · 不含私聊</span></div><h1>空间日报</h1><p>'+e(labelDate(r.date))+'的快照收录 '+r.counts.total+' 个跨部门事项，'+(r.counts.exceptions?'有 <b>'+r.counts.exceptions+' 个问题</b>需要协调。':'没有待协调的问题。')+'</p></div>'+coverInk+'</header>'+
   '<div class="spx-tour-slot">'+(typeof ctx.tourPromo==='function'?ctx.tourPromo():'')+'</div>'+
-  '<section class="spx-stats"><div class="spx-stat-head"><div class="spx-report-head"><div>'+ic('agent',19)+'<h2>空间汇总 Worker 日报</h2>'+intro+'</div><small><span>'+e(fullDate)+'</span> '+e(r.time)+' 生成 · 第 '+r.revision+' 版</small></div>'+controls+'</div><div class="spx-kpis">'+metrics+'</div></section>'+
+  '<section class="spx-stats"><div class="spx-stat-head"><div class="spx-report-head"><div>'+ic('agent',19)+'<h2>@Agent 空间日报</h2>'+intro+'</div><small><span>'+e(fullDate)+'</span> '+e(r.time)+' 生成 · 第 '+r.revision+' 版</small></div>'+controls+'</div><div class="spx-kpis">'+metrics+'</div></section>'+
   '<div class="spx-grid spx-report-pair">'+updates+trouble+'</div><div class="spx-grid spx-bottom"><section class="spx-card">'+chart+'</section>'+table+'</div>'+
-  '<footer class="spx-foot">'+ic('lock',14)+'<span>'+(o.isolated?'演练空间独立生成快照，不影响主空间。':'空间汇总 Worker 仅消费已公开的事项状态、交期与记录，不触达任何个人私聊与未发送草稿。')+' 按浏览器本地日期留档。'+(!o.storageOk&&!o.isolated?' 当前浏览器无法使用本地存储，快照只在本次打开期间保留。':'')+'</span></footer></div>';
+  '<footer class="spx-foot">'+ic('lock',14)+'<span>'+(o.isolated?'演练空间独立生成快照，不影响主空间。':'@Agent 生成空间日报时仅读取已公开的事项状态、交期与记录，绝不触达任何个人私聊与未发送草稿。')+' 按浏览器本地日期留档。'+(!o.storageOk&&!o.isolated?' 当前浏览器无法使用本地存储，快照只在本次打开期间保留。':'')+'</span></footer></div>';
  const el=ctx.main.querySelector('.spx');
  el.querySelector('[aria-label="选择日报日期"]').onchange=ev=>o.select(ev.target.value);
  const versionSelect=el.querySelector('[aria-label="选择日报版本"]');if(versionSelect)versionSelect.onchange=ev=>o.select(r.date,ev.target.value);

@@ -161,7 +161,7 @@
       const sourceAuthors=(i.sources||[]).map(ref=>s.messages[ref.channel]?.find(m=>m.id===ref.messageId)?.author);
       i.participants=participantIds(i,[...(a.participants || []),...sourceAuthors]);
       if(!Object.hasOwn(i,'blocker'))i.blocker=null;
-      s.agents[i.agentId]={id:i.agentId,label:i.title+' · 事项域 Worker',itemId:i.id,participants:[...i.participants],scope:'item'};
+      s.agents[i.agentId]={id:i.agentId,label:i.title+' · @Agent 跟进',itemId:i.id,participants:[...i.participants],scope:'item'};
     }
     return s;
   }
@@ -310,8 +310,8 @@
       state.items.unshift(i);
       if(isRelease){sg.status='created';sg.itemId=i.id;}
       history(i,fast
-        ? '通过 @Agent（Router 自动路由为轻量直达模式）建立事项。已直接进入推进阶段，由'+members[nominated].name+'执行，'+members[reviewer].name+'验收。'
-        : '通过 @Agent（Router 路由至事项域 Worker）建立里程碑事项。'+members[me].name+'接下跟进，交付责任与日期仍待协商。');
+        ? '通过 @Agent（自动识别为轻量直达模式）建立事项。已直接进入推进阶段，由'+members[nominated].name+'执行，'+members[reviewer].name+'验收。'
+        : '通过 @Agent 建立里程碑事项，仅本事项参与人可见。'+members[me].name+'接下跟进，交付责任与日期仍待协商。');
     }
     i.participants=participantIds(i,extra);i.commandKeys=[...new Set([...(i.commandKeys||[]),key])];
     for(const id of [...ids,m.id])if(!i.sources.some(s=>s.channel===c && s.messageId===id))i.sources.push(source(c,id));
@@ -322,9 +322,9 @@
     if(!receipt){
       const modeTag = i.mode==='fast' ? '轻量直达' : '里程碑契约';
       receipt=newMsg(uid('receipt'),i.agentId,existing
-        ? '已找到「'+i.title+'」，继续由原事项域 Worker 跟进。'
-        : '已建立「'+i.title+'」（'+modeTag+'），并分配独立事项域 Worker。'+members[me].name+'负责跟进'+(i.mode==='fast'?'，已直接进入推进。':'，交付约定待参与人确认。'));
-      Object.assign(receipt,{kind:'item-created',itemId:i.id,agentId:i.agentId,requestedBy:me,commandId:m.id,sourceIds:i.sourceIds.slice(),invokedAgent:'router',via:'@Agent Router',agentLabel:state.agents[i.agentId].label,existing});list.push(receipt);
+        ? '已找到「'+i.title+'」，继续由 @Agent 专事跟进。'
+        : '已建立「'+i.title+'」（'+modeTag+'），由 @Agent 专事跟进且仅参与人可见。'+members[me].name+'负责跟进'+(i.mode==='fast'?'，已直接进入推进。':'，交付约定待参与人确认。'));
+      Object.assign(receipt,{kind:'item-created',itemId:i.id,agentId:i.agentId,requestedBy:me,commandId:m.id,sourceIds:i.sourceIds.slice(),invokedAgent:'router',via:'@Agent',agentLabel:state.agents[i.agentId].label,existing});list.push(receipt);
     }
     save();return {ok:true,id:m.id,itemId:i.id,agentId:i.agentId,receiptId:receipt.id,existing,mode:i.mode};
   }
@@ -409,7 +409,7 @@
     const reason=msgs.length>1
       ? '串联了 '+msgs.length+' 轮自然讨论（'+names.join(' + ')+'），捕捉到隐含的交付目标与时间节点'
       : '捕捉到 # '+chName+' 中提到的待推进交付动作与时间要求';
-    const summary='拟由 '+members[nominated].name+' 负责推进，'+members[reviewer].name+' 复核/验收；'+(mode==='milestone'?'涉及跨角色协作或交检门禁，Router 推荐走里程碑契约（建项后先由负责人确认排期）。':'交付目标单一清晰，Router 推荐走轻量直达（建项即进入推进）。');
+    const summary='拟由 '+members[nominated].name+' 负责推进，'+members[reviewer].name+' 复核/验收；'+(mode==='milestone'?'涉及跨角色协作或分阶段把关，@Agent 推荐走里程碑契约（建项后先由负责人确认排期）。':'交付目标单一清晰，@Agent 推荐走轻量直达（建项即进入推进）。');
     return {mode,nominated,reviewer,coOwners,reason,summary};
   }
   function isSeedOrSettled(c,m,viewerId){
@@ -654,8 +654,8 @@
       });
       const turnNote=srcIds.length>1?'（串联 '+srcIds.length+' 轮自然讨论原话）':'';
       history(i,fast
-        ? '经个人私域静默观察发现并确认，以轻量直达模式建立事项'+turnNote+'，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
-        : '经个人私域静默观察发现并确认，建立里程碑事项'+turnNote+'，待'+members[nominee].name+'确认交付方案。');
+        ? '经 @Agent 静默旁听提醒并确认，以轻量直达模式建立事项'+turnNote+'，由'+members[nominee].name+'直接推进，'+members[reviewer].name+'验收。'
+        : '经 @Agent 静默旁听提醒并确认，建立里程碑事项'+turnNote+'，待'+members[nominee].name+'确认交付方案。');
       state.items.unshift(i);
       for(const mid of srcIds)settleLead(c,mid,'created',i.id);
       l.status='created';l.itemId=i.id;
@@ -719,7 +719,7 @@
       if(!participantIds(i).includes(actionActor()))return fail('仅事项参与人可升级协同模式。');
       i.mode='milestone';
       if(!i.milestones.length)i.milestones=[milestone('m1',i.title,FRIDAY,'active','')];
-      history(i,'将事项从轻量直达升级为里程碑契约模式。'+(clean(note)?' 说明：'+clean(note):' 后续可按分阶段门禁跟踪交付与验收。'));
+      history(i,'将事项从轻量直达升级为里程碑契约模式。'+(clean(note)?' 说明：'+clean(note):' 后续可按分阶段把关跟踪交付与验收。'));
       return save(id);
     },
     reassign(id,targetMemberId,roleScope='owner',reason=''){
@@ -1077,7 +1077,7 @@
           privateSource={
             id:'private-j311-wecom',
             author:'客户技术负责人 · 陈工',
-            platform:'企业微信 · 已授权单聊（个人私域 Worker）',
+            platform:'企业微信 · 已授权单聊（仅你可见）',
             date:s.date,time:'10:08',visibility:'private',
             text:'V2.3 兼容固件包已上传到客户共享目录，联调白名单也已放通，请周衡重新拉取固件实测。另外提醒下，我们下季度 J325 采购预算准备压降 20%，这个还在内部讨论，千万别发到项目群里。',
             redacted:'另外提醒下，我们下季度 J325 采购预算准备压降 20%，这个还在内部讨论，千万别发到项目群里。'
@@ -1086,8 +1086,8 @@
         } else if(q.requestId===perfRequest&&state.identity==='zhou'){
           privateSource={
             id:'private-perf-chain',
-            author:'个人私域 Worker · 跨事项留痕检索',
-            platform:'个人私域聚合（基于已授权事项记录）',
+            author:'@Agent · 跨事项留痕检索',
+            platform:'仅你可见 · 基于已授权事项记录',
             date:s.date,time:'09:21',visibility:'private',
             text:'检索到周衡 9 月客观交付证据：① SJ-011《J323 FH 成品交检与合格放行》出厂自检后一次通过质量部谭靖交检并放行；② SJ-014《J311 样机协议联调》已于 12 月 1 日及时上报客户侧固件兼容阻塞（属外部依赖免责）。个人备注：本季度加班工时与内部调薪诉求不写入共享评审单。',
             redacted:'个人备注：本季度加班工时与内部调薪诉求不写入共享评审单。'

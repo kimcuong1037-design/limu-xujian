@@ -1,7 +1,7 @@
 /* Timed Chinese input-method conversions. A line becomes public only at send. */
 (function(host){
 'use strict';
-const writers={shen:['沈悦','09:02'],gu:['顾宁','09:03'],lin:['林可','09:04'],agent:['事项域 Worker','10:08']};
+const writers={shen:['沈悦','09:02'],gu:['顾宁','09:03'],lin:['林可','09:04'],agent:['@Agent · 事项跟进','10:08']};
 function take(actor,start,send,keys,clock,by){
   // A phrase marks the landing of an IME conversion. Spread glyphs around
   // that anchor, then enforce a minimum separation longer than one 24 fps frame.

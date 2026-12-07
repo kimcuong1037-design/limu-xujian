@@ -93,7 +93,7 @@ function panel(){
    if(t==='await-review')proof='<div class="tr-attachment">'+icon('document',16)+' '+esc(i?.deliverable?.name||'客户验收资料包')+' · 已交林可验收</div>';
    return proof+'<div class="tr-wait" role="status">'+esc(waiting[t])+'…</div>';
  }
- if(t==='start')return ask('你的下一步','<p>使用统一入口 <code>@Agent</code> 把这段对话建成事项，Router 会自动分配独立事项域 Worker 跟进两份材料。</p><div class="tr-command">@Agent 建项：客户验收资料交接</div>'+actions(button('start','发送 @Agent 建项指令')));
+ if(t==='start')return ask('你的下一步','<p>使用统一入口 <code>@Agent</code> 把这段对话建成事项，由 @Agent 专事跟进两份材料，且仅对参与人可见。</p><div class="tr-command">@Agent 建项：客户验收资料交接</div>'+actions(button('start','发送 @Agent 建项指令')));
  if(t==='offer'||t==='revised')return ask('等你确认',offer(i)+actions(button('accept','接受顾宁的方案'),...(t==='offer'?[button('amend','请补充验收标准',true)]:[])));
  if(t==='partial')return ask('你的跟进','<p>林可约定两份齐备后验收。这条“发给您了”只说明顾宁发出了清单。</p>'+actions(button('wait-pack','等材料齐备，不催回执'),button('ask-progress','问顾宁范围说明的进度',true)));
  if(t==='blocked')return daily()+ask('需要你出面','<p>客户能修改资料夹权限。你可以替顾宁说明需要编辑的内容，让她继续补齐范围说明。</p>'+actions(button('contact','向客户申请编辑权限')));
