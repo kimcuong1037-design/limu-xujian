@@ -131,7 +131,7 @@
   function members(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return;
     const s=ctx.model.get(),list=Object.values(s.members);
-    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'跨部门交付示例空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验可见边界隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可关闭「队友自动响应」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
+    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'跨部门交付示例空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验可见边界隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可在左下角关闭「演示模拟同事」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
     on(el,'[data-person]',b=>{ctx.closeModal();ctx.useIdentity(b.dataset.person);});
   }
   function tourHelp(ctx){
@@ -155,7 +155,7 @@
     const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','单入口 @Agent · 三道可见边界','本示例空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
       '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，它会静默旁听多轮讨论，闲聊保持安静，捕捉到隐含约定才私下弹出「🔒 仅你可见」询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
       '<div class="step-line"><i>2</i><div><b>「我的工作台」脱敏草稿由你拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对 @Agent 划掉敏感话后拟好的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
-      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通自然聊天建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验可见边界隔离。</p></div></div>'+
+      '<div class="step-line"><i>3</i><div><b>单人演示模拟 vs. 切换 6 位同事</b><p>左下角默认开启「演示模拟同事」，由本地脚本替你扮演其余 5 位人类同事来配合走通闭环；关闭后可手动切换 6 位同事身份，逐一验证可见边界隔离。</p></div></div>'+
       '<p class="demo-readout">所有数据保存在当前浏览器 localStorage，未连接外部服务器。</p>'+
       footer(action('reset','重置工作区','subtle','reload')+action('observe','体验静默观察建项','','eye')+action('start','进入 90 秒演练','primary','play')));
     bind(el,'start',()=>ctx.navigate('tour'));

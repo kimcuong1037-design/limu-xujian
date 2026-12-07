@@ -3313,9 +3313,9 @@ window.LimuUI={icon,esc,av}
     const directCards=directMine.map(i=>'<button type="button" class="sv-followrow" data-my-action data-sv-item="'+e(i.id)+'"><span class="sv-rowicon t-'+e(i.stage)+'">'+g(i.stage==='review'?'scope':i.scopeOpen?'alert':'flag')+'</span><span><strong>'+e(nextAction(i))+'</strong><small>'+e(i.code)+' · '+e(i.title)+' · '+e(i.mode==='fast'?'轻量直达':'里程碑')+'</small></span>'+badge(i)+g('chevron',15)+'</button>').join('');
 
     const noAction=!actionTotal?blank('check','太棒了，当前没有待你拍板的事项','其他成员接受责任或完成前置步骤前，系统不会无故打扰你。'):'';
-    const npcState=ctx.isNpcAuto?.()?'开启（操作后队友自动回应）':'关闭（可切换 6 位成员体验可见边界隔离）';
+    const npcState=ctx.isNpcAuto?.()?'自动模拟其他同事配合':'手动切换同事视角';
     const html=pageHead('我的工作台','聚焦「待我拍板」与我参与的全部工作，所有私人依据与脱敏草稿仅你本人可见。','<span class="scope-badge scope-private">🔒 仅你可见 · @Agent 私下提醒</span>')+
-      '<div class="sv-identityline">'+av(s,me)+'<span>当前身份 <b>'+e(who.name)+'</b><em>·</em>'+e(who.role)+'<em>·</em>队友自动响应：'+e(npcState)+'</span>'+button('switch','切换演示身份','text','swap')+'</div>'+
+      '<div class="sv-identityline">'+av(s,me)+'<span>当前身份 <b>'+e(who.name)+'</b><em>·</em>'+e(who.role)+'<em>·</em>单人演示：'+e(npcState)+'</span>'+button('switch','切换演示身份','text','swap')+'</div>'+
       '<section class="sv-layer" aria-label="第一层：待我拍板">'+
         section('stars','一、待我拍板（Action Inbox）',actionTotal?actionTotal+' 项已去重':'已清空')+
         '<div id="ws-inbox-slot"></div>'+
@@ -3710,7 +3710,7 @@ window.LimuUI={icon,esc,av}
   function members(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return;
     const s=ctx.model.get(),list=Object.values(s.members);
-    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'跨部门交付示例空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验可见边界隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可关闭「队友自动响应」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
+    const el=ctx.openModal('工作区成员与视角切换',box((s.workspace||'跨部门交付示例空间')+' · '+list.length+' 位跨部门成员','切换演示身份','以不同部门同事的视角检验可见边界隔离、脱敏草稿与跨部门交检流转。如需手动扮演每个角色，可在左下角关闭「演示模拟同事」开关。')+list.map(p=>'<button type="button" data-person="'+e(p.id)+'" class="result-row">'+ctx.av(p.id,36)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role)+'</small></span>'+(p.id===s.identity?'<span class="mini-status">当前身份</span>':icon('switch',16))+'</button>').join(''));
     on(el,'[data-person]',b=>{ctx.closeModal();ctx.useIdentity(b.dataset.person);});
   }
   function tourHelp(ctx){
@@ -3734,7 +3734,7 @@ window.LimuUI={icon,esc,av}
     const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','单入口 @Agent · 三道可见边界','本示例空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
       '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，它会静默旁听多轮讨论，闲聊保持安静，捕捉到隐含约定才私下弹出「🔒 仅你可见」询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
       '<div class="step-line"><i>2</i><div><b>「我的工作台」脱敏草稿由你拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对 @Agent 划掉敏感话后拟好的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
-      '<div class="step-line"><i>3</i><div><b>队友自动响应 vs. 切换 6 位成员</b><p>默认开启「🤖 队友自动响应」，你作为沈悦单人即可走通自然聊天建项、固件解阻核验与交付验收；关闭开关后可切换 6 位同事检验可见边界隔离。</p></div></div>'+
+      '<div class="step-line"><i>3</i><div><b>单人演示模拟 vs. 切换 6 位同事</b><p>左下角默认开启「演示模拟同事」，由本地脚本替你扮演其余 5 位人类同事来配合走通闭环；关闭后可手动切换 6 位同事身份，逐一验证可见边界隔离。</p></div></div>'+
       '<p class="demo-readout">所有数据保存在当前浏览器 localStorage，未连接外部服务器。</p>'+
       footer(action('reset','重置工作区','subtle','reload')+action('observe','体验静默观察建项','','eye')+action('start','进入 90 秒演练','primary','play')));
     bind(el,'start',()=>ctx.navigate('tour'));
@@ -5572,7 +5572,7 @@ function setNpcAuto(next){
   try{localStorage.setItem(NPC_KEY,String(npcAuto));}catch(_){}
   if(!npcAuto){while(npcTimers.length)clearTimeout(npcTimers.pop());}
   refresh();
-  toast(npcAuto?'🤖 队友自动响应已开启：操作后对应同事会自动协同回应':'🤖 队友自动响应已关闭：可自由切换 6 位成员体验可见边界隔离');
+  toast(npcAuto?'演示模拟同事已开启：单人体验时将自动模拟其他同事配合回应':'演示模拟同事已关闭：可手动切换 6 位同事视角逐一操作');
 }
 const ch=(s,id=channel)=>s.channels.find(c=>c.id===id), personal=s=>s.identity===s.suggestion.owner, showCue=s=>personal(s)&&s.suggestion.status==='new';
 const leads=s=>(s.discovery?.leads||[]).filter(l=>l.owner===s.identity&&l.status==='new');
@@ -5697,7 +5697,7 @@ function onWorkspaceAction(act,itemId){
       if(res?.ok){
         refresh();
         if(dialog.open&&body.querySelector('.sv-detail'))window.LimuViews.item(itemId,ctx,{tab:'overview'});
-        if(tip)toast('🤖 '+tip);
+        if(tip)toast('演示模拟 · '+tip);
       }
     },delay);
     npcTimers.push(t);
@@ -5709,34 +5709,34 @@ function onWorkspaceAction(act,itemId){
       return npc.propose(itemId,cur.kind==='release'
         ? {betaDue:'2026-12-04',finalDue:'2026-12-09',slot:'下午',note:'M1 周五先发工程验证批次供客户测功能；M2 完成 5 天温筛与 J 检后下周三正式放行。'}
         : {name:cur.title,due:'2026-12-04',slot:'下午',note:'按讨论约定整理交付物，完成后提交复核验收。'});
-    },nomName+'已自动提出交付方案，等你确认');
+    },nomName+'已提出交付方案，等你确认');
   } else if((act==='create-main'||act==='create')&&i.stage==='active'&&i.mode==='fast'&&i.owner&&i.owner!==me){
     const own=i.owner,ownName=s.members[own].name;
     schedule(own,1250,(npc,cur)=>{
       if(!cur||cur.stage!=='active')return null;
       return npc.commentItem(itemId,'收到轻量直达事项，我已按约定开始准备，完成后直接提请验收。');
-    },ownName+'已自动收到轻量事项并开工');
+    },ownName+'已收到轻量事项并开工');
   } else if(act==='handoff'&&i.blocker?.phase==='verify'&&i.blocker.verifier&&i.blocker.verifier!==me){
     const ver=i.blocker.verifier,verName=s.members[ver].name;
     schedule(ver,1450,(npc,cur)=>{
       if(!cur?.blocker||cur.blocker.phase!=='verify')return null;
       return npc.verifyBlocker(itemId,true,'已拉取并实测验证最新条件（V2.3 兼容固件握手与数据回传正常），确认阻塞解除，可继续推进。',{requestId:cur.blocker.requestId,blockerId:cur.blocker.id});
-    },verName+'已自动完成实测核验，阻塞解除！');
+    },verName+'已完成实测核验，阻塞解除！');
   } else if(act==='deliver'&&i.stage==='review'&&i.reviewer&&i.reviewer!==me){
     const rev=i.reviewer,revName=s.members[rev].name;
     schedule(rev,1450,(npc,cur)=>{
       if(!cur||cur.stage!=='review')return null;
       return npc.review(itemId,true,'已按约定核对交付物与必检项，验收通过。');
-    },revName+'已自动完成验收并通过');
+    },revName+'已完成验收并通过');
   } else if(act==='scope'&&!i.scopeOpen&&i.follower&&i.follower!==me){
     const fol=i.follower,folName=s.members[fol].name;
-    schedule(fol,1250,(npc)=>npc.commentItem(itemId,'收到核实结论，经营台账差异已按此口径核平并归档。'),folName+'已自动确认核实结论');
+    schedule(fol,1250,(npc)=>npc.commentItem(itemId,'收到核实结论，经营台账差异已按此口径核平并归档。'),folName+'已确认核实结论');
   } else if(act==='accept'&&i.stage==='active'&&i.owner&&i.owner!==me){
     const own=i.owner,ownName=s.members[own].name;
-    schedule(own,1250,(npc)=>npc.commentItem(itemId,'收到确认，按约定节点推进交付并同步交检资料。'),ownName+'已自动确认开工');
+    schedule(own,1250,(npc)=>npc.commentItem(itemId,'收到确认，按约定节点推进交付并同步交检资料。'),ownName+'已确认开工');
   } else if(act==='answer'&&i.follower&&i.follower!==me){
     const fol=i.follower,folName=s.members[fol].name;
-    schedule(fol,1300,(npc)=>npc.commentItem(itemId,'已收到补充回复与客观依据，已记录归档。'),folName+'已自动确认收到回复');
+    schedule(fol,1300,(npc)=>npc.commentItem(itemId,'已收到补充回复与客观依据，已记录归档。'),folName+'已确认收到回复');
   }
 }
 
@@ -5751,8 +5751,8 @@ function sideHtml(s){if(guided())return tourSide();const me=s.members[s.identity
 '<button class="workspace-selector" data-act="workspace"><span class="team-icon">'+icon('cube',20)+'</span><span><b>'+esc(s.workspace||'跨部门交付示例空间')+'</b><small>'+Object.keys(s.members).length+' 位成员 · 跨部门协同</small></span>'+icon('chevs',15)+'</button>'+
 '<nav aria-label="主导航"><div class="nav-group"><div class="navcaption">工作台</div>'+[['space','layers','空间日报'],['personal','spark','我的工作台'],['items','items','事项中心'],['brief','brief','事项动态']].map(([p,i,name])=>'<button data-page="'+p+'" class="navlink '+(page===p?'active':'')+'" '+(page===p?'aria-current="page"':'')+'>'+icon(i,18)+name+(p==='personal'&&badgeN?'<span class="count">'+badgeN+'</span>':'')+'</button>').join('')+'</div>'+
 '<div class="nav-group"><div class="navcaption">业务频道</div>'+s.channels.map(c=>'<button data-page="channel" data-chan="'+c.id+'" class="navlink '+(page==='channel'&&channel===c.id?'active':'')+'" '+(page==='channel'&&channel===c.id?'aria-current="page"':'')+'>'+icon('hash',17)+esc(c.name)+'</button>').join('')+'</div></nav>'+
-'<div class="sidebar-bottom"><button class="npc-switch '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="开启后队友会自动协同回应；关闭后可切换 6 位成员体验可见边界隔离"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>🤖 队友自动响应：'+(npcAuto?'开启':'关闭')+'</span></button><button class="navlink tour-nav" data-page="tour">'+icon('play',17)+'90 秒交互演练</button><button class="demo-flag demo-tools" data-act="guide" title="查看使用说明或重置工作区"><i class="status-led"></i> 使用说明 · 重置</button><button class="who" data-act="members" title="切换 6 位跨部门成员身份">'+av(me.id,35)+'<span><b>'+esc(me.name)+'</b><small>'+esc(me.role)+' · 切换视角</small></span>'+icon('chevs',16)+'</button></div>'}
-function topHtml(s){if(guided())return tourTop();return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('panel',16)+'<span class="limu-crumb">LIMU<span class="mobile-product"> 序间</span></span><i>/</i><button data-page="space" class="crumb-home">跨部门示例空间</button><i>/</i>'+(page==='channel'?'<span>业务频道</span><i>/</i>':'')+'<b>'+esc(page==='channel'?ch(s).name:pages[page])+'</b></div><div class="top-tools"><button class="npc-top-pill '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="点击切换队友自动响应开关"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>队友自动响应：'+(npcAuto?'开':'关')+'</span></button><button class="search-trigger" data-act="search" aria-label="搜索工作空间">'+icon('search',15)+'<span>搜索</span><kbd class="key">⌘K</kbd></button><button class="help-trigger quick-tour" data-page="tour" aria-label="90 秒交互演练">'+icon('play',14)+'<span>90秒演练</span></button></div>'}
+'<div class="sidebar-bottom"><button class="npc-switch '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="单人演示开关：开启后由系统模拟其他 5 位人类同事配合回应；关闭后可手动切换不同同事身份亲自操作"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>演示模拟同事：'+(npcAuto?'开启':'关闭')+'</span></button><button class="navlink tour-nav" data-page="tour">'+icon('play',17)+'90 秒交互演练</button><button class="demo-flag demo-tools" data-act="guide" title="查看使用说明或重置工作区"><i class="status-led"></i> 使用说明 · 重置</button><button class="who" data-act="members" title="切换 6 位跨部门成员身份">'+av(me.id,35)+'<span><b>'+esc(me.name)+'</b><small>'+esc(me.role)+' · 切换视角</small></span>'+icon('chevs',16)+'</button></div>'}
+function topHtml(s){if(guided())return tourTop();return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('panel',16)+'<span class="limu-crumb">LIMU<span class="mobile-product"> 序间</span></span><i>/</i><button data-page="space" class="crumb-home">跨部门示例空间</button><i>/</i>'+(page==='channel'?'<span>业务频道</span><i>/</i>':'')+'<b>'+esc(page==='channel'?ch(s).name:pages[page])+'</b></div><div class="top-tools"><button class="search-trigger" data-act="search" aria-label="搜索工作空间">'+icon('search',15)+'<span>搜索</span><kbd class="key">⌘K</kbd></button><button class="help-trigger quick-tour" data-page="tour" aria-label="90 秒交互演练">'+icon('play',14)+'<span>90秒演练</span></button></div>'}
 function hero(s){const c=ch(s),memberCount=Object.keys(s.members).length;return '<section class="channel-hero"><img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTQ4IiBmaWxsPSJub25lIj4KIDx0aXRsZT7popHpgZPph4znmoTkuqTmjqXotYTmlpk8L3RpdGxlPgogPGRlZnM+CiAgPHBhdHRlcm4gaWQ9ImxpbmVzIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtLTEgMSAyLTJtLTIgNiA2LTZtLTIgNiAyLTIiIHN0cm9rZT0iI2NiYzNkYSIgc3Ryb2tlLXdpZHRoPSIuNzUiLz48L3BhdHRlcm4+CiA8L2RlZnM+CiA8IS0tIFR3byBtZXNzYWdlcyBtZWV0IGF0IHRoZSBzYW1lIHNoZWFmIG9mIHBhcGVyLiAtLT4KIDxnIHN0cm9rZT0iIzIzMjMyMSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0ibTcxIDEwMCA4OC0yMyA5OSAyNy05NCAzMnoiIGZpbGw9InVybCgjbGluZXMpIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJtODAgOTIgMTE0LTMxIDQzIDM3LTExMCAzMy01Mi0zNHoiIGZpbGw9IiNlZGU0ZmYiLz4KICA8cGF0aCBkPSJtNzUgOTMgMTA4LTMyIDUxIDMyLTEwOSAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzUgOTIgNTIgMzIgMTA4LTMyIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cGF0aCBkPSJtNzQgODUgMTA4LTMxIDUyIDMyLTEwOCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzggODAgMTAyLTI5IDUyIDI5LTEwNCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtODYgNzYgNTQtNTYgODEgMjkgMTEgMzMtMTA1IDI4eiIgZmlsbD0iI2JhOTZmZiIvPgogIDxwYXRoIGQ9Ik0xMDUgNzZjMTUtNiAyMC0xOSAzMC0zNWwxMC0xNyA3MCAyM2MyIDE0IDExIDI1IDE3IDMybC05OCAyOGMtOC0xMy0xNi0yNC0yOS0zMVoiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtMTQyIDM4IDM1IDExbS00MS00IDQ1IDE0bS01MC02IDIzIDciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Im0xMzcgNzIgOC0zIDggOS04IDJ6IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0iI2FjZmZkMCIvPgogIDxwYXRoIGQ9Im0xNDAgNzEgNCAyIDItNyIgc3Ryb2tlPSIjMDg3MDQ5IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Im0xNTQgNzMgMjktOW0tMjYgMTMgMTctNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8cGF0aCBkPSJtMTU5IDIzIDUtN2MzLTUgMTEgMCA4IDVsLTkgMTRjLTIgNC04IDItNi0ybDYtOSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KICA8cGF0aCBkPSJNMzkgNDhjMC02IDQtMTAgMTEtMTBoMjRjNiAwIDEwIDQgOSAxMGwtMSAxMWMwIDUtNCA4LTkgOEg1OWwtMTEgOSAxLTEwYy03IDAtMTEtMy0xMS05WiIgZmlsbD0iI2ZmZiIvPgogIDxnIGZpbGw9IiMyNjI2MjQiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNTEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNjEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSI1MyIgcj0iMi4xIi8+PC9nPgogIDxwYXRoIGQ9Ik0yNDcgNDRjMTEtOCAxOS02IDIyIDEgMyA3LTIgMTUtOSAxN20tMi03LTIgOCA4IDEiIHN0cm9rZS13aWR0aD0iMS43Ii8+CiAgPHBhdGggZD0ibTIzMSAyNSAzLTggMiA4IDcgMi03IDItMiA3LTItNy03LTJ6IiBmaWxsPSIjZDVmZmU3IiBzdHJva2U9IiMyMTgzNTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><div class="hero-copy"><div class="eyebrow">'+(channelEnglish[channel]||'TEAM CHANNEL')+'</div><h1><span>#</span>'+esc(c.name)+'</h1><p>'+esc(c.description)+'</p><div class="hero-meta"><button data-act="members"><span class="avatar-stack">'+Object.keys(s.members).map(id=>av(id,19)).join('')+'</span>'+memberCount+' 位成员</button><span class="sep"></span><button class="agent-on" data-act="discovery" title="设置 @Agent 对本频道的静默旁听（仅你可见）"><i class="status-led '+(watching(s)?'':'off')+'"></i>静默观察 '+(watching(s)?'已开启':'已暂停')+'</button><button class="mobile-hint" data-act="'+(leads(s).length?'latest':showCue(s)?'suggest':'personal')+'">'+icon('spark',12)+(cueCount(s)?'查看建项线索':'我的工作台')+'</button></div></div></section>'}
 let channelPanel=null;
 function railScanStatus(s){

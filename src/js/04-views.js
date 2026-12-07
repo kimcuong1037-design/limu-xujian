@@ -103,9 +103,9 @@
     const directCards=directMine.map(i=>'<button type="button" class="sv-followrow" data-my-action data-sv-item="'+e(i.id)+'"><span class="sv-rowicon t-'+e(i.stage)+'">'+g(i.stage==='review'?'scope':i.scopeOpen?'alert':'flag')+'</span><span><strong>'+e(nextAction(i))+'</strong><small>'+e(i.code)+' · '+e(i.title)+' · '+e(i.mode==='fast'?'轻量直达':'里程碑')+'</small></span>'+badge(i)+g('chevron',15)+'</button>').join('');
 
     const noAction=!actionTotal?blank('check','太棒了，当前没有待你拍板的事项','其他成员接受责任或完成前置步骤前，系统不会无故打扰你。'):'';
-    const npcState=ctx.isNpcAuto?.()?'开启（操作后队友自动回应）':'关闭（可切换 6 位成员体验可见边界隔离）';
+    const npcState=ctx.isNpcAuto?.()?'自动模拟其他同事配合':'手动切换同事视角';
     const html=pageHead('我的工作台','聚焦「待我拍板」与我参与的全部工作，所有私人依据与脱敏草稿仅你本人可见。','<span class="scope-badge scope-private">🔒 仅你可见 · @Agent 私下提醒</span>')+
-      '<div class="sv-identityline">'+av(s,me)+'<span>当前身份 <b>'+e(who.name)+'</b><em>·</em>'+e(who.role)+'<em>·</em>队友自动响应：'+e(npcState)+'</span>'+button('switch','切换演示身份','text','swap')+'</div>'+
+      '<div class="sv-identityline">'+av(s,me)+'<span>当前身份 <b>'+e(who.name)+'</b><em>·</em>'+e(who.role)+'<em>·</em>单人演示：'+e(npcState)+'</span>'+button('switch','切换演示身份','text','swap')+'</div>'+
       '<section class="sv-layer" aria-label="第一层：待我拍板">'+
         section('stars','一、待我拍板（Action Inbox）',actionTotal?actionTotal+' 项已去重':'已清空')+
         '<div id="ws-inbox-slot"></div>'+
