@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>训练装备项目管理流程诊断与 AI 转型汇报（精简高管版）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    // 自动检测运行环境：在平台预览内沿用宿主主题；保存到本地或离线打开时自动注入高管汇报配色
+    (function () {
+      var lightPalette = {
+        '--background': '#f3f6fb',
+        '--content': '#f8fafc',
+        '--card': '#ffffff',
+        '--sidebar': '#eef2f7',
+        '--border': '#d8e1ee',
+        '--card-border': '#e5ebf4',
+        '--foreground': '#0f172a',
+        '--muted-foreground': '#475569',
+        '--primary': '#2563eb',
+        '--primary-foreground': '#ffffff',
+        '--secondary': '#e2e8f0',
+        '--secondary-foreground': '#1e293b',
+        '--accent': '#eff6ff',
+        '--link': '#2563eb',
+        '--success': '#059669',
+        '--warning': '#d97706',
+        '--error': '#dc2626',
+        '--chart-1': '#2563eb',
+        '--chart-2': '#0891b2',
+        '--chart-3': '#7c3aed',
+        '--chart-4': '#059669',
+        '--chart-5': '#d97706',
+        '--chart-6': '#e11d48'
+      };
+      var darkPalette = {
+        '--background': '#0b1120',
+        '--content': '#111827',
+        '--card': '#162033',
+        '--sidebar': '#0f172a',
+        '--border': '#263449',
+        '--card-border': '#223047',
+        '--foreground': '#f1f5f9',
+        '--muted-foreground': '#94a3b8',
+        '--primary': '#60a5fa',
+        '--primary-foreground': '#0b1120',
+        '--secondary': '#1e293b',
+        '--secondary-foreground': '#e2e8f0',
+        '--accent': '#1e3a5f',
+        '--link': '#60a5fa',
+        '--success': '#34d399',
+        '--warning': '#fbbf24',
+        '--error': '#f87171',
+        '--chart-1': '#60a5fa',
+        '--chart-2': '#22d3ee',
+        '--chart-3': '#a78bfa',
+        '--chart-4': '#34d399',
+        '--chart-5': '#fbbf24',
+        '--chart-6': '#fb7185'
+      };
+      var root = document.documentElement;
+      var hasHostTheme = getComputedStyle(root).getPropertyValue('--background').trim() !== '';
+      window.__isStandalone = !hasHostTheme;
+      window.__standaloneMode = 'light';
+      window.__applyStandaloneTheme = function (mode) {
+        var p = mode === 'dark' ? darkPalette : lightPalette;
+        Object.keys(p).forEach(function (k) { root.style.setProperty(k, p[k]); });
+        window.__standaloneMode = mode;
+        var btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = mode === 'dark' ? '切换浅色' : '切换深色';
+      };
+      if (!hasHostTheme) {
+        window.__applyStandaloneTheme('light');
+      }
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container-main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: color-mix(in srgb, var(--background) 93%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .nav-strip::-webkit-scrollbar { display: none; }
+    .nav-link {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .nav-link:hover { border-color: var(--primary); color: var(--primary); }
+    .action-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card));
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn:hover { background-color: var(--primary); color: var(--primary-foreground); }
+
+    .page-stack { padding: 24px 20px 40px; display: flex; flex-direction: column; gap: 32px; }
+    .section-stack { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 70px; }
+    .section-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--primary); }
+    .section-title { margin: 2px 0 0; font-size: 20px; font-weight: 800; line-height: 1.3; color: var(--foreground); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--foreground) 5%, transparent);
+    }
+    .card-hero { padding: 24px; border-top: 4px solid var(--primary); }
+    .card-highlight { border: 2px solid var(--primary); }
+    .subcard {
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card, .card-hero { padding: 16px; }
+      .page-stack { padding: 16px 14px 28px; gap: 24px; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .soft-badge-primary {
+      background-color: color-mix(in srgb, var(--primary) 13%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .soft-badge-success {
+      background-color: color-mix(in srgb, var(--success) 13%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    }
+    .soft-badge-warning {
+      background-color: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .soft-badge-error {
+      background-color: color-mix(in srgb, var(--error) 13%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .callout { border-radius: 10px; padding: 12px 14px; font-size: 12px; color: var(--foreground); }
+    .callout-primary { background-color: color-mix(in srgb, var(--primary) 8%, var(--card)); border-left: 4px solid var(--primary); }
+    .callout-success { background-color: color-mix(in srgb, var(--success) 8%, var(--card)); border-left: 4px solid var(--success); }
+    .callout-warning { background-color: color-mix(in srgb, var(--warning) 10%, var(--card)); border-left: 4px solid var(--warning); }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-active { background-color: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .tab-inactive { background-color: var(--card); color: var(--muted-foreground); border-color: var(--border); }
+    .tab-inactive:hover { color: var(--foreground); border-color: var(--primary); }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+      padding: 12px;
+    }
+    .muted { color: var(--muted-foreground); }
+    .num-pill {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary-foreground);
+    }
+
+    /* Compact executive table */
+    .exec-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 660px; }
+    .exec-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background-color: var(--content);
+      color: var(--muted-foreground);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .exec-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+      color: var(--foreground);
+    }
+    .exec-table tr:last-child td { border-bottom: none; }
+
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .when-closed { display: none; }
+    details:not([open]) .when-open { display: none; }
+
+    .site-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky-header no-print">
+    <div class="header-inner">
+      <div class="brand-row">
+        <span class="brand-icon">AI</span>
+        <div>
+          <div style="font-size:14px;font-weight:800;line-height:1.25;">训练装备项目管理流程诊断与 AI 转型汇报</div>
+          <div class="muted" style="font-size:12px;">坚守 GJB 底线 · 先瘦身再智能 · 精简高管汇报版</div>
+        </div>
+      </div>
+      <nav class="nav-strip">
+        <a href="#summary" class="nav-link">核心结论</a>
+        <a href="#diagnosis" class="nav-link">现状体检</a>
+        <a href="#patterns" class="nav-link">流程规律</a>
+        <a href="#redesign" class="nav-link">流程瘦身</a>
+        <a href="#ai-blueprint" class="nav-link">AI蓝图</a>
+        <a href="#data-docs" class="nav-link" style="border-color:var(--primary);color:var(--primary);font-weight:700;">数据生文档 ★</a>
+        <a href="#roadmap" class="nav-link">落地起步</a>
+        <button id="themeToggleBtn" type="button" class="action-btn" style="display:none;">切换深色</button>
+        <button type="button" class="action-btn" onclick="window.print()">打印 / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-main page-stack">
+
+    <!-- 00: EXECUTIVE SUMMARY -->
+    <section id="summary" class="section-stack">
+      <div class="card card-hero" style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="badge soft-badge-primary">1 分钟核心结论</span>
+          <span class="muted" style="font-size:12px;">基准：《项目管理实用手册（训练装备类）》91 项活动 · 44 节点 · 98 份模板</span>
+        </div>
+
+        <h1 style="margin:0;font-size:25px;font-weight:800;line-height:1.3;">
+          AI 转型不是给旧流程装“聊天插件”，而是<span style="color:var(--primary);">先给流程瘦身、再用 AI 重塑交付引擎</span>
+        </h1>
+
+        <div class="grid-3">
+          <div class="subcard">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="num-pill" style="background-color:var(--primary);">1</span>
+              <h2 style="margin:0;font-size:14px;font-weight:700;">看清本质</h2>
+            </div>
+            <p class="muted" style="margin:0;font-size:12px;">
+              四级流程本质是同一套 GJB 母流程的<strong style="color:var(--foreground);">“两头死守、中间裁剪”</strong>，效率卡点在于手工抄表与串行开会，不在军标本身。
+            </p>
+          </div>
+          <div class="subcard">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="num-pill" style="background-color:var(--success);">2</span>
+              <h2 style="margin:0;font-size:14px;font-weight:700;">流程先瘦身</h2>
+            </div>
+            <p class="muted" style="margin:0;font-size:12px;">
+              <strong style="color:var(--foreground);">100% 不动摇 GJB 外审底线</strong>，仅靠极简分流、门禁合并与并行左移，即可先拿回 <strong style="color:var(--success);">30%～50%</strong> 周转效率。
+            </p>
+          </div>
+          <div class="subcard">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="num-pill" style="background-color:var(--warning);">3</span>
+              <h2 style="margin:0;font-size:14px;font-weight:700;">AI 抓速赢点</h2>
+            </div>
+            <p class="muted" style="margin:0;font-size:12px;">
+              首个速赢切口是<strong style="color:var(--foreground);">“7 张数据表生文档”</strong>——2~4 周轻量试水即可消灭 60% 重复抄表，零幻觉、无需千万级 PLM。
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="subcard">
+            <div class="muted" style="font-size:12px;">项目负责人独扛比例</div>
+            <div style="font-size:26px;font-weight:800;color:var(--error);margin:2px 0;font-variant-numeric:tabular-nums;">58.2%</div>
+            <div class="muted" style="font-size:12px;">91项活动占53项，超级单点瓶颈</div>
+          </div>
+          <div class="subcard">
+            <div class="muted" style="font-size:12px;">必选文档模板负担</div>
+            <div style="font-size:26px;font-weight:800;color:var(--warning);margin:2px 0;font-variant-numeric:tabular-nums;">36~85<span style="font-size:13px;font-weight:600;"> 份</span></div>
+            <div class="muted" style="font-size:12px;">连换铭牌/直采仍强压 36 份</div>
+          </div>
+          <div class="subcard">
+            <div class="muted" style="font-size:12px;">硬性评审与验收门禁</div>
+            <div style="font-size:26px;font-weight:800;color:var(--primary);margin:2px 0;font-variant-numeric:tabular-nums;">19<span style="font-size:13px;font-weight:600;"> 道</span></div>
+            <div class="muted" style="font-size:12px;">前期串行 7~9 场线下大会</div>
+          </div>
+          <div class="subcard">
+            <div class="muted" style="font-size:12px;">手册隐性口径冲突</div>
+            <div style="font-size:26px;font-weight:800;color:var(--chart-3);margin:2px 0;font-variant-numeric:tabular-nums;">6<span style="font-size:13px;font-weight:600;"> 处</span></div>
+            <div class="muted" style="font-size:12px;">含图文错位，上AI前须先拉齐</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: DIAGNOSIS (2 HIGH-IMPACT CHARTS) -->
+    <section id="diagnosis" class="section-stack">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">01 · 现状数据体检</div>
+          <h2 class="section-title">精力卡在哪？两张图看透“单点过载”与“文档重负”</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 1 -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:700;">痛点一：项目负责人独扛 58.2% 工作节点</h3>
+              <div class="muted" style="font-size:12px;">技术带头人兼任计划员、文秘与档案员，计划/财务过程隐身</div>
+            </div>
+            <span class="badge soft-badge-error">单点过载</span>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 520 250" style="width:100%;min-width:410px;height:auto;display:block;" role="img" aria-label="角色工作负荷分布柱状图">
+              <line x1="120" y1="16" x2="120" y2="218" stroke="var(--border)" />
+              <line x1="230" y1="16" x2="230" y2="218" stroke="var(--border)" stroke-dasharray="3 3" />
+              <line x1="340" y1="16" x2="340" y2="218" stroke="var(--border)" stroke-dasharray="3 3" />
+              <line x1="450" y1="16" x2="450" y2="218" stroke="var(--border)" stroke-dasharray="3 3" />
+              <text x="120" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">0</text>
+              <text x="230" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">20项</text>
+              <text x="340" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">40项</text>
+              <text x="450" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">60项</text>
+
+              <text x="110" y="40" text-anchor="end" font-size="13" font-weight="700" fill="var(--foreground)">项目负责人</text>
+              <rect x="120" y="23" width="292" height="24" rx="5" fill="var(--error)" />
+              <text x="420" y="40" font-size="13" font-weight="700" fill="var(--error)">53项 (58.2%)</text>
+
+              <text x="110" y="76" text-anchor="end" font-size="12" fill="var(--foreground)">市场部</text>
+              <rect x="120" y="61" width="39" height="20" rx="4" fill="var(--chart-1)" />
+              <text x="167" y="76" font-size="12" fill="var(--muted-foreground)">7项 (7.7%)</text>
+
+              <text x="110" y="109" text-anchor="end" font-size="12" fill="var(--foreground)">工艺职能组</text>
+              <rect x="120" y="94" width="39" height="20" rx="4" fill="var(--chart-2)" />
+              <text x="167" y="109" font-size="12" fill="var(--muted-foreground)">7项 (7.7%)</text>
+
+              <text x="110" y="142" text-anchor="end" font-size="12" fill="var(--foreground)">质量部</text>
+              <rect x="120" y="127" width="33" height="20" rx="4" fill="var(--chart-3)" />
+              <text x="161" y="142" font-size="12" fill="var(--muted-foreground)">6项 (6.6%)</text>
+
+              <text x="110" y="175" text-anchor="end" font-size="12" fill="var(--foreground)">生产部</text>
+              <rect x="120" y="160" width="33" height="20" rx="4" fill="var(--chart-4)" />
+              <text x="161" y="175" font-size="12" fill="var(--muted-foreground)">6项 (6.6%)</text>
+
+              <text x="110" y="208" text-anchor="end" font-size="12" fill="var(--foreground)">其余10+角色</text>
+              <rect x="120" y="193" width="66" height="20" rx="4" fill="var(--muted-foreground)" opacity="0.5" />
+              <text x="194" y="208" font-size="12" fill="var(--muted-foreground)">12项 (采购/计划各仅1项)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Chart 2 -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:700;">痛点二：文档裁剪不彻底，同源信息反复手抄</h3>
+              <div class="muted" style="font-size:12px;">附录 A 共 98 份模板，同类清单在 8 张表里反复抄写</div>
+            </div>
+            <span class="badge soft-badge-warning">极简不简</span>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 520 250" style="width:100%;min-width:410px;height:auto;display:block;" role="img" aria-label="各级别流程模板数量对比图">
+              <rect x="120" y="8" width="12" height="12" rx="2" fill="var(--primary)" />
+              <text x="138" y="19" font-size="12" fill="var(--foreground)">必选模板 (■)</text>
+              <rect x="240" y="8" width="12" height="12" rx="2" fill="var(--border)" />
+              <text x="258" y="19" font-size="12" fill="var(--muted-foreground)">按需可选 (□)</text>
+              <rect x="370" y="8" width="12" height="12" rx="2" fill="var(--success)" />
+              <text x="388" y="19" font-size="12" fill="var(--success)">瘦身后目标</text>
+
+              <text x="110" y="60" text-anchor="end" font-size="13" font-weight="600" fill="var(--foreground)">2级 典型流程</text>
+              <rect x="120" y="42" width="323" height="26" rx="5" fill="var(--primary)" />
+              <text x="451" y="60" font-size="13" font-weight="700" fill="var(--primary)">85份</text>
+
+              <text x="110" y="106" text-anchor="end" font-size="13" font-weight="600" fill="var(--foreground)">3级 简易流程</text>
+              <rect x="120" y="88" width="232" height="26" rx="5" fill="var(--primary)" />
+              <rect x="354" y="88" width="95" height="26" rx="5" fill="var(--border)" />
+              <text x="236" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">61 必选</text>
+              <text x="401" y="106" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">+25可选</text>
+
+              <text x="110" y="152" text-anchor="end" font-size="13" font-weight="600" fill="var(--foreground)">4级 极简(现状)</text>
+              <rect x="120" y="134" width="137" height="26" rx="5" fill="var(--warning)" />
+              <rect x="259" y="134" width="190" height="26" rx="5" fill="var(--border)" />
+              <text x="188" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">36 必选!</text>
+              <text x="354" y="152" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">+50可选</text>
+
+              <line x1="20" y1="178" x2="495" y2="178" stroke="var(--border)" stroke-dasharray="4 4" />
+
+              <text x="110" y="212" text-anchor="end" font-size="13" font-weight="700" fill="var(--success)">4级 瘦身目标</text>
+              <rect x="120" y="194" width="38" height="26" rx="5" fill="var(--success)" />
+              <text x="167" y="212" font-size="13" font-weight="700" fill="var(--success)">6~10份 (直降 75%+，短周期提速翻倍)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: CORE PATTERNS & LEVEL EXPLORER (DE-DUPLICATED) -->
+    <section id="patterns" class="section-stack">
+      <div>
+        <div class="section-eyebrow">02 · 流程底层规律与四级对照</div>
+        <h2 class="section-title">一张骨架图 + 4 条核心规则，看懂整本手册</h2>
+      </div>
+
+      <!-- Dumbbell / Spindle Visual Diagram -->
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 style="margin:0;font-size:15px;font-weight:700;">总规律：两头铁板（立项与交付归档刚性）、中间弹性（研制深度逐级裁剪）</h3>
+          <span class="badge soft-badge-primary">核心骨架图</span>
+        </div>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 920 212" style="width:100%;min-width:720px;height:auto;display:block;" role="img" aria-label="两头刚性中间弹性流程图">
+            <rect x="15" y="20" width="185" height="170" rx="14" fill="var(--content)" stroke="var(--primary)" stroke-width="2" />
+            <rect x="15" y="20" width="185" height="32" rx="14" fill="var(--primary)" />
+            <rect x="15" y="40" width="185" height="12" fill="var(--primary)" />
+            <text x="107" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">入口端：高度刚性</text>
+            <text x="107" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">1. 论证与立项</text>
+            <text x="30" y="97" font-size="12" fill="var(--muted-foreground)">• 市场需求表 &amp; 指令单</text>
+            <text x="30" y="117" font-size="12" fill="var(--muted-foreground)">• 产品分解 &amp; 对照表</text>
+            <text x="30" y="137" font-size="12" fill="var(--muted-foreground)">• 预算 / 网络图 / 立项会</text>
+            <text x="30" y="157" font-size="12" fill="var(--muted-foreground)">• 配置目录树 &amp; 跟踪表</text>
+            <text x="107" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">4个级别均不可省</text>
+
+            <path d="M200 105 L235 42 M200 105 L235 84 M200 105 L235 126 M200 105 L235 168" stroke="var(--border)" stroke-width="2" fill="none" />
+
+            <rect x="235" y="12" width="445" height="186" rx="14" fill="var(--background)" stroke="var(--warning)" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="457" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--warning)">中段研制区（方案 + 样机）：按技术风险逐级裁剪</text>
+
+            <rect x="252" y="45" width="412" height="29" rx="6" fill="var(--chart-1)" opacity="0.16" stroke="var(--chart-1)" />
+            <text x="264" y="64" font-size="12" font-weight="700" fill="var(--foreground)">1级 全流程（型号）</text>
+            <text x="398" y="64" font-size="12" fill="var(--muted-foreground)">功能样机 → 初样 → 试/正样 → 性能/状态鉴定</text>
+
+            <rect x="252" y="82" width="412" height="29" rx="6" fill="var(--chart-2)" opacity="0.16" stroke="var(--chart-2)" />
+            <text x="264" y="101" font-size="12" font-weight="700" fill="var(--foreground)">2级 典型（全新/重大）</text>
+            <text x="398" y="101" font-size="12" fill="var(--muted-foreground)">大纲全家桶 → 方案 → 初样+试样 → 工艺/审核</text>
+
+            <rect x="252" y="119" width="412" height="29" rx="6" fill="var(--chart-3)" opacity="0.16" stroke="var(--chart-3)" />
+            <text x="264" y="138" font-size="12" font-weight="700" fill="var(--foreground)">3级 简易（局部改进）</text>
+            <text x="398" y="138" font-size="12" fill="var(--muted-foreground)">立项含策划 → 方案 → 单轮试样（砍初样/首件）</text>
+
+            <rect x="252" y="156" width="412" height="29" rx="6" fill="var(--warning)" opacity="0.14" stroke="var(--warning)" stroke-dasharray="4 3" />
+            <text x="264" y="175" font-size="12" font-weight="700" fill="var(--foreground)">4级 极简（微改/外协）</text>
+            <text x="398" y="175" font-size="12" fill="var(--muted-foreground)">方案与样件均虚框可裁（仅对改动件做验证）</text>
+
+            <path d="M680 42 L715 105 M680 84 L715 105 M680 126 L715 105 M680 168 L715 105" stroke="var(--border)" stroke-width="2" fill="none" />
+
+            <rect x="715" y="20" width="190" height="170" rx="14" fill="var(--content)" stroke="var(--success)" stroke-width="2" />
+            <rect x="715" y="20" width="190" height="32" rx="14" fill="var(--success)" />
+            <rect x="715" y="40" width="190" height="12" fill="var(--success)" />
+            <text x="810" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">出口端：高度刚性</text>
+            <text x="810" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">生产 → 交付 → 结项</text>
+            <text x="730" y="97" font-size="12" fill="var(--muted-foreground)">• 领图采购、装配、专检</text>
+            <text x="730" y="117" font-size="12" fill="var(--muted-foreground)">• 编目码录入 &amp; 质量评审</text>
+            <text x="730" y="137" font-size="12" fill="var(--muted-foreground)">• 发货部署、培训、验收</text>
+            <text x="730" y="157" font-size="12" fill="var(--muted-foreground)">• 齐套检查、结项、转02库</text>
+            <text x="810" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">2/3/4级几乎完全一致</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4 Non-Redundant Key Rules -->
+      <div class="grid-4">
+        <div class="card" style="padding:15px;">
+          <span class="badge soft-badge-primary" style="margin-bottom:6px;">规则 1 · 推进机制</span>
+          <h3 style="margin:0 0 4px;font-size:13px;font-weight:700;">门禁把关 + 双归零闭环</h3>
+          <p class="muted" style="margin:0;font-size:12px;">
+            评审不过就原地返修；重大问题须做<strong style="color:var(--foreground);">① 技术归零</strong>（修好复测）+<strong style="color:var(--foreground);">② 管理归零</strong>（补制度防再犯）。
+          </p>
+        </div>
+
+        <div class="card" style="padding:15px;">
+          <span class="badge soft-badge-primary" style="margin-bottom:6px;">规则 2 · 组合编排</span>
+          <h3 style="margin:0 0 4px;font-size:13px;font-weight:700;">多设备从严 + 专项叠加</h3>
+          <p class="muted" style="margin:0;font-size:12px;">
+            多台设备按<strong style="color:var(--foreground);">难度最高者</strong>定级；涉软件开发、场地施工或推迟验收时，按需叠加专项子流程。
+          </p>
+        </div>
+
+        <div class="card" style="padding:15px;">
+          <span class="badge soft-badge-primary" style="margin-bottom:6px;">规则 3 · 资产主线</span>
+          <h3 style="margin:0 0 4px;font-size:13px;font-weight:700;">文档沿四级库逐级锁死</h3>
+          <p class="muted" style="margin:0;font-size:12px;">
+            所有图样与软件按 <strong style="color:var(--foreground);">04测试 → 01开发 → 02受控（投产）→ 档案室</strong> 单向受控晋升。
+          </p>
+        </div>
+
+        <div class="card" style="padding:15px;">
+          <span class="badge soft-badge-primary" style="margin-bottom:6px;">规则 4 · 治理分层</span>
+          <h3 style="margin:0 0 4px;font-size:13px;font-weight:700;">三层节点 + 19 道门禁</h3>
+          <p class="muted" style="margin:0;font-size:12px;">
+            事业部管一级(10审)、项目组管二级(6审)、工程组管三级(3审)，但合规核对过度依赖线下大会。
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Level Explorer -->
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <h3 style="margin:0;font-size:15px;font-weight:700;">交互速查：点击查看各级别与特殊支线差异</h3>
+          <div id="levelTabs" class="tab-bar">
+            <button data-level="L1" class="level-btn tab-btn tab-inactive">1级 全流程</button>
+            <button data-level="L2" class="level-btn tab-btn tab-active">2级 典型流程</button>
+            <button data-level="L3" class="level-btn tab-btn tab-inactive">3级 简易流程</button>
+            <button data-level="L4" class="level-btn tab-btn tab-inactive">4级 极简流程</button>
+            <button data-level="SP" class="level-btn tab-btn tab-inactive">特殊支线</button>
+          </div>
+        </div>
+        <div id="levelDetail" class="subcard"></div>
+      </div>
+    </section>
+
+    <!-- 03: GJB-COMPLIANT REDESIGN (HIGH-IMPACT VISUALS + COMPACT TABLE) -->
+    <section id="redesign" class="section-stack">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow" style="color:var(--success);">03 · 不破 GJB 底线的流程瘦身</div>
+          <h2 class="section-title">先改流程再上 AI：不动摇军标，先拿回 30%～50% 效率</h2>
+        </div>
+        <span class="badge soft-badge-success">100% 满足 GJB 9001C / 8113 / 3206B 外审</span>
+      </div>
+
+      <div class="callout callout-success" style="padding:14px 16px;">
+        <strong>合规底线定心丸：</strong>我们要改掉的是“手工作坊时代的低效执行方式”，绝非军标要求——<strong>GJB 9001C</strong> 明确允许非设计类裁剪、合并评审与电子化成文信息；<strong>GJB 8113</strong> 本就倡导并行工程（IPT）；<strong>GJB 3206B</strong> 全面认可自动化配置工具链与电子签审。
+      </div>
+
+      <!-- Interactive Before vs After Visuals -->
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h3 style="margin:0;font-size:15px;font-weight:700;">三大核心瘦身场景：改造前 vs 改造后</h3>
+            <div class="muted" style="font-size:12px;">点击切换查看 P0/P1 最核心的三项提速改造</div>
+          </div>
+          <div id="compareTabs" class="tab-bar">
+            <button data-cmp="gates" class="cmp-btn tab-btn tab-active">① 评审门禁合并</button>
+            <button data-cmp="minimal" class="cmp-btn tab-btn tab-inactive">② 极简快车道拆分</button>
+            <button data-cmp="ipt" class="cmp-btn tab-btn tab-inactive">③ 采购/工艺/测试左移</button>
+          </div>
+        </div>
+        <div id="compareStage" class="svg-box"></div>
+      </div>
+
+      <!-- Compact 7-Item Priority Matrix Table -->
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <h3 style="margin:0;font-size:15px;font-weight:700;">7 项流程重塑优先级一览</h3>
+          <div id="prioTabs" class="tab-bar">
+            <button data-prio="ALL" class="prio-btn tab-btn tab-active" style="border-radius:999px;">全部 (7)</button>
+            <button data-prio="P0" class="prio-btn tab-btn tab-inactive" style="border-radius:999px;">P0 立刻做 (2)</button>
+            <button data-prio="P1" class="prio-btn tab-btn tab-inactive" style="border-radius:999px;">P1 同步推 (2)</button>
+            <button data-prio="P2" class="prio-btn tab-btn tab-inactive" style="border-radius:999px;">P2 深化做 (3)</button>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <table class="exec-table">
+            <thead>
+              <tr>
+                <th style="width:96px;">优先级</th>
+                <th style="width:24%;">改造项</th>
+                <th style="width:36%;">核心改法（合军标）</th>
+                <th>直接收益与 AI 协同</th>
+              </tr>
+            </thead>
+            <tbody id="redesignTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: AI BLUEPRINT (ARCHITECTURE -> 4 COMPACT SCENARIOS) -->
+    <section id="ai-blueprint" class="section-stack">
+      <div>
+        <div class="section-eyebrow">04 · AI 转型整体蓝图</div>
+        <h2 class="section-title">四层架构底盘 → 驱动一线 4 大高频场景</h2>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 920 300" style="width:100%;min-width:700px;height:auto;display:block;" role="img" aria-label="组织AI转型四层架构与四大场景对应关系图">
+            <rect x="12" y="10" width="676" height="56" rx="10" fill="var(--primary)" opacity="0.14" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="30" y="33" font-size="13" font-weight="700" fill="var(--primary)">第四层 · AI 协同助手群（直接面向一线员工）</text>
+            <text x="30" y="53" font-size="12" fill="var(--foreground)">项目经理副驾驶（催办/周月计划）  |  门禁预审官（查齐套/核指标）  |  方案与归零助手</text>
+            <line x1="688" y1="38" x2="718" y2="38" stroke="var(--primary)" stroke-width="2" />
+            <rect x="720" y="17" width="188" height="42" rx="8" fill="var(--card)" stroke="var(--primary)" />
+            <text x="814" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">驱动：场景 2 &amp; 3</text>
+            <text x="814" y="51" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">门禁预审 · PM 减负</text>
+
+            <rect x="12" y="80" width="676" height="56" rx="10" fill="var(--chart-2)" opacity="0.14" stroke="var(--chart-2)" stroke-width="1.5" />
+            <text x="30" y="103" font-size="13" font-weight="700" fill="var(--chart-2)">第三层 · 智能流程调度器（自动定级、裁流程）</text>
+            <text x="30" y="123" font-size="12" fill="var(--foreground)">输入设备清单与研发性质（QX/ZD/JG/PZ）→ 按最难设备自动定级，生成裁剪清单与子流程</text>
+            <line x1="688" y1="108" x2="718" y2="108" stroke="var(--chart-2)" stroke-width="2" />
+            <rect x="720" y="87" width="188" height="42" rx="8" fill="var(--card)" stroke="var(--chart-2)" />
+            <text x="814" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">驱动：场景 3</text>
+            <text x="814" y="121" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">立项自动裁剪与路由</text>
+
+            <rect x="12" y="150" width="676" height="56" rx="10" fill="var(--success)" opacity="0.14" stroke="var(--success)" stroke-width="1.5" />
+            <text x="30" y="173" font-size="13" font-weight="700" fill="var(--success)">第二层 · 统一工程数据底座（改一处，全链同步）</text>
+            <text x="30" y="193" font-size="12" fill="var(--foreground)">核心 7 张数据表：需求指标 · 产品分解 · 配置台账 · 计划节点 · 风险/FMECA · 测试项 · 问题归零</text>
+            <line x1="688" y1="178" x2="718" y2="178" stroke="var(--success)" stroke-width="2" />
+            <rect x="720" y="157" width="188" height="42" rx="8" fill="var(--card)" stroke="var(--success)" />
+            <text x="814" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">驱动：场景 1 ★</text>
+            <text x="814" y="191" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">数据生文档（首个速赢）</text>
+
+            <rect x="12" y="220" width="676" height="56" rx="10" fill="var(--warning)" opacity="0.14" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="30" y="243" font-size="13" font-weight="700" fill="var(--warning)">第一层 · 军标规则库与企业记忆库（越用越聪明）</text>
+            <text x="30" y="263" font-size="12" fill="var(--foreground)">GJB 标准条款 · 表4评审检查单 · 历史项目研制总结 · 生产/售后故障雷区库</text>
+            <line x1="688" y1="248" x2="718" y2="248" stroke="var(--warning)" stroke-width="2" />
+            <rect x="720" y="227" width="188" height="42" rx="8" fill="var(--card)" stroke="var(--warning)" />
+            <text x="814" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">驱动：场景 4 &amp; 2</text>
+            <text x="814" y="261" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">雷区提醒 · 评审依据</text>
+          </svg>
+        </div>
+
+        <!-- 4 Compact Outcome Cards -->
+        <div class="grid-4">
+          <div class="subcard" style="border-top:3px solid var(--success);display:flex;flex-direction:column;gap:6px;">
+            <span class="badge soft-badge-success" style="align-self:flex-start;">依托：第二层</span>
+            <div style="font-size:13px;font-weight:800;">场景 1：数据生文档 ★</div>
+            <div class="muted" style="font-size:12px;">7 张表一键生成与同步文档，消灭 60% 重复抄表。<strong style="color:var(--success);">↓ 下节重点展开</strong></div>
+          </div>
+
+          <div class="subcard" style="border-top:3px solid var(--primary);display:flex;flex-direction:column;gap:6px;">
+            <span class="badge soft-badge-primary" style="align-self:flex-start;">依托：第一 + 四层</span>
+            <div style="font-size:13px;font-weight:800;">场景 2：AI 门禁预审官</div>
+            <div class="muted" style="font-size:12px;">上会前按表4自动查齐套性与指标覆盖率，并起草评审预案，专家专注技术把关。</div>
+          </div>
+
+          <div class="subcard" style="border-top:3px solid var(--chart-2);display:flex;flex-direction:column;gap:6px;">
+            <span class="badge soft-badge-primary" style="align-self:flex-start;">依托：第三 + 四层</span>
+            <div style="font-size:13px;font-weight:800;">场景 3：PM 副驾驶</div>
+            <div class="muted" style="font-size:12px;">立项自动判级裁模板；过程自动盯配置库上传与里程碑偏差，卸掉 58% 行政杂活。</div>
+          </div>
+
+          <div class="subcard" style="border-top:3px solid var(--warning);display:flex;flex-direction:column;gap:6px;">
+            <span class="badge soft-badge-warning" style="align-self:flex-start;">依托：第一层</span>
+            <div style="font-size:13px;font-weight:800;">场景 4：历史雷区提醒</div>
+            <div class="muted" style="font-size:12px;">新项目方案期自动召回过往生产与售后同类故障，直接注入 FMECA 与风险清单。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: SPOTLIGHT QUICK-WIN — DATA-DRIVEN DOCUMENT GENERATION -->
+    <section id="data-docs" class="section-stack">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">05 · 首个速赢抓手（本次汇报重点）★</div>
+          <h2 class="section-title">怎么立刻见效？用“7 张数据表”消灭 60% 重复抄表</h2>
+        </div>
+        <span class="badge soft-badge-primary">2~4 周跑通轻量 MVP · 无需千万级 PLM</span>
+      </div>
+
+      <div class="card card-highlight" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="callout callout-primary">
+          <strong>核心打法（绝不让大模型瞎编数据）：</strong>保留公司现有 GJB 红头与签字栏模板，<strong>45% 纯清单由程序 0 幻觉精准灌数</strong>，<strong>30% 阶段综述由 AI 基于数据起草</strong>，把工程师时间还给真正核心的 25% 工程创作。
+        </div>
+
+        <!-- 3-Layer Composition Bar + Hybrid Pipeline SVG -->
+        <div class="svg-wrap">
+          <svg viewBox="0 0 900 66" style="width:100%;min-width:660px;height:auto;display:block;" role="img" aria-label="98份模板三层构成比例条">
+            <rect x="0" y="4" width="405" height="34" rx="8" fill="var(--primary)" />
+            <text x="202" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">45% 纯清单/台账 → 程序 0 幻觉直出</text>
+            <rect x="411" y="4" width="270" height="34" rx="8" fill="var(--success)" />
+            <text x="546" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">30% 阶段综述 → 数据骨架 + AI起草</text>
+            <rect x="687" y="4" width="213" height="34" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="793" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">25% 硬核工程 → 工程师主导</text>
+            <text x="202" y="56" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">对照表 / 明细表 / 装箱单 / 总目录 / WBS / 配置清单</text>
+            <text x="546" y="56" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">立项 / 策划 / 研制总结 / 评审与结项报告</text>
+            <text x="793" y="56" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">CAD图纸 / 原理图 / 代码 / 原始数据</text>
+          </svg>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 880 176" style="width:100%;min-width:660px;height:auto;display:block;" role="img" aria-label="数据生文档混合架构图">
+            <rect x="10" y="40" width="155" height="92" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="87" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">1. 非结构化输入</text>
+            <text x="87" y="87" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">合同 / 需求表 / 纪要</text>
+            <text x="87" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">AI 逆向拆表 + 人核对</text>
+
+            <path d="M165 86 L195 86" stroke="var(--primary)" stroke-width="2" />
+            <polygon points="203,86 192,80 192,92" fill="var(--primary)" />
+
+            <rect x="205" y="20" width="192" height="132" rx="12" fill="var(--primary)" opacity="0.12" stroke="var(--primary)" stroke-width="2" />
+            <text x="301" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="var(--primary)">2. 7 张核心数据表</text>
+            <text x="301" y="65" text-anchor="middle" font-size="12" fill="var(--foreground)">① 需求指标  ② 产品分解★</text>
+            <text x="301" y="85" text-anchor="middle" font-size="12" fill="var(--foreground)">③ 配置台账★  ④ WBS计划</text>
+            <text x="301" y="105" text-anchor="middle" font-size="12" fill="var(--foreground)">⑤ 风险FMECA  ⑥ 测试追溯</text>
+            <text x="301" y="125" text-anchor="middle" font-size="12" fill="var(--foreground)">⑦ 问题归零★</text>
+            <text x="301" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">单源维护 · 改一处全同步</text>
+
+            <path d="M397 60 L435 42 M397 112 L435 130" stroke="var(--primary)" stroke-width="2" fill="none" />
+
+            <rect x="438" y="12" width="235" height="64" rx="10" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="555" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">3A. 确定性模板渲染（0 幻觉）</text>
+            <text x="555" y="53" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">原 Word/Excel 挖空填坑（docxtpl）</text>
+            <text x="555" y="68" text-anchor="middle" font-size="12" fill="var(--foreground)">型号 / 预算 / 图号 / 实测值 100% 精准</text>
+
+            <rect x="438" y="96" width="235" height="64" rx="10" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+            <text x="555" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">3B. AI 综述起草 + 齐套校验</text>
+            <text x="555" y="137" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">撰写研制/结项总结叙述段</text>
+            <text x="555" y="152" text-anchor="middle" font-size="12" fill="var(--foreground)">自动核查需求覆盖率与齐套性</text>
+
+            <path d="M673 44 L708 78 M673 128 L708 96" stroke="var(--success)" stroke-width="2" fill="none" />
+
+            <rect x="710" y="38" width="160" height="96" rx="10" fill="var(--success)" opacity="0.14" stroke="var(--success)" stroke-width="2" />
+            <text x="790" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success)">4. 合规文档包</text>
+            <text x="790" y="88" text-anchor="middle" font-size="12" fill="var(--foreground)">保留公司标准红头</text>
+            <text x="790" y="106" text-anchor="middle" font-size="12" fill="var(--foreground)">与 GJB 签字栏</text>
+            <text x="790" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">一键导出 Word/Excel</text>
+          </svg>
+        </div>
+
+        <!-- Interactive 7-Table Explorer -->
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <h3 style="margin:0;font-size:15px;font-weight:700;">点击任意一张表，看它一键派生哪些规范文档</h3>
+            <span class="muted" style="font-size:12px;">带 <strong style="color:var(--success);">★MVP</strong> 为首批 2~4 周速赢组合</span>
+          </div>
+          <div id="dtTabs" class="tab-bar">
+            <button data-dt="T1" class="dt-btn tab-btn tab-inactive">表1 · 需求指标</button>
+            <button data-dt="T2" class="dt-btn tab-btn tab-active">表2 · 产品分解 ★MVP</button>
+            <button data-dt="T3" class="dt-btn tab-btn tab-inactive">表3 · 配置台账 ★MVP</button>
+            <button data-dt="T4" class="dt-btn tab-btn tab-inactive">表4 · WBS计划</button>
+            <button data-dt="T5" class="dt-btn tab-btn tab-inactive">表5 · 风险FMECA</button>
+            <button data-dt="T6" class="dt-btn tab-btn tab-inactive">表6 · 验证测试</button>
+            <button data-dt="T7" class="dt-btn tab-btn tab-inactive">表7 · 问题归零 ★MVP</button>
+          </div>
+          <div id="dtDetail" class="subcard"></div>
+        </div>
+
+        <!-- Real-world Change + 2~4 Week MVP -->
+        <div class="grid-2">
+          <div class="subcard" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 style="margin:0;font-size:14px;font-weight:700;">真实体感：试样期改 1 项指标 + 加 1 个备件</h3>
+              <span class="badge soft-badge-warning">0 漏改</span>
+            </div>
+            <div style="font-size:12px;border-radius:8px;padding:9px;background-color:color-mix(in srgb, var(--error) 7%, var(--card));">
+              <strong style="color:var(--error);">过去：</strong>人工翻改研制总要求、对照表、明细表、装箱单、总目录等 <strong>9 份文件</strong>，漏改 1 处转库即被打回。
+            </div>
+            <div style="font-size:12px;border-radius:8px;padding:9px;background-color:color-mix(in srgb, var(--success) 7%, var(--card));">
+              <strong style="color:var(--success);">现在：</strong>表1/表2 改两行 → 自动标红受影响测试项 → 一键刷新 9 份最新版 Word/Excel，<strong>单源修改、全链同步</strong>。
+            </div>
+          </div>
+
+          <div class="subcard" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:1.5px solid var(--success);">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 style="margin:0;font-size:14px;font-weight:700;color:var(--success);">2~4 周轻量 MVP 启动包</h3>
+              <span class="badge soft-badge-success">低成本速赢</span>
+            </div>
+            <div class="muted" style="font-size:12px;">
+              用内网多维表/轻量库 + 模板渲染服务，首批只建 <strong style="color:var(--foreground);">表2 + 表3 + 表7</strong>，先直出 8 份最高频表格（对照表、明细表、装箱单、转库清单、总目录、问题对策表）。
+            </div>
+            <div style="border-radius:8px;padding:8px 10px;background-color:color-mix(in srgb, var(--success) 12%, var(--card));font-size:12px;font-weight:700;color:var(--success);">
+              验证标准：1 个在研项目试跑，8 份表格 5 分钟一键导出，手抄耗时降 70%+。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: ROADMAP & LIGHTWEIGHT KICKOFF -->
+    <section id="roadmap" class="section-stack">
+      <div>
+        <div class="section-eyebrow">06 · 落地节奏与轻量起步建议</div>
+        <h2 class="section-title">先校准口径、小步试水，用 1 个月轻量验证跑出信心</h2>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <h3 style="margin:0;font-size:15px;font-weight:700;">6 个月三步走演进路线</h3>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 900 168" style="width:100%;min-width:680px;height:auto;display:block;" role="img" aria-label="三阶段实施路线图">
+            <line x1="150" y1="32" x2="750" y2="32" stroke="var(--border)" stroke-width="3" />
+            <circle cx="150" cy="32" r="15" fill="var(--primary)" />
+            <text x="150" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">1</text>
+            <rect x="20" y="60" width="260" height="96" rx="10" fill="var(--content)" stroke="var(--primary)" />
+            <text x="36" y="83" font-size="13" font-weight="700" fill="var(--primary)">第 1 个月 · 3表MVP + 口径勘误</text>
+            <text x="36" y="105" font-size="12" fill="var(--foreground)">• 跑通表2/3/7一键导出8份高频文档</text>
+            <text x="36" y="125" font-size="12" fill="var(--foreground)">• 修正6处口径冲突 + 极简分流试水</text>
+            <text x="36" y="145" font-size="12" fill="var(--muted-foreground)">产出：1个在研项目立竿见影减负</text>
+
+            <circle cx="450" cy="32" r="15" fill="var(--success)" />
+            <text x="450" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">2</text>
+            <rect x="320" y="60" width="260" height="96" rx="10" fill="var(--content)" stroke="var(--success)" />
+            <text x="336" y="83" font-size="13" font-weight="700" fill="var(--success)">第 2~3 个月 · 补齐7表 + AI 预审</text>
+            <text x="336" y="105" font-size="12" fill="var(--foreground)">• 补齐需求/测试/计划/风险4张表</text>
+            <text x="336" y="125" font-size="12" fill="var(--foreground)">• 上线合同AI拆表与门禁预审官</text>
+            <text x="336" y="145" font-size="12" fill="var(--muted-foreground)">产出：2~3个试点项目量化提效</text>
+
+            <circle cx="750" cy="32" r="15" fill="var(--warning)" />
+            <text x="750" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">3</text>
+            <rect x="620" y="60" width="260" height="96" rx="10" fill="var(--content)" stroke="var(--warning)" />
+            <text x="636" y="83" font-size="13" font-weight="700" fill="var(--warning)">第 4~6 个月 · 系统集成与推广</text>
+            <text x="636" y="105" font-size="12" fill="var(--foreground)">• 对接 04/01/02 配置库与电子签审</text>
+            <text x="636" y="125" font-size="12" fill="var(--foreground)">• 售后/生产问题自动反哺 FMECA</text>
+            <text x="636" y="145" font-size="12" fill="var(--muted-foreground)">产出：全事业部推广 + 知识飞轮</text>
+          </svg>
+        </div>
+
+        <!-- Low-Pressure Kickoff Suggestions -->
+        <div class="grid-3">
+          <div class="subcard" style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="num-pill" style="background-color:var(--success);">1</span>
+              <div style="font-size:13px;font-weight:700;">挑 1 个项目先跑通 MVP</div>
+            </div>
+            <div class="muted" style="font-size:12px;">不花大钱、不动大盘，2~4 周用真实减负效果说话，有效再扩面。</div>
+          </div>
+          <div class="subcard" style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="num-pill" style="background-color:var(--primary);">2</span>
+              <div style="font-size:13px;font-weight:700;">同步对齐手册口径与瘦身</div>
+            </div>
+            <div class="muted" style="font-size:12px;">业务与质量借试点拉齐 6 处口径，局部验证极简分流与线上预审。</div>
+          </div>
+          <div class="subcard" style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="num-pill" style="background-color:var(--warning);">3</span>
+              <div style="font-size:13px;font-weight:700;">4 部门各出 1 名骨干共创</div>
+            </div>
+            <div class="muted" style="font-size:12px;">事业部、质量、计划、IT 轻量组队，严守内网/涉密边界，1个月后复盘。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsed Backup Q&A: 6 Manual Discrepancies -->
+      <details class="card">
+        <summary style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <span class="badge soft-badge-warning">备查清单</span>
+            <h3 style="margin:0;font-size:14px;font-weight:700;">AI 上线前需对齐的 6 处手册口径冲突（答疑时可展开）</h3>
+          </div>
+          <span class="when-closed" style="font-size:12px;font-weight:700;color:var(--primary);white-space:nowrap;">展开 ▾</span>
+          <span class="when-open" style="font-size:12px;font-weight:700;color:var(--primary);white-space:nowrap;">收起 ▴</span>
+        </summary>
+        <div class="grid-2" style="gap:10px;font-size:12px;margin-top:12px;">
+          <div class="subcard" style="padding:10px;"><strong>1. 第8章图文错位：</strong>图4标为“典型流程”，实际画的是 1 级全流程（含军代室性能/状态鉴定），缺生产/交付/结项。</div>
+          <div class="subcard" style="padding:10px;"><strong>2. 论证主办打架：</strong>图2将销售立项/投标评审标给“项目部”，第6章正文明确由“市场部”主办。</div>
+          <div class="subcard" style="padding:10px;"><strong>3. 产品质量评审矛盾：</strong>表3标仅典型、图5放交付阶段、9.2.4.8放生产阶段，附录A标全级别必选。</div>
+          <div class="subcard" style="padding:10px;"><strong>4. 简易流程领图库位矛盾：</strong>9.2.3.11 要求转 02 受控库，9.2.4.1 却写生产从“开发库”提电子资料。</div>
+          <div class="subcard" style="padding:10px;"><strong>5. 附录A裁剪漂移：</strong>极简流程仍把“可靠性/维修性预计”“初样评审报告”标为必选。</div>
+          <div class="subcard" style="padding:10px;"><strong>6. 纸质与光盘物理断点：</strong>过程文件强制打印手签与拷盘，需明确电子签审与终档出纸质边界。</div>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>训练装备类项目管理流程诊断与 AI 转型汇报（精简版）</span>
+    <span>100% 离线可用 · 支持本地投屏与 PDF 导出</span>
+  </footer>
+
+  <script>
+    if (window.__isStandalone) {
+      var tBtn = document.getElementById('themeToggleBtn');
+      if (tBtn) {
+        tBtn.style.display = 'inline-block';
+        tBtn.addEventListener('click', function () {
+          window.__applyStandaloneTheme(window.__standaloneMode === 'dark' ? 'light' : 'dark');
+        });
+      }
+    }
+
+    // 1. Level Explorer
+    var levelData = {
+      L1: {
+        title: "1级 · 全流程项目（军方型号鉴定态）",
+        badge: "最严格 · 90+ 份文档",
+        target: "A类装备类型号项目（拟参与装备状态鉴定）",
+        stages: ["论证立项", "方案+功能样机", "初样", "试/正样", "性能鉴定试验", "状态鉴定"],
+        note: "4轮实物迭代 + 军代室/第三方试验机构/装备部外部监管；AI 重点辅助全链指标追溯与鉴定材料齐套。"
+      },
+      L2: {
+        title: "2级 · 典型流程项目（重点产品研产交）",
+        badge: "85 份必选模板",
+        target: "B/C类重点产品（全新开发 QX、重大改进 ZD）",
+        stages: ["立项", "方案设计", "初样/试样", "批量生产", "现场交付", "结项归档"],
+        note: "质保/标化/六性/FMECA 全家桶必选，前期串行 7~9 场评审会，是流程瘦身与 AI 赋能的主战场。"
+      },
+      L3: {
+        title: "3级 · 简易流程项目（局部改进裁剪版）",
+        badge: "61 份必选 + 25 可选",
+        target: "B/C类一般产品（局部改进 JG）",
+        stages: ["立项(含策划)", "方案设计", "单轮试样", "生产调试", "交付验收", "结项归档"],
+        note: "立项与策划合并、砍掉初样只保留单试样；但生产、交付与结项几乎与典型流程一致。"
+      },
+      L4: {
+        title: "4级 · 极简流程项目（现状过重，急需拆分）",
+        badge: "现状 36 必选 → 目标 6~10 份",
+        target: "配置变动 PZ（换铭牌/丝印）、全外协、纯生产或直采销售",
+        stages: ["立项", "[方案·可裁]", "[样件·可裁]", "生产/采购", "交付验收", "结项归档"],
+        note: "方案与样件虽可裁，但后半段照搬简易流程仍压 36 份文档；拆分为 4A 微改 / 4B 采购轨是 P0 最快红利。"
+      },
+      SP: {
+        title: "四类特殊支线与专项子流程",
+        badge: "按需动态叠加",
+        target: "售前商业论证、内部预研、土建施工改造及售后运维",
+        stages: ["论证(3道商业关)", "预研(无合同立项)", "工程施工(7节点)", "使用维护(持续循环)"],
+        note: "论证把关商业风险；预研免走合同；C类场地改造叠加7个施工节点；第11章售后问题亟需回流前端 FMECA。"
+      }
+    };
+
+    function renderLevel(key) {
+      var d = levelData[key];
+      var pills = d.stages.map(function (s, idx) {
+        var opt = s.indexOf('[') === 0;
+        var st = opt ? 'border:1px dashed var(--warning);color:var(--warning);background:var(--card);' : 'border:1px solid var(--border);color:var(--foreground);background:var(--card);';
+        return '<span style="padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;' + st + '">' + s + '</span>' +
+          (idx < d.stages.length - 1 ? '<span class="muted" style="font-size:12px;">→</span>' : '');
+      }).join(' ');
+      document.getElementById('levelDetail').innerHTML =
+        '<div style="display:flex;flex-direction:column;gap:8px;">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<strong style="font-size:14px;">' + d.title + '</strong>' +
+            '<span class="badge soft-badge-primary">' + d.badge + '</span>' +
+          '</div>' +
+          '<div class="muted" style="font-size:12px;"><strong style="color:var(--foreground);">适用：</strong>' + d.target + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' + pills + '</div>' +
+          '<div class="muted" style="font-size:12px;"><strong style="color:var(--primary);">核心要点：</strong>' + d.note + '</div>' +
+        '</div>';
+    }
+    document.querySelectorAll('.level-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.level-btn').forEach(function (b) { b.classList.remove('tab-active'); b.classList.add('tab-inactive'); });
+        btn.classList.remove('tab-inactive'); btn.classList.add('tab-active');
+        renderLevel(btn.dataset.level);
+      });
+    });
+    renderLevel('L2');
+
+    // 2. Before vs After SVGs
+    var compareSVGs = {
+      gates:
+        '<svg viewBox="0 0 880 215" style="width:100%;min-width:660px;height:auto;display:block;" role="img" aria-label="评审门禁改造前后对比">' +
+          '<text x="14" y="24" font-size="13" font-weight="700" fill="var(--error)">改造前：前期 5 道独立线下大会串行卡点（约专家、打纸质、内容高度重叠）</text>' +
+          '<rect x="14" y="36" width="136" height="40" rx="8" fill="var(--card)" stroke="var(--error)" /><text x="82" y="61" text-anchor="middle" font-size="12" fill="var(--foreground)">① 立项评审会</text><text x="160" y="61" font-size="14" fill="var(--muted-foreground)">→</text>' +
+          '<rect x="178" y="36" width="136" height="40" rx="8" fill="var(--card)" stroke="var(--error)" /><text x="246" y="61" text-anchor="middle" font-size="12" fill="var(--foreground)">② 策划评审会</text><text x="324" y="61" font-size="14" fill="var(--muted-foreground)">→</text>' +
+          '<rect x="342" y="36" width="136" height="40" rx="8" fill="var(--card)" stroke="var(--error)" /><text x="410" y="61" text-anchor="middle" font-size="12" fill="var(--foreground)">③ 输入评审会</text><text x="488" y="61" font-size="14" fill="var(--muted-foreground)">→</text>' +
+          '<rect x="506" y="36" width="150" height="40" rx="8" fill="var(--card)" stroke="var(--error)" /><text x="581" y="61" text-anchor="middle" font-size="12" fill="var(--foreground)">④ 方案/功能样机会</text><text x="666" y="61" font-size="14" fill="var(--muted-foreground)">→</text>' +
+          '<rect x="684" y="36" width="150" height="40" rx="8" fill="var(--card)" stroke="var(--error)" /><text x="759" y="61" text-anchor="middle" font-size="12" fill="var(--foreground)">⑤ 转阶段评审会</text>' +
+          '<line x1="14" y1="98" x2="866" y2="98" stroke="var(--border)" stroke-dasharray="5 4" />' +
+          '<text x="14" y="124" font-size="13" font-weight="700" fill="var(--success)">改造后：压缩为 2 个联合门禁 + AI 预审异步会签（合 GJB 9001C 8.3.4，前期省时 25%~40%）</text>' +
+          '<rect x="14" y="140" width="240" height="56" rx="10" fill="var(--success)" opacity="0.14" stroke="var(--success)" stroke-width="1.5" />' +
+          '<text x="134" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">联合门禁 A：立项与输入</text>' +
+          '<text x="134" y="183" text-anchor="middle" font-size="12" fill="var(--success)">AI 先核完整性 → 线上异步会签</text>' +
+          '<text x="274" y="173" font-size="16" font-weight="700" fill="var(--success)">→</text>' +
+          '<rect x="302" y="140" width="275" height="56" rx="10" fill="var(--primary)" opacity="0.14" stroke="var(--primary)" stroke-width="1.5" />' +
+          '<text x="439" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">联合门禁 B：方案与转阶段</text>' +
+          '<text x="439" y="183" text-anchor="middle" font-size="12" fill="var(--primary)">专家会聚焦硬核技术决策把关</text>' +
+          '<text x="597" y="173" font-size="16" font-weight="700" fill="var(--success)">→</text>' +
+          '<rect x="625" y="140" width="240" height="56" rx="10" fill="var(--card)" stroke="var(--border)" />' +
+          '<text x="745" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">快速进入初/试样研制</text>' +
+          '<text x="745" y="183" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">无效等会时间直降 40%~50%</text>' +
+        '</svg>',
+      minimal:
+        '<svg viewBox="0 0 880 230" style="width:100%;min-width:660px;height:auto;display:block;" role="img" aria-label="极简流程改造前后对比">' +
+          '<text x="14" y="24" font-size="13" font-weight="700" fill="var(--error)">改造前：换铭牌/全外协/直采贸易全部套用研发重流程（36份必选模板，含可靠性预计与结项大会）</text>' +
+          '<rect x="14" y="36" width="848" height="40" rx="8" fill="var(--error)" opacity="0.1" stroke="var(--error)" />' +
+          '<text x="438" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">任务指令单 → 研发立项评审 → 建配置树 → [可裁研制] → 生产/质评 → 交付 → 齐套检查 → 多部门结项会 → 光盘归档</text>' +
+          '<line x1="14" y1="96" x2="866" y2="96" stroke="var(--border)" stroke-dasharray="5 4" />' +
+          '<text x="14" y="120" font-size="13" font-weight="700" fill="var(--success)">改造后：按 GJB 9001C 第 4.3 条一分为二，文档压至 6~10 份，短周期提速 50%+</text>' +
+          '<rect x="14" y="134" width="160" height="36" rx="8" fill="var(--primary)" opacity="0.16" stroke="var(--primary)" /><text x="94" y="157" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">4A 配置微改轨 (PZ)</text><text x="182" y="157" font-size="14" fill="var(--primary)">→</text>' +
+          '<rect x="202" y="134" width="660" height="36" rx="8" fill="var(--card)" stroke="var(--primary)" /><text x="532" y="157" text-anchor="middle" font-size="12" fill="var(--foreground)">工程变更单(ECN)审批 → 仅对改动件出图/差异检验 → 受控库版本递增 → 发货验收（无研发大会）</text>' +
+          '<rect x="14" y="182" width="160" height="36" rx="8" fill="var(--success)" opacity="0.16" stroke="var(--success)" /><text x="94" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">4B 外协/直采轨</text><text x="182" y="205" font-size="14" fill="var(--success)">→</text>' +
+          '<rect x="202" y="182" width="660" height="36" rx="8" fill="var(--card)" stroke="var(--success)" /><text x="532" y="205" text-anchor="middle" font-size="12" fill="var(--foreground)">脱离研发流程 → 采购协议 → 入厂专检放行 → 集成发货验收 → 财务收款闭环（不进研发配置库）</text>' +
+        '</svg>',
+      ipt:
+        '<svg viewBox="0 0 880 230" style="width:100%;min-width:660px;height:auto;display:block;" role="img" aria-label="并行工程左移改造前后对比">' +
+          '<text x="14" y="24" font-size="13" font-weight="700" fill="var(--error)">改造前：“抛过墙”串行接力（采购等生产、工艺等出图、测试靠提前1~2周口头打招呼）</text>' +
+          '<rect x="14" y="36" width="190" height="34" rx="6" fill="var(--card)" stroke="var(--border)" /><text x="109" y="58" text-anchor="middle" font-size="12" fill="var(--foreground)">方案 &amp; 详细设计</text>' +
+          '<rect x="214" y="36" width="190" height="34" rx="6" fill="var(--error)" opacity="0.14" stroke="var(--error)" /><text x="309" y="58" text-anchor="middle" font-size="12" fill="var(--error)">出图后才编工艺(易返工)</text>' +
+          '<rect x="414" y="36" width="210" height="34" rx="6" fill="var(--error)" opacity="0.14" stroke="var(--error)" /><text x="519" y="58" text-anchor="middle" font-size="12" fill="var(--error)">生产阶段才买长交期件(卡期)</text>' +
+          '<rect x="634" y="36" width="228" height="34" rx="6" fill="var(--error)" opacity="0.14" stroke="var(--error)" /><text x="748" y="58" text-anchor="middle" font-size="12" fill="var(--error)">临交货才约质量部排队专检</text>' +
+          '<line x1="14" y1="90" x2="866" y2="90" stroke="var(--border)" stroke-dasharray="5 4" />' +
+          '<text x="14" y="114" font-size="13" font-weight="700" fill="var(--success)">改造后：回归 GJB 8113 并行工程（IPT），采购、工艺、测试全面左移</text>' +
+          '<rect x="14" y="128" width="260" height="26" rx="5" fill="var(--primary)" opacity="0.18" stroke="var(--primary)" /><text x="144" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">主线：方案冻结 → 详细设计</text>' +
+          '<rect x="188" y="160" width="280" height="26" rx="5" fill="var(--success)" opacity="0.18" stroke="var(--success)" /><text x="328" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">左移①：方案评审即触发长交期提前备料</text>' +
+          '<rect x="188" y="192" width="320" height="26" rx="5" fill="var(--chart-2)" opacity="0.18" stroke="var(--chart-2)" /><text x="348" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">左移②：工艺同步审查 + 测试大纲并行生成</text>' +
+          '<rect x="524" y="128" width="338" height="90" rx="8" fill="var(--card)" stroke="var(--success)" />' +
+          '<text x="693" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">设计完 ≈ 备料齐 + 工艺通 + 测试就绪</text>' +
+          '<text x="693" y="186" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">消除后期排队救火与大规模返工</text>' +
+        '</svg>'
+    };
+    function renderCompare(key) { document.getElementById('compareStage').innerHTML = compareSVGs[key]; }
+    document.querySelectorAll('.cmp-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.cmp-btn').forEach(function (b) { b.classList.remove('tab-active'); b.classList.add('tab-inactive'); });
+        btn.classList.remove('tab-inactive'); btn.classList.add('tab-active');
+        renderCompare(btn.dataset.cmp);
+      });
+    });
+    renderCompare('gates');
+
+    // 3. Compact 7-Row Redesign Table
+    var redesignItems = [
+      { prio: "P0", label: "P0 立刻做", cls: "soft-badge-error", title: "1. 拆分 4 级极简流程", action: "按 GJB 9001C 4.3 拆为 4A（微改 ECN）与 4B（纯采购交付，脱离研发库）", roi: "文档降 75%，短周期提速 50%+" },
+      { prio: "P0", label: "P0 立刻做", cls: "soft-badge-error", title: "2. 合并前期门禁 + 异步会签", action: "前期 5 道会合为 2 个联合门禁；合规核验改走“AI预审 + 线上会签”", roi: "无效等会降 40%~50%，前期省时 30%" },
+      { prio: "P1", label: "P1 同步推", cls: "soft-badge-warning", title: "3. 采购/工艺/测试全面左移", action: "回归 GJB 8113 并行工程：方案期触发长交期备料、工艺与测试并行", roi: "消除后期排队救火与图样大规模返工" },
+      { prio: "P1", label: "P1 同步推", cls: "soft-badge-warning", title: "4. 补 ECN 闭环 + 过程去纸质", action: "补齐分级变更单与推迟验收尾项台账；除军方终档外全流程电子签审", roi: "消灭图物不符，扫清 AI 数据化断点" },
+      { prio: "P2", label: "P2 深化做", cls: "soft-badge-primary", title: "5. 软硬解耦与自动化管库", action: "软件小步迭代，用 Git + CI/CD 自动映射 04/01/02 三级库位", roi: "杜绝手工打包错配，需求到代码全追溯" },
+      { prio: "P2", label: "P2 深化做", cls: "soft-badge-primary", title: "6. 拆解 PM 58% 单点过载", action: "分治技术总师、行政 PM 与配置保障；里程碑嵌入财务成本预警", roi: "解放技术带头人，实现过程成本风控" },
+      { prio: "P2", label: "P2 深化做", cls: "soft-badge-primary", title: "7. 售后/生产故障反哺 FMECA", action: "方案期增设“历史同类故障检索复核”，由 AI 自动推送归零教训", roi: "沉淀组织级经验飞轮，新项目少踩老坑" }
+    ];
+    function renderRedesign(filter) {
+      var list = filter === 'ALL' ? redesignItems : redesignItems.filter(function (i) { return i.prio === filter; });
+      document.getElementById('redesignTableBody').innerHTML = list.map(function (i) {
+        return '<tr>' +
+          '<td><span class="badge ' + i.cls + '">' + i.label + '</span></td>' +
+          '<td><strong>' + i.title + '</strong></td>' +
+          '<td class="muted">' + i.action + '</td>' +
+          '<td style="font-weight:600;color:var(--foreground);">' + i.roi + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+    document.querySelectorAll('.prio-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.prio-btn').forEach(function (b) { b.classList.remove('tab-active'); b.classList.add('tab-inactive'); });
+        btn.classList.remove('tab-inactive'); btn.classList.add('tab-active');
+        renderRedesign(btn.dataset.prio);
+      });
+    });
+    renderRedesign('ALL');
+
+    // 4. Concise 7-Table Explorer
+    var dtData = {
+      T1: {
+        name: "表 1：项目主档与需求指标表", mvp: false, tag: "第2阶段 · 需求源头",
+        fields: "项目工号/分级/预算 + 拆解后的原子级战术技术指标、验收标准与责任设备",
+        owner: "市场部录合同 → AI 预拆指标 → 系统总师立项核定一次",
+        docs: ["任务指令单(L1)", "研制总要求(L2)", "设计输入评审(F14)", "系统/整机规范(F30/F31)", "立项报告概述(L5)"]
+      },
+      T2: {
+        name: "表 2：产品分解与设备状态表（抄表重灾区）", mvp: true, tag: "首批 MVP · 1表出8文档",
+        fields: "系统→分系统→整件→备附件树；型号、数量、研发性质(QX/ZD/JG/PZ)、图号、编目码",
+        owner: "立项搭整件骨架 → 设计补图号 → 生产与市场补编目码",
+        docs: ["销售产品对照表(L4)", "交付设备对照表", "系统明细表(S6)", "整机明细表(S2)", "软件明细表(S5)", "器件选型表(F29)", "装箱清单(S24)", "编目码资料包"]
+      },
+      T3: {
+        name: "表 3：配置项与技术文件台账", mvp: true, tag: "首批 MVP · 齐套自动查",
+        fields: "文件简号/图号、关联设备、版本、审批态、所在库位（04/01/02/归档）、是否转库",
+        owner: "立项按分级自动生成必选清单；签审与传库后自动回写状态",
+        docs: ["技术状态项清单(L7)", "转02库清单(S27)", "转库评审附件(S28)", "设计文件总目录(S1)", "技术状态记实(S23)", "软件版本汇总(F28.2)", "归档单"]
+      },
+      T4: {
+        name: "表 4：工作分解与计划进度表（WBS）", mvp: false, tag: "第2阶段 · 自动生图",
+        fields: "任务节点、一/二/三级属性、是否▲门禁、责任人、起止日期、前置依赖、完成率",
+        owner: "系统套用分级模板生成草案，PM 微调日期；文件签审自动回写进度",
+        docs: ["工作分解结构(L6)", "项目计划网络图(F8)", "任务指令单跟踪表(L11)", "月计划(F22)", "周计划(F23)", "生产准备计划"]
+      },
+      T5: {
+        name: "表 5：风险、特性与 FMECA 台账", mvp: false, tag: "第2阶段 · 增量维护",
+        fields: "风险类别、关键特性、潜在故障模式、严酷度、应对措施、当前消解状态",
+        owner: "方案期 AI 从历史故障库预填初稿 → 工程师确认 → 转阶段仅增量更新",
+        docs: ["特性分析报告(F9)", "FMECA 报告(F10)", "风险管理计划附表(F7)", "风险分析与处置(F11/F15)", "转阶段风险报告(F35.1)"]
+      },
+      T6: {
+        name: "表 6：验证、测试与检验追溯表", mvp: false, tag: "第2阶段 · 覆盖率核验",
+        fields: "测试项ID、强绑定表1需求ID、验证方式、判定标准、实测数值、单项结论",
+        owner: "方案期生成框架 → 内测组与质量部执行测试时在线回填实测值",
+        docs: ["试验总案(F12)", "系统/整机测试大纲(F32/S14)", "软件测试说明(S16)", "电气自测(F27.2)", "整机检验报告(S15)", "首件鉴定(S13)", "用户验收报告"]
+      },
+      T7: {
+        name: "表 7：评审结论与问题归零表", mvp: true, tag: "首批 MVP · 归零+沉淀",
+        fields: "来源阶段、关联设备、现象、双归零分析（技术根因+管理漏洞）、措施、验证证据",
+        owner: "评审记录员、生产现场、质量专检与售后人员统一记入这一张表",
+        docs: ["各类评审报告与对策表(L5.6/F35.2/S21/JX2)", "生产问题统计表(S25)", "用户验收整改报告", "产品质量分析报告"]
+      }
+    };
+
+    function renderDataTable(key) {
+      var d = dtData[key];
+      var badgeCls = d.mvp ? 'soft-badge-success' : 'soft-badge-primary';
+      var pills = d.docs.map(function (doc) {
+        return '<span style="padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--border);color:var(--foreground);">' + doc + '</span>';
+      }).join('');
+      document.getElementById('dtDetail').innerHTML =
+        '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<strong style="font-size:14px;">' + d.name + '</strong>' +
+            '<span class="badge ' + badgeCls + '">' + d.tag + '</span>' +
+          '</div>' +
+          '<div class="grid-2" style="gap:10px;font-size:12px;">' +
+            '<div style="background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:10px;"><strong style="color:var(--primary);">管什么：</strong><span class="muted">' + d.fields + '</span></div>' +
+            '<div style="background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:10px;"><strong>谁来填：</strong><span class="muted">' + d.owner + '</span></div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+            '<span style="font-size:12px;font-weight:700;color:var(--success);">一键派生(' + d.docs.length + '份)：</span>' + pills +
+          '</div>' +
+        '</div>';
+    }
+    document.querySelectorAll('.dt-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.dt-btn').forEach(function (b) { b.classList.remove('tab-active'); b.classList.add('tab-inactive'); });
+        btn.classList.remove('tab-inactive'); btn.classList.add('tab-active');
+        renderDataTable(btn.dataset.dt);
+      });
+    });
+    renderDataTable('T2');
+  </script>
+</body>
+</html>
