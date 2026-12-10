@@ -4,7 +4,7 @@
 .hfp-screen{position:relative;isolation:isolate;display:grid;grid-template-rows:clamp(29px,3.5cqw,39px) minmax(0,1fr) clamp(52px,6.7cqw,74px);width:100%;aspect-ratio:16/9;margin:0;overflow:hidden;border:1px solid #37363d;border-radius:12px;background:#232228;color:#fff;box-shadow:0 7px 24px #27223212}
 .hfp-screen-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 clamp(13px,2.25cqw,25px);background:#242329;color:#f8f6fc;min-width:0;font-size:clamp(10px,1.1cqw,12px);line-height:1.25}
 .hfp-titleline,.hfp-screen-meta{display:flex;align-items:center;min-width:0;gap:8px}
-.hfp-titleline>span{font-weight:690}.hfp-titleline>strong{font-size:inherit;font-weight:450;color:#e6e4ec;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.hfp-titleline>span{font-weight:730;letter-spacing:.06em}.hfp-titleline>strong{font-size:inherit;font-weight:450;color:#e6e4ec;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .hfp-film-mark{display:block;width:10px;height:10px;flex:none;border:2px solid #ae89ff;border-radius:2px;box-shadow:2px -2px 0 -1px #252329,2px -2px 0 0 #72e9ac;transform:scale(.94)}
 .hfp-separator,.hfp-screen-meta>i{height:10px;width:1px;flex:none;background:#67616d}
 .hfp-screen-meta{flex:none;gap:10px;color:#c8c5d0;font-variant-numeric:tabular-nums;letter-spacing:.045em;font-size:clamp(9px,1cqw,11px);font-weight:510}

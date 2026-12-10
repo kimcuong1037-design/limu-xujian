@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build script for 序间 (LIMU Xujian) offline experience bundle.
+"""Build script for LIMU offline experience bundle.
 
 Stitches modular stylesheets (src/css/) and scripts (src/js/) into the
 HTML shell template (src/template.html) to produce the single-file offline
@@ -9,7 +9,7 @@ Usage:
     python3 build.py                 # Build 00-开始体验.html from src/
     python3 build.py --check         # Verify 00-开始体验.html is up-to-date
     python3 build.py --dev           # Also generate dist/dev.html referencing src/
-    python3 build.py --zip           # Build and package dist/序间-体验包-v2.zip
+    python3 build.py --zip           # Build and package dist/LIMU-体验包-v2.zip
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ JS_DIR = SRC_DIR / "js"
 TEMPLATE_FILE = SRC_DIR / "template.html"
 OUTPUT_HTML = ROOT / "00-开始体验.html"
 DOCS_DIR = ROOT / "设计说明"
-DEFAULT_ZIP = ROOT / "dist" / "序间-体验包-v2.zip"
+DEFAULT_ZIP = ROOT / "dist" / "LIMU-体验包-v2.zip"
 DEV_HTML = ROOT / "dist" / "dev.html"
 
 STYLE_PLACEHOLDER = "<!-- INLINE_STYLES -->"
@@ -163,7 +163,7 @@ def _sha256(data: bytes) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Build 序间 (LIMU Xujian) single-file offline bundle from src/."
+        description="Build LIMU single-file offline bundle from src/."
     )
     parser.add_argument(
         "--check",

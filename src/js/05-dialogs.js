@@ -1,4 +1,4 @@
-/* 序间 · 操作弹窗。主壳负责导航及 dialog 焦点管理。 */
+/* LIMU · 操作弹窗。主壳负责导航及 dialog 焦点管理。 */
 (function () {
   'use strict';
   const {esc:e,icon} = window.LimuUI;
@@ -152,7 +152,7 @@
   }
   function guide(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return tourHelp(ctx);
-    const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','单入口 @Agent · 三道可见边界','本示例空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
+    const el=ctx.openModal('使用说明',box('LIMU · Agentic 企业协同空间','单入口 @Agent · 三道可见边界','本示例空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
       '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，它会静默旁听多轮讨论，闲聊保持安静，捕捉到隐含约定才私下弹出「🔒 仅你可见」询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
       '<div class="step-line"><i>2</i><div><b>「我的工作台」脱敏草稿由你拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对 @Agent 划掉敏感话后拟好的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
       '<div class="step-line"><i>3</i><div><b>单人演示模拟 vs. 切换 6 位同事</b><p>左下角默认开启「演示模拟同事」，由本地脚本替你扮演其余 5 位人类同事来配合走通闭环；关闭后可手动切换 6 位同事身份，逐一验证可见边界隔离。</p></div></div>'+

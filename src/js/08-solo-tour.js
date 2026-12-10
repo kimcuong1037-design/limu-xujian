@@ -2,7 +2,7 @@
    Every scoped action has a durable id, including those performed by an NPC. */
 (function(w){
 'use strict';
-const STORE='xujian.practice.handoff.solo.v1', MODEL='practice-handoff-solo-v1', C='delivery', ME='shen', TITLE='客户验收资料交接';
+const STORE='limu.practice.handoff.solo.v1', MODEL='practice-handoff-solo-v1', C='delivery', ME='shen', TITLE='客户验收资料交接';
 const requestText='顾宁需要在共享资料夹里补写本次交付的范围说明，麻烦为她开通编辑权限。';
 const customerName='客户项目联系人', replyText='顾宁的编辑权限已经开通，请她重新打开资料夹试一下。';
 const people={shen:['沈悦','你 · 客户对接人'],gu:['顾宁','资料负责人'],lin:['林可','验收人'],customer:[customerName,'模拟客户'],agent:['事项 Agent','频道回执']};

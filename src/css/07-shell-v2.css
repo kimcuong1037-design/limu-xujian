@@ -5,10 +5,9 @@
 .brand{height:80px;padding-inline:9px;gap:10px}
 .brand img{width:33px;height:33px;border-radius:7px;box-shadow:none}
 .brand:hover{background:transparent}
-.brand .brand-lockup{gap:5px}
-.brand .brand-lockup>strong{font-size:23px;letter-spacing:.055em;font-weight:760;color:var(--ui-ink)}
+.brand .brand-lockup{gap:4px}
+.brand .brand-lockup>strong{font-size:21px;letter-spacing:.07em;font-weight:780;color:var(--ui-ink)}
 .brand .brand-lockup>small{color:var(--ui-muted);font-size:10px;letter-spacing:.02em}
-.brand .brand-lockup>small b{color:var(--ui-ink);font-size:10px;letter-spacing:.14em}
 .workspace-selector{margin:2px 0 29px;box-shadow:none;background:#fff;border-color:var(--ui-rule);border-radius:6px;padding:9px}
 .workspace-selector .team-icon{width:29px;height:29px;color:var(--ui-purple);background:var(--ui-purple-light);border-radius:5px}
 .workspace-selector b{font-size:13px}.workspace-selector small{color:#686864}
@@ -101,7 +100,7 @@
 @media(max-width:650px){.chat-panel .composer.cx{padding:9px 10px 8px;margin-block:9px 11px}.cx-heading{gap:6px}.chat-panel .composer.cx textarea{min-height:35px}}
 
 
-/* === 序间 v2 Router-Worker, Dual-Speed, Redaction, NPC Toggle & FTUE Funnel === */
+/* === LIMU v2 Router-Worker, Dual-Speed, Redaction, NPC Toggle & FTUE Funnel === */
 .scope-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap}
 .scope-private{background:#e7fbf0;color:#116b43;border:1px solid #bcefd4}
 .scope-item{background:#f3effd;color:#5a32a3;border:1px solid #dfd3fa}

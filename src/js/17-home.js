@@ -20,7 +20,7 @@
  function mount(main){
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
-    <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
+    <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMSU1VIj4KIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiM3OTQ5ZjUiLz4KIDxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im03LjMgMTMuNyAxMi43LTcgMTIuNyA3TDIwIDIwLjh6Ii8+PHBhdGggZD0ibTcuMyAxOS45IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAyN3oiLz48cGF0aCBkPSJtNy4zIDI2IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAzMy4xeiIvPjwvZz4KPC9zdmc+Cg==" width="32" height="32" alt=""><b>LIMU</b><span>Agentic 企业协同空间</span></div>
     <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><div class="hm-nav-actions"><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍</button><button type="button" class="hm-top-primary" data-page="space">登入工作台 ${arrow(false)}</button></div></nav>
    </div></header>
    <div class="hm-wrap">
@@ -50,7 +50,7 @@
     <section class="hm-roles" id="hm-roles" aria-labelledby="hm-roles-title">
      <div class="hm-role-intro"><div><div class="hm-label"><span></span>边界清晰 · 绝不串话</div>
       <h2 id="hm-roles-title" tabindex="-1">只有一个 @Agent，但在不同场合只看该看的话</h2>
-      <p><strong>你不需要记“个人助手 / 空间助手 / 事项助手”。</strong>在序间里只有一个 <code>@Agent</code>，但在私聊、事项、空间三个场合里看到的资料严格隔开，并通过醒目的可见徽章随时告诉你：这段话谁能看见。</p>
+      <p><strong>你不需要记“个人助手 / 空间助手 / 事项助手”。</strong>在 LIMU 里只有一个 <code>@Agent</code>，但在私聊、事项、空间三个场合里看到的资料严格隔开，并通过醒目的可见徽章随时告诉你：这段话谁能看见。</p>
      </div>${handoffArt}</div>
      <div class="hm-principle" role="note" aria-label="核心协作原则">
       <div class="hm-principle-head"><i aria-hidden="true">${icon('users',19)}</i><div><span class="hm-principle-badge">👥 决策底线 · 始终由人拍板</span><h3>人来拍板，AI 只打下手</h3></div></div>
@@ -59,10 +59,10 @@
      <ul class="hm-rolelist" role="list">${boundaries.map(([ic,title,action,text,k,scope])=>`<li class="hm-role hm-role-${k}"><h3><span class="hm-role-head"><i aria-hidden="true">${icon(ic,20)}</i><span class="hm-role-title">${title}</span></span><span class="hm-scope-tag">${scope}</span></h3><div class="hm-role-copy"><strong>${action}</strong><p>${text}</p></div></li>`).join('')}</ul>
      <details class="hm-tech-note">
       <summary>${icon('lock',14)}<span>为什么能做到绝不串话？查看底层隔离原理</span>${icon('chev',13)}</summary>
-      <p>序间底层采用 <strong>Router-Worker 权限域隔离架构</strong>：前台统一使用 <code>@Agent</code> 入口，后端由 Router 按数据边界自动分流至完全独立的个人私密、事项内与空间汇总执行单元，上下文物理隔离、互不共享记忆，从机制上保证私聊与未发草稿绝不外泄。</p>
+      <p>LIMU 底层采用 <strong>Router-Worker 权限域隔离架构</strong>：前台统一使用 <code>@Agent</code> 入口，后端由 Router 按数据边界自动分流至完全独立的个人私密、事项内与空间汇总执行单元，上下文物理隔离、互不共享记忆，从机制上保证私聊与未发草稿绝不外泄。</p>
      </details>
     </section>
-    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入跨部门工作台 ${arrow(true)}</button></div></footer>
+    <footer class="hm-foot"><div><b>LIMU</b><span>Agentic 企业协同空间 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入跨部门工作台 ${arrow(true)}</button></div></footer>
    </div></div>`;
   // Old Base64 MP3 narration stripped (it referenced legacy 3-Agent naming); runs cleanly as silent subtitled film.
   const story=host.LimuHomeStory.mount(main.querySelector('[data-home-story-host]'),{audioSrc:''});

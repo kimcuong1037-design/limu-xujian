@@ -1,4 +1,4 @@
-/* 序间 · 本地演示数据与 Router-Worker 状态机。经典脚本也可直接从文件系统打开。 */
+/* LIMU · 本地演示数据与 Router-Worker 状态机。经典脚本也可直接从文件系统打开。 */
 (function (host) {
   'use strict';
   function createModel(storageKey, practice = false) {
@@ -102,7 +102,7 @@
       baseItem({id:'blocked-env',code:'SJ-009',title:'客户测试环境联调',description:'在客户测试环境完成联调，记录测试结果。',channel:'general',sources:[source('general','env1'),source('general','env2')],follower:'shen',owner:'zhou',nominated:'zhou',reviewer:'lin',stage:'active',milestones:[milestone('work','联调记录',FRIDAY)],blocker:{note:'等待客户测试环境依赖包，周衡无法开展联调。',by:'zhou',date:'2026-12-01',time:'10:15',lastDate:DAY,lastTime:'09:40',nextActor:'shen'},history:[event('zhou','10:15','测试环境缺少依赖包，联调无法开始，请沈悦向客户跟进。','2026-12-01'),event('shen','09:40','再次向客户核实，依赖包仍未收到，继续跟进。')]}),
       baseItem({id:'trial-guide',code:'SJ-008',title:'客户试用说明校对',description:'校对试用手册的登录与权限步骤，由林可试读验收。',channel:'design',sources:[source('design','guide1')],follower:'shen',owner:'gu',nominated:'gu',reviewer:'lin',stage:'review',milestones:[milestone('work','客户试用说明',DAY,'review','',guideProof)],history:[event('gu','16:50','接下试用说明的校对工作。','2026-12-02'),event('gu','09:35','已提交客户试用说明 v1.2，请林可试读验收。')]})
     ].map(sync);
-    return {version:VERSION,date:DAY,space:'序间',workspace:'产品交付组',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'release-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'客户新版交付',description:'客户希望周五拿到新版。周衡提出分两次交付，具体安排还需双方确认。'},sequence:0,minute:600};
+    return {version:VERSION,date:DAY,space:'LIMU',workspace:'产品交付组',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'release-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'客户新版交付',description:'客户希望周五拿到新版。周衡提出分两次交付，具体安排还需双方确认。'},sequence:0,minute:600};
   }
   function seedWorkspace() {
     const messages = {
@@ -149,7 +149,7 @@
         event('yang','16:40','收到盘点差异，联动信息专员与周衡核对 2 台测试机去向。','2026-12-02'),
         event('yang','09:38','已完成台账更新与重贴资产码，提交张茂复核归档。')]})
     ].map(sync);
-    return {version:VERSION,date:DAY,space:'序间',workspace:'跨部门交付示例空间',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'j317-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'J317 温筛加测与分批发货排期',description:'客户临时要求 J317 补做 5 天温筛与 J 检，又希望周五先发首批。周衡提出 M1 工程验证批次（周五）与 M2 完整温筛正式批次（下周三）分批方案，需确认范围与交检把关。'},sequence:16,minute:600};
+    return {version:VERSION,date:DAY,space:'LIMU',workspace:'跨部门交付示例空间',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'j317-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'J317 温筛加测与分批发货排期',description:'客户临时要求 J317 补做 5 天温筛与 J 检，又希望周五先发首批。周衡提出 M1 工程验证批次（周五）与 M2 完整温筛正式批次（下周三）分批方案，需确认范围与交检把关。'},sequence:16,minute:600};
   }
   const seed = () => practice ? seedPractice() : seedWorkspace();
   const participantIds=(i,extras=[])=>[...new Set([i.follower,i.owner,i.nominated,i.reviewer,...(i.coOwners||[]),...(i.participants||[]),...extras].filter(x=>Object.hasOwn(members,x)))];
@@ -166,6 +166,7 @@
     return s;
   }
   function upgrade(d){
+    d.space='LIMU';
     if(practice){
       const defaults=seed();
       for(const id of ['blocked-env','trial-guide']){
@@ -235,7 +236,7 @@
   const uid = (prefix) => prefix + '-' + (++state.sequence);
   const itemOf = id => state.items.find(i => i.id === id);
   const messageOf = (channel,id) => state.messages[channel]?.find(m => m.id === id);
-  const mentionRe=/[@＠]\s*(?:(?:我的|个人|私人|空间层?|团队)\s*)?(?:agent(?![a-z0-9_])|序间|助手|智能体)/i;
+  const mentionRe=/[@＠]\s*(?:(?:我的|个人|私人|空间层?|团队)\s*)?(?:agent(?![a-z0-9_])|limu(?![a-z0-9_])|助手|智能体)/i;
   function parseMention(input){
     const text=clean(input),hit=mentionRe.exec(text);
     if(!hit)return null;
@@ -586,7 +587,7 @@
   }
   const api = {
     get:view, subscribe(fn){ if(typeof fn === 'function') listeners.add(fn); return () => listeners.delete(fn); },
-    createSandbox(key){if(typeof key!=='string'||!key.trim()||key==='xujian.workspace.demo.v2')throw new Error('请为演练指定独立的存储标识。');return createModel('xujian.sandbox.'+key.trim(),true);},
+    createSandbox(key){if(typeof key!=='string'||!key.trim()||key==='limu.workspace.demo.v2')throw new Error('请为演练指定独立的存储标识。');return createModel('limu.sandbox.'+key.trim(),true);},
     parseMention, inferMode,
     canSeeItemAgent(id,memberId=state.identity){const i=itemOf(id);return !!i&&participantIds(i).includes(memberId);},
     getItemAgent(id){const i=itemOf(id);return i&&api.canSeeItemAgent(id)?clone(state.agents[i.agentId]):null;},
@@ -1156,6 +1157,6 @@
   }
   return api;
   }
-  host.LimuModel=createModel('xujian.workspace.demo.v2');
+  host.LimuModel=createModel('limu.workspace.demo.v2');
   host.LimuMentions={parse:host.LimuModel.parseMention};
 })(typeof window !== 'undefined' ? window : globalThis);

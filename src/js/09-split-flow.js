@@ -1,7 +1,7 @@
 /* 双视角练习。所有客户对话、时间和外部权限检查都是本地情境数据。 */
 (function(host) {
  'use strict';
- const SANDBOX='split-handoff.exercise.v1',META='xujian.exercise.split-handoff.v1',CHANNEL='design',CASE='客户验收资料交接',SECOND='trial-guide';
+ const SANDBOX='split-handoff.exercise.v1',META='limu.exercise.split-handoff.v1',CHANNEL='design',CASE='客户验收资料交接',SECOND='trial-guide';
  const sessions=new WeakMap(),copy=x=>JSON.parse(JSON.stringify(x)),good=(extra={})=>({ok:true,...extra}),bad=error=>({ok:false,error});
  const Q=[
    {id:'access-confirm',draft:'access-draft',question:'顾宁目前只能查看客户资料夹。请确认编辑权限是否已开通，方便顾宁重新打开验证。',short:'核对资料夹编辑权限',

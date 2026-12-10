@@ -3,7 +3,7 @@
 <desc id="description">按编号从上往下读。左侧为同事本人确认的动作，右侧为负责跟进的 Agent。第五步同事B试写失败时，返回第四步由同事A继续协调。只有两份资料都已提交，才交同事C验收。</desc>
 <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect width="800" height="846" rx="14" fill="white"/><rect x="0.75" y="0.75" width="798.5" height="844.5" rx="13" fill="none" stroke="#dedee1" stroke-width="1.5"/>
-<text x="29" y="34" fill="#6541b6" font-size="15" font-weight="600">序间  /  协同流程</text>
+<text x="29" y="34" fill="#6541b6" font-size="15" font-weight="600">LIMU  /  协同流程</text>
 <text x="28" y="79" fill="#202124" font-size="32" font-weight="680">资料交接，从频道建项到验收</text>
 <text x="29" y="112" fill="#5d6469" font-size="17" font-weight="400">同事A对接客户，同事B交付资料，同事C负责验收。</text>
 <path d="M29 132H771" fill="none" stroke="#dedee1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>

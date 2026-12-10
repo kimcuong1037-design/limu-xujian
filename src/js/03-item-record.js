@@ -1,4 +1,4 @@
-/* 序间 · 事项的公开进展与已关联的频道原话。 */
+/* LIMU · 事项的公开进展与已关联的频道原话。 */
 (function (host) {
   'use strict';
   const kinds = {all:'全部', history:'进展', source:'来源'};

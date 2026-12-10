@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="LIMU 旗下的序间协同空间，供项目组在频道建项、协商、交付和验收。"><title>序间 v2 · Agentic 企业协同空间 · LIMU</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K"><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="LIMU Agentic 企业协同空间，供项目组在频道建项、协商、交付和验收。"><title>LIMU · Agentic 企业协同空间</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMSU1VIj4KIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiM3OTQ5ZjUiLz4KIDxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im03LjMgMTMuNyAxMi43LTcgMTIuNyA3TDIwIDIwLjh6Ii8+PHBhdGggZD0ibTcuMyAxOS45IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAyN3oiLz48cGF0aCBkPSJtNy4zIDI2IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAzMy4xeiIvPjwvZz4KPC9zdmc+Cg=="><style>
 /* Foundation used by both the workspace and the standalone practice. */
 :root{
  color-scheme:light;
@@ -745,8 +745,7 @@ h1,h2,h3,p{margin:0}
 
 @media(max-width:800px){
   .topbar .limu-crumb {display:inline-flex;align-items:center;gap:4px}
-  .topbar .mobile-product {display:inline;font-size:13px;color:#323642}
-  .topbar .limu-crumb+i,.topbar .crumb-home,.topbar .crumb-home+i,.topbar .crumb-home+i+span,.topbar .crumb-home+i+span+i {display:none}
+  .topbar .crumb-home,.topbar .crumb-home+i,.topbar .crumb-home+i+span,.topbar .crumb-home+i+span+i {display:none}
   .quick-tour {padding:5px}
   .quick-tour span {display:block!important;font-size:12px}
   .tour-promo {gap:8px}
@@ -1350,10 +1349,9 @@ h1,h2,h3,p{margin:0}
 .brand{height:80px;padding-inline:9px;gap:10px}
 .brand img{width:33px;height:33px;border-radius:7px;box-shadow:none}
 .brand:hover{background:transparent}
-.brand .brand-lockup{gap:5px}
-.brand .brand-lockup>strong{font-size:23px;letter-spacing:.055em;font-weight:760;color:var(--ui-ink)}
+.brand .brand-lockup{gap:4px}
+.brand .brand-lockup>strong{font-size:21px;letter-spacing:.07em;font-weight:780;color:var(--ui-ink)}
 .brand .brand-lockup>small{color:var(--ui-muted);font-size:10px;letter-spacing:.02em}
-.brand .brand-lockup>small b{color:var(--ui-ink);font-size:10px;letter-spacing:.14em}
 .workspace-selector{margin:2px 0 29px;box-shadow:none;background:#fff;border-color:var(--ui-rule);border-radius:6px;padding:9px}
 .workspace-selector .team-icon{width:29px;height:29px;color:var(--ui-purple);background:var(--ui-purple-light);border-radius:5px}
 .workspace-selector b{font-size:13px}.workspace-selector small{color:#686864}
@@ -1446,7 +1444,7 @@ h1,h2,h3,p{margin:0}
 @media(max-width:650px){.chat-panel .composer.cx{padding:9px 10px 8px;margin-block:9px 11px}.cx-heading{gap:6px}.chat-panel .composer.cx textarea{min-height:35px}}
 
 
-/* === 序间 v2 Router-Worker, Dual-Speed, Redaction, NPC Toggle & FTUE Funnel === */
+/* === LIMU v2 Router-Worker, Dual-Speed, Redaction, NPC Toggle & FTUE Funnel === */
 .scope-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap}
 .scope-private{background:#e7fbf0;color:#116b43;border:1px solid #bcefd4}
 .scope-item{background:#f3effd;color:#5a32a3;border:1px solid #dfd3fa}
@@ -1631,9 +1629,8 @@ body.hm-route .app-body,body.hm-route #main{width:100%;max-width:none;min-width:
 .hm-head{border-bottom:1px solid var(--ui-rule)}
 .hm-nav,.hm-brand,.hm-nav nav,.hm-top-enter,.hm-foot,.hm-foot>div,.hm-foot button,.hm-eyebrow,.hm-label{display:flex;align-items:center}
 .hm-nav{min-height:64px;justify-content:space-between;gap:16px}
-.hm-brand{gap:9px;white-space:nowrap}.hm-brand>b{font-size:22px;font-weight:740;letter-spacing:.035em;line-height:1}
-.hm-brand>span{display:flex;align-items:baseline;gap:4px;border-left:1px solid #d8d8df;margin-left:3px;padding-left:12px;font-size:11px;color:var(--ui-muted)}
-.hm-brand strong{font-size:11px;letter-spacing:.1em;color:var(--ui-ink)}
+.hm-brand{gap:9px;white-space:nowrap}.hm-brand>b{font-size:21px;font-weight:780;letter-spacing:.065em;line-height:1}
+.hm-brand>span{display:flex;align-items:baseline;gap:4px;border-left:1px solid #d8d8df;margin-left:3px;padding-left:12px;font-size:11.5px;color:var(--ui-muted)}
 .hm-nav nav{gap:24px}.hm-navlink{font-size:13px;color:var(--ui-muted);min-height:44px}.hm-navlink:hover,.hm-foot button:hover{color:var(--ui-purple)}
 .hm-nav-actions{display:flex;align-items:center;gap:10px}
 .hm-top-enter{border:1px solid #dedee4;border-radius:7px;gap:7px;padding:8px 13px;font-size:13px;font-weight:620;background:white;color:var(--ui-ink)}.hm-top-enter:hover{background:var(--ui-subtle);border-color:#c6c4cf}
@@ -1669,8 +1666,9 @@ body.hm-route .app-body,body.hm-route #main{width:100%;max-width:none;min-width:
 .hm-foot{border-top:1px solid var(--ui-rule);justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 28px}.hm-foot>div,.hm-foot button{gap:8px}.hm-foot b{font-size:14px}.hm-foot span,.hm-foot button{font-size:12px;color:var(--ui-muted)}
 
 @media(max-width:700px){.hm-wrap{padding-inline:18px}.hm-nav{min-height:54px}.hm-nav nav{gap:0}.hm-navlink{display:none}.hm-nav-actions{gap:8px}.hm-top-enter,.hm-top-primary{min-height:36px;padding:7px 11px;font-size:12.5px}.hm-brand img{width:28px;height:28px}.hm-brand>b{font-size:20px}.hm-hero{display:block;padding:22px 0 17px}.hm-intro h1{font-size:clamp(30px,7.9vw,44px);margin-top:6px}.hm-deck{font-size:13px;line-height:1.55;margin-top:8px}.hm-deck br{display:none}.hm-handoff-art{display:none}.hm-role-intro{display:block}.hm-role{grid-template-columns:minmax(0,1fr);gap:8px;padding:17px 0}.hm-role h3{gap:9px}.hm-role h3 i{width:28px;height:28px}.hm-role h3 svg{width:17px;height:17px}.hm-role-copy{padding-left:37px}.hm-role-copy p{font-size:14px}.hm-role-copy strong{font-size:15px}}
+@media(max-width:480px){.hm-brand>span{display:none}}
 @media(max-width:440px){.hm-top-enter{display:none}}
-@media(max-width:380px){.hm-wrap{padding-inline:13px}.hm-nav{gap:8px}.hm-brand{gap:6px}.hm-brand>span{font-size:10px;margin:0;padding-left:6px}.hm-top-primary{padding:6px 10px}}
+@media(max-width:380px){.hm-wrap{padding-inline:13px}.hm-nav{gap:8px}.hm-brand{gap:7px}.hm-top-primary{padding:6px 10px}}
 
 </style><style>
 /* The film is a separate illustrated workspace. All type sizes here are camera-space pixels. */
@@ -1703,7 +1701,7 @@ body.hm-route .app-body,body.hm-route #main{width:100%;max-width:none;min-width:
 .fw-rail>div{display:flex;align-items:center;gap:8px;border-radius:6px;padding:5px 8px;font-size:12px;color:#595360}
 .fw-rail>small{font-size:10px;color:#847e8c;letter-spacing:.07em;margin:13px 8px 3px}
 .fw-rail>div.fw-active{color:#5e38ac;background:#eee8fb;font-weight:650}
-.fw-rail .fw-logo{gap:7px;padding:0 7px 8px;color:#25212a}.fw-logo img{width:25px;height:25px}.fw-logo b{font-size:21px;letter-spacing:-.06em}.fw-logo small{color:#7d7487;font-size:9px;letter-spacing:.1em}
+.fw-rail .fw-logo{gap:7px;padding:0 7px 8px;color:#25212a}.fw-logo img{width:25px;height:25px}.fw-logo b{font-size:19px;font-weight:760;letter-spacing:.05em}.fw-logo small{color:#7d7487;font-size:9px;letter-spacing:.1em}
 .fw-rail .fw-switch{margin:0 0 2px;border:1px solid var(--fw-line);background:#fff;gap:6px;font-size:11px}
 .fw-switch .uicon:last-child{margin-left:auto}
 .fw-rail .fw-who{margin-top:auto;border-top:1px solid var(--fw-line);border-radius:0;padding:11px 2px 0;gap:6px;color:var(--fw-ink);font-weight:650}
@@ -1885,7 +1883,7 @@ body.hm-route .app-body,body.hm-route #main{width:100%;max-width:none;min-width:
 .hfp-screen{position:relative;isolation:isolate;display:grid;grid-template-rows:clamp(29px,3.5cqw,39px) minmax(0,1fr) clamp(52px,6.7cqw,74px);width:100%;aspect-ratio:16/9;margin:0;overflow:hidden;border:1px solid #37363d;border-radius:12px;background:#232228;color:#fff;box-shadow:0 7px 24px #27223212}
 .hfp-screen-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 clamp(13px,2.25cqw,25px);background:#242329;color:#f8f6fc;min-width:0;font-size:clamp(10px,1.1cqw,12px);line-height:1.25}
 .hfp-titleline,.hfp-screen-meta{display:flex;align-items:center;min-width:0;gap:8px}
-.hfp-titleline>span{font-weight:690}.hfp-titleline>strong{font-size:inherit;font-weight:450;color:#e6e4ec;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.hfp-titleline>span{font-weight:730;letter-spacing:.06em}.hfp-titleline>strong{font-size:inherit;font-weight:450;color:#e6e4ec;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .hfp-film-mark{display:block;width:10px;height:10px;flex:none;border:2px solid #ae89ff;border-radius:2px;box-shadow:2px -2px 0 -1px #252329,2px -2px 0 0 #72e9ac;transform:scale(.94)}
 .hfp-separator,.hfp-screen-meta>i{height:10px;width:1px;flex:none;background:#67616d}
 .hfp-screen-meta{flex:none;gap:10px;color:#c8c5d0;font-variant-numeric:tabular-nums;letter-spacing:.045em;font-size:clamp(9px,1cqw,11px);font-weight:510}
@@ -1967,7 +1965,7 @@ function av(id,size=34){const p=people[id];if(!p)return '<span class="fallback-a
 window.LimuUI={icon,esc,av}
 })();
 </script><script>
-/* 序间 · 本地演示数据与 Router-Worker 状态机。经典脚本也可直接从文件系统打开。 */
+/* LIMU · 本地演示数据与 Router-Worker 状态机。经典脚本也可直接从文件系统打开。 */
 (function (host) {
   'use strict';
   function createModel(storageKey, practice = false) {
@@ -2071,7 +2069,7 @@ window.LimuUI={icon,esc,av}
       baseItem({id:'blocked-env',code:'SJ-009',title:'客户测试环境联调',description:'在客户测试环境完成联调，记录测试结果。',channel:'general',sources:[source('general','env1'),source('general','env2')],follower:'shen',owner:'zhou',nominated:'zhou',reviewer:'lin',stage:'active',milestones:[milestone('work','联调记录',FRIDAY)],blocker:{note:'等待客户测试环境依赖包，周衡无法开展联调。',by:'zhou',date:'2026-12-01',time:'10:15',lastDate:DAY,lastTime:'09:40',nextActor:'shen'},history:[event('zhou','10:15','测试环境缺少依赖包，联调无法开始，请沈悦向客户跟进。','2026-12-01'),event('shen','09:40','再次向客户核实，依赖包仍未收到，继续跟进。')]}),
       baseItem({id:'trial-guide',code:'SJ-008',title:'客户试用说明校对',description:'校对试用手册的登录与权限步骤，由林可试读验收。',channel:'design',sources:[source('design','guide1')],follower:'shen',owner:'gu',nominated:'gu',reviewer:'lin',stage:'review',milestones:[milestone('work','客户试用说明',DAY,'review','',guideProof)],history:[event('gu','16:50','接下试用说明的校对工作。','2026-12-02'),event('gu','09:35','已提交客户试用说明 v1.2，请林可试读验收。')]})
     ].map(sync);
-    return {version:VERSION,date:DAY,space:'序间',workspace:'产品交付组',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'release-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'客户新版交付',description:'客户希望周五拿到新版。周衡提出分两次交付，具体安排还需双方确认。'},sequence:0,minute:600};
+    return {version:VERSION,date:DAY,space:'LIMU',workspace:'产品交付组',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'release-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'客户新版交付',description:'客户希望周五拿到新版。周衡提出分两次交付，具体安排还需双方确认。'},sequence:0,minute:600};
   }
   function seedWorkspace() {
     const messages = {
@@ -2118,7 +2116,7 @@ window.LimuUI={icon,esc,av}
         event('yang','16:40','收到盘点差异，联动信息专员与周衡核对 2 台测试机去向。','2026-12-02'),
         event('yang','09:38','已完成台账更新与重贴资产码，提交张茂复核归档。')]})
     ].map(sync);
-    return {version:VERSION,date:DAY,space:'序间',workspace:'跨部门交付示例空间',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'j317-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'J317 温筛加测与分批发货排期',description:'客户临时要求 J317 补做 5 天温筛与 J 检，又希望周五先发首批。周衡提出 M1 工程验证批次（周五）与 M2 完整温筛正式批次（下周三）分批方案，需确认范围与交检把关。'},sequence:16,minute:600};
+    return {version:VERSION,date:DAY,space:'LIMU',workspace:'跨部门交付示例空间',identity:'shen',members:clone(members),channels:clone(channels),messages,items,suggestion:{id:'j317-lead',status:'new',itemId:null,owner:'shen',channel:'delivery',sourceIds:['d2','d3'],title:'J317 温筛加测与分批发货排期',description:'客户临时要求 J317 补做 5 天温筛与 J 检，又希望周五先发首批。周衡提出 M1 工程验证批次（周五）与 M2 完整温筛正式批次（下周三）分批方案，需确认范围与交检把关。'},sequence:16,minute:600};
   }
   const seed = () => practice ? seedPractice() : seedWorkspace();
   const participantIds=(i,extras=[])=>[...new Set([i.follower,i.owner,i.nominated,i.reviewer,...(i.coOwners||[]),...(i.participants||[]),...extras].filter(x=>Object.hasOwn(members,x)))];
@@ -2135,6 +2133,7 @@ window.LimuUI={icon,esc,av}
     return s;
   }
   function upgrade(d){
+    d.space='LIMU';
     if(practice){
       const defaults=seed();
       for(const id of ['blocked-env','trial-guide']){
@@ -2204,7 +2203,7 @@ window.LimuUI={icon,esc,av}
   const uid = (prefix) => prefix + '-' + (++state.sequence);
   const itemOf = id => state.items.find(i => i.id === id);
   const messageOf = (channel,id) => state.messages[channel]?.find(m => m.id === id);
-  const mentionRe=/[@＠]\s*(?:(?:我的|个人|私人|空间层?|团队)\s*)?(?:agent(?![a-z0-9_])|序间|助手|智能体)/i;
+  const mentionRe=/[@＠]\s*(?:(?:我的|个人|私人|空间层?|团队)\s*)?(?:agent(?![a-z0-9_])|limu(?![a-z0-9_])|助手|智能体)/i;
   function parseMention(input){
     const text=clean(input),hit=mentionRe.exec(text);
     if(!hit)return null;
@@ -2555,7 +2554,7 @@ window.LimuUI={icon,esc,av}
   }
   const api = {
     get:view, subscribe(fn){ if(typeof fn === 'function') listeners.add(fn); return () => listeners.delete(fn); },
-    createSandbox(key){if(typeof key!=='string'||!key.trim()||key==='xujian.workspace.demo.v2')throw new Error('请为演练指定独立的存储标识。');return createModel('xujian.sandbox.'+key.trim(),true);},
+    createSandbox(key){if(typeof key!=='string'||!key.trim()||key==='limu.workspace.demo.v2')throw new Error('请为演练指定独立的存储标识。');return createModel('limu.sandbox.'+key.trim(),true);},
     parseMention, inferMode,
     canSeeItemAgent(id,memberId=state.identity){const i=itemOf(id);return !!i&&participantIds(i).includes(memberId);},
     getItemAgent(id){const i=itemOf(id);return i&&api.canSeeItemAgent(id)?clone(state.agents[i.agentId]):null;},
@@ -3125,11 +3124,11 @@ window.LimuUI={icon,esc,av}
   }
   return api;
   }
-  host.LimuModel=createModel('xujian.workspace.demo.v2');
+  host.LimuModel=createModel('limu.workspace.demo.v2');
   host.LimuMentions={parse:host.LimuModel.parseMention};
 })(typeof window !== 'undefined' ? window : globalThis);
 </script><script>
-/* 序间 · 事项的公开进展与已关联的频道原话。 */
+/* LIMU · 事项的公开进展与已关联的频道原话。 */
 (function (host) {
   'use strict';
   const kinds = {all:'全部', history:'进展', source:'来源'};
@@ -3588,7 +3587,7 @@ window.LimuUI={icon,esc,av}
   window.LimuViews={render,item};
 })();
 </script><script>
-/* 序间 · 操作弹窗。主壳负责导航及 dialog 焦点管理。 */
+/* LIMU · 操作弹窗。主壳负责导航及 dialog 焦点管理。 */
 (function () {
   'use strict';
   const {esc:e,icon} = window.LimuUI;
@@ -3742,7 +3741,7 @@ window.LimuUI={icon,esc,av}
   }
   function guide(ctx){
     if(['tour','solo'].includes(ctx.getState?.().page))return tourHelp(ctx);
-    const el=ctx.openModal('使用说明',box('LIMU 旗下产品 · 序间 v2','单入口 @Agent · 三道可见边界','本示例空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
+    const el=ctx.openModal('使用说明',box('LIMU · Agentic 企业协同空间','单入口 @Agent · 三道可见边界','本示例空间收录了市场、研发、质量、计划、人力行政 6 位同事与 4 个真实业务频道。')+
       '<div class="step-line"><i>1</i><div><b>自然聊着就被兜住 · 也可随时 @Agent 建项</b><p>在业务频道里无需刻意 @Agent，它会静默旁听多轮讨论，闲聊保持安静，捕捉到隐含约定才私下弹出「🔒 仅你可见」询问卡；也可直接发「@Agent 建项：…」。</p></div></div>'+
       '<div class="step-line"><i>2</i><div><b>「我的工作台」脱敏草稿由你拍板</b><p>在我的工作台查看已去重的「待我拍板」队列，核对 @Agent 划掉敏感话后拟好的草稿，并用双按钮决定仅同步进展还是转交实测核验。</p></div></div>'+
       '<div class="step-line"><i>3</i><div><b>单人演示模拟 vs. 切换 6 位同事</b><p>左下角默认开启「演示模拟同事」，由本地脚本替你扮演其余 5 位人类同事来配合走通闭环；关闭后可手动切换 6 位同事身份，逐一验证可见边界隔离。</p></div></div>'+
@@ -3818,7 +3817,7 @@ function options(){
  [{val:'@Agent',name:'@Agent（统一入口）',caption:'建项并专事跟进，自动按边界隔离',icon:'spark'},...members.map(p=>({val:'@'+p.name,name:p.name,caption:p.role,icon:'users'}))];
 }
 function getSource(){const d=draft(),s=ctx.model.get();return d.source?s.messages[ctx.getState().channel]?.find(m=>m.id===d.source):null}
-function isAgent(t){return /[@＠]\s*(?:(?:我[的]?|个人|空间)\s*)?(?:agent|序间|助手|智能体)/i.test(t)}
+function isAgent(t){return /[@＠]\s*(?:(?:我[的]?|个人|空间)\s*)?(?:agent|limu|助手|智能体)/i.test(t)}
 function commandOnly(t){return /^[\s，,。:：]*$/.test(t)}
 function roleButton(){const d=draft(),m=getSource();const modeLabel=d.roles?.mode==='fast'?'轻量直达':d.roles?.mode==='milestone'?'里程碑':'@Agent 自动推荐';return (m?'<div class="cx-quote">'+icon('link',14)+'<div><b>引用'+esc(m.external?.author||ctx.model.get().members[m.author]?.name||'成员')+'的原话</b><span>'+esc(m.text)+'</span></div><button type="button" data-cx="unquote" aria-label="取消引用">'+icon('close',14)+'</button></div>':'')+(isAgent(d.text)?'<div class="cx-hint">'+icon('users',13)+'<span>模式：'+esc(modeLabel)+' · 仅事项参与人可见</span><button type="button" data-cx="roles">'+(d.roles?'编辑模式与参与人':'设置模式 / 参与人')+'</button></div>':'')}
 function drawQuote(){const el=document.getElementById('cx-context');if(el)el.innerHTML=roleButton()}
@@ -3949,7 +3948,7 @@ window.LimuComposer={setup,mount,markup,quote,release,getScenarios:scenariosFor,
 /* Daily reports snapshot only shared item data. The sandbox API never touches the main archive. */
 (function(host){
 'use strict';
-const KEY='xujian.space.daily.v2', VERSION=2;
+const KEY='limu.space.daily.v2', VERSION=2;
 const S=['draft','proposed','active','review','done','cancelled'];
 const labels={draft:'待协商',proposed:'待确认',active:'进行中',review:'待验收',done:'已完成',cancelled:'已取消'};
 const palette={draft:'#bec0c8',proposed:'#a69bc1',active:'var(--ui-action,#7949f5)',review:'#b8a3ef',done:'var(--ui-mint,#54eb9b)',cancelled:'#c9cbd1'};
@@ -4300,7 +4299,7 @@ host.LimuSpace=main;
    Every scoped action has a durable id, including those performed by an NPC. */
 (function(w){
 'use strict';
-const STORE='xujian.practice.handoff.solo.v1', MODEL='practice-handoff-solo-v1', C='delivery', ME='shen', TITLE='客户验收资料交接';
+const STORE='limu.practice.handoff.solo.v1', MODEL='practice-handoff-solo-v1', C='delivery', ME='shen', TITLE='客户验收资料交接';
 const requestText='顾宁需要在共享资料夹里补写本次交付的范围说明，麻烦为她开通编辑权限。';
 const customerName='客户项目联系人', replyText='顾宁的编辑权限已经开通，请她重新打开资料夹试一下。';
 const people={shen:['沈悦','你 · 客户对接人'],gu:['顾宁','资料负责人'],lin:['林可','验收人'],customer:[customerName,'模拟客户'],agent:['事项 Agent','频道回执']};
@@ -4463,7 +4462,7 @@ w.LimuTour={render(ctx){init(ctx);frame(ctx)},getProgress(){return s?{phase:phas
 /* 双视角练习。所有客户对话、时间和外部权限检查都是本地情境数据。 */
 (function(host) {
  'use strict';
- const SANDBOX='split-handoff.exercise.v1',META='xujian.exercise.split-handoff.v1',CHANNEL='design',CASE='客户验收资料交接',SECOND='trial-guide';
+ const SANDBOX='split-handoff.exercise.v1',META='limu.exercise.split-handoff.v1',CHANNEL='design',CASE='客户验收资料交接',SECOND='trial-guide';
  const sessions=new WeakMap(),copy=x=>JSON.parse(JSON.stringify(x)),good=(extra={})=>({ok:true,...extra}),bad=error=>({ok:false,error});
  const Q=[
    {id:'access-confirm',draft:'access-draft',question:'顾宁目前只能查看客户资料夹。请确认编辑权限是否已开通，方便顾宁重新打开验证。',short:'核对资料夹编辑权限',
@@ -4659,7 +4658,7 @@ function history(s,workspace=false){const {drafts,reqs}=lookup(s),answered=reqs.
 }
 function html(s,options={}){
  const workspace=options.workspace===true,me=s.identity||'shen',who=s.model?.members?.[me]?.name||'沈悦',role=s.model?.members?.[me]?.role||'成员';
- entryScope(workspace?'xujian.workspace.private-editor.v2.'+me:'xujian.split.solo.private-editor.v2');
+ entryScope(workspace?'limu.workspace.private-editor.v2.'+me:'limu.split.solo.private-editor.v2');
  const {ready,byReq,reqs}=lookup(s);
  if(!reqs.length&&s.phase==='opening'){writing.clear();ownBuffers.clear();batchReview=null;saveOwn();}
  const f=host.document?.activeElement;focusMark=f?.matches?.('#split-private textarea')?{id:f.id,start:f.selectionStart,end:f.selectionEnd,top:f.scrollTop}:null;
@@ -5173,7 +5172,7 @@ function setHTML(){
  const pointer=(id)=>'<span class="fw-pointer" data-pointer="'+id+'"><svg width="21" height="25" viewBox="0 0 21 25"><path d="m2 2 16 12-7 .8-3.2 7Z" fill="#312541" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><i>沈悦</i></span>';
  return '<div class="fw-camera" data-film-camera><div class="fw-plane">'+
  '<section class="fw-prologue" data-set="cast" data-film-focus="cast"><div class="fw-cast-copy"><div class="fw-slug"><i></i>项目现场</div><small class="fw-project-no">PROJECT 014</small><h2>客户验收<br>资料交接<span>。</span></h2><p>周五前，两份资料要经过三个人的手。</p></div><div class="fw-cast-art"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMjcwIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGVhbS10aXRsZSB0ZWFtLWRlc2MiPgogIDx0aXRsZSBpZD0idGVhbS10aXRsZSI+5Zu05qGM6K6o6K6655qE5LiJ5L2N5ZCM5LqLPC90aXRsZT4KICA8ZGVzYyBpZD0idGVhbS1kZXNjIj7kuInkuKrkurrlm7TnnYDkuIDlvKDmoYzlrZDkuqTmtYHjgILkuIDkvY3lkIzkuovkuL7miYvor7TmmI7vvIzkuKTkurrnnIvnnYDotYTmlpnjgIHlh4blpIforrDlvZXvvIzmoYzovrnlnZDnnYDkuIDlj6rlsI/lsI/nmoToloTojbfnu78gQWdlbnTjgII8L2Rlc2M+CiAgPGRlZnM+CiAgICA8cGF0dGVybiBpZD0idGVhbS1oYXRjaCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxwYXRoIGQ9Im0tMSAxIDItMm0tMiA2IDYtNm0tMiA2IDItMiIgc3Ryb2tlPSIjY2ZjZWQzIiBzdHJva2Utd2lkdGg9Ii42NSIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KICA8ZyBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPCEtLSBUaGUgc2hhZG93cyBhcmUgc2hvcnQgaW5rIG1hcmtzLCBsaWtlIHRoZSBsaW5ld29yayBpbiBhIHByaW50ZWQgaWxsdXN0cmF0aW9uLiAtLT4KICAgIDxnIGZpbGw9IiNmNWY0ZjUiPgogICAgICA8cGF0aCBkPSJNNjEgMjQwYzI0LTcgNjEtMTUgOTctMTUgMTMgMCAxNiAyIDkgNC0yOCA4LTc3IDE4LTEwMiAxNy0xMCAwLTEyLTMtNC02WiIvPgogICAgICA8cGF0aCBkPSJNMTg3IDI1MmMyMS01IDQ5LTkgNzktMTAgMTAgMCAxMiAyIDQgNC0yMSA1LTU1IDEwLTc2IDExLTEwIDAtMTQtMi03LTVaIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNjkgMjI2YzI0LTYgNTAtMTAgNzEtMTAgOCAwIDEyIDIgNCA0LTE4IDYtNTAgMTEtNjkgMTEtMTAgMC0xMy0yLTYtNVoiLz4KICAgIDwvZz4KICAgIDxnIHN0cm9rZT0iIzI3MjUyZSIgc3Ryb2tlLXdpZHRoPSIyIj4KICAgICAgPCEtLSBDaGFpciBiYWNrcyBhbmQgZmVldCBzdGF5IGJlbG93IHRoZSBhcm1zIGFuZCBiZWhpbmQgdGhlIHRhYmxldG9wLiAtLT4KICAgICAgPHBhdGggZD0iTTYxIDE0M3EtMi05IDYtMTFsMjAtNHE4LTEgMTEgOWwxMSA1My0zMSA5WiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJtNjggMTQwIDEyIDUybTIgNS01IDQyIDQgMSAxMC00M20xNS04IDEwIDM2IDQtMS03LTM4IiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgICA8cGF0aCBkPSJNNzMgMTk1cS0xLTUgNS03bDM5LTkgMTggNy01MCAxNXEtOCAyLTEyLTZaIiBmaWxsPSIjZWJlOWVkIi8+CiAgICAgIDxwYXRoIGQ9Ik00MDYgMTI0cTItOCAxMC03bDE0IDRxNyAyIDUgMTBsLTEyIDUyLTMyIDVaIiBmaWxsPSIjZmZmIi8+CiAgICAgIDxwYXRoIGQ9Im00MzAgMTI3LTExIDUxbS0xNyAxMi0xIDI4IDQgMSA0LTI5bTEyLTExIDExIDM1IDQtMS04LTM4IiBzdHJva2Utd2lkdGg9IjEuNyIvPgogICAgICA8IS0tIEEgZmV3IHF1aWV0IHRyb3VzZXIgZm9sZHMgYW5kIHNob2VzIG1ha2UgdGhlIHNlYXRlZCBmaWd1cmVzIGZlZWwgZ3JvdW5kZWQuIC0tPgogICAgICA8ZyBzdHJva2Utd2lkdGg9IjEuNjUiPgogICAgICAgIDxwYXRoIGQ9Ik05NiAxNjZjLTUgNy04IDE1LTUgMjEgMyA4IDE0IDkgMjMgOWwtNSAyMCA4IDMgMTEtMjkgOC05LTEyLTE0WiIgZmlsbD0iI2VjZWJmMCIvPgogICAgICAgIDxwYXRoIGQ9Im0xMDggMjE2LTMgNXEtMSAzIDMgNGwxNyAxcTQtMSAyLTRsLTktNVoiIGZpbGw9IiNmZmYiLz4KICAgICAgICA8cGF0aCBkPSJNMTA1IDE3MGMtNyA2LTkgMTQtNCAxOSA1IDQgMTYgNSAyNiA1bDExLTEtMyAyMCAxMCAyIDktMjlxMi01LTQtOGwtMjMtOFoiIGZpbGw9IiNmNWY0ZjYiLz4KICAgICAgICA8cGF0aCBkPSJtMTM1IDIxMi0yIDZxLTEgMyAzIDRsMTkgMXE1IDAgMi00bC0xMi02WiIgZmlsbD0iI2ZmZiIvPgogICAgICAgIDxwYXRoIGQ9Im0xMzggMjE4IDYgMW0tMzkgMyA1IDEiIHN0cm9rZT0iIzgyN2U4NyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICAgICAgPHBhdGggZD0iTTIzOSAxNjFjMiAxMiAzIDI1IDIgMzdsLTIgMTcgOSAxIDctMjkgOSAyMyA5LTItMy0zNS00LTE1WiIgZmlsbD0iI2VlZWRmMCIvPgogICAgICAgIDxwYXRoIGQ9Im0yMzkgMjE0LTcgNXEtMyAyIDAgNGwxNCAxcTQgMCA0LTNsLTItNlptMjQtNS00IDRxLTIgMyAzIDRoMTVxMy0xIDEtNGwtNi00WiIgZmlsbD0iI2ZmZiIvPgogICAgICAgIDxwYXRoIGQ9Ik0zOTQgMTU1YzEwIDggMTMgMTYgMTAgMjMtMyA4LTEzIDEyLTI1IDE0bC04IDE5LTEwLTIgNy0yOC0xMC04WiIgZmlsbD0iI2VlZWRmMCIvPgogICAgICAgIDxwYXRoIGQ9Im0zNjAgMjA3LTkgMnEtNSAyLTMgNWwxOCAzcTQgMCA1LTNsMS00WiIgZmlsbD0iI2ZmZiIvPgogICAgICAgIDxwYXRoIGQ9Im00MDYgMTY2LTQgMjItNiAxOC04LTEgMS0yMG0tMiAyMC03IDJxLTMgMiAxIDRsMTQgMiAyLTUiIGZpbGw9IiNmN2Y3ZjgiLz4KICAgICAgICA8cGF0aCBkPSJtMzUyIDIxMiAxMSAybTE3LTUgNyAxIiBzdHJva2U9IiM4MjdlODciIHN0cm9rZS13aWR0aD0iMSIvPgogICAgICA8L2c+CiAgICAgIDwhLS0gQ2VudGVyIGNvbGxlYWd1ZTogY3JvcHBlZCBjdXJscywgb3ZhbCBzcGVjdGFjbGVzLCBjb2xsYXIsIGFuZCBhbiBvcGVuIHBhbG0uIC0tPgogICAgICA8cGF0aCBkPSJNMjEzIDkyYy0xMSAzLTE3IDE0LTIxIDI5bC05IDI3IDk4IDYtMy0yN2MtMi0xNi05LTI5LTIzLTM0bC0xOS03WiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJNMjIzIDkxYzUgMTAgMTMgMTIgMjAgMTBsNi04IDEyIDMtOCAyNy01IDI3LTM0LTEgMy0zMS03LTIwWiIgZmlsbD0iI2YwZWJmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgICAgPHBhdGggZD0iTTIxNSAxMjJjMiA1IDMgMTEgMiAxN20zNy0zNS03IDI1bS0zIDYtMiA4IiBzdHJva2U9IiM4Mjc1OGQiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgogICAgICA8cGF0aCBkPSJtMjI4IDc5LTEgMTIgOCA5IDEwLTctMS0xNVoiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggZD0ibTIyOCA4NiA3IDYgOS04IiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KICAgICAgPHBhdGggZD0iTTIyMSA0NGM3LTkgMjUtMTAgMzIgMCA1IDcgMyAyMC0xIDI3LTIgNy03IDE0LTEzIDE3LTUgMi0xMS0xLTE0LTVsLTUtOC00LTJxLTItMSAwLTVsMy02WiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJNMjE4IDU1Yy0zLTQtMS0xMCAzLTEyLTEtNSAzLTEwIDktMTAgMy01IDEwLTUgMTQtMiA1LTIgMTEgMCAxMiA1IDYtMSAxMCA1IDggMTAgNSA0IDIgMTAtMSAxMiAxIDYtNCA5LTcgOWwtNSA2LTItNSAxLTEyLTQtMS0yLTEwYy0zIDMtOCA0LTEyIDMtNCA0LTggNS0xMiA0WiIgZmlsbD0iIzI4MjUyZSIvPgogICAgICA8cGF0aCBkPSJNMjI4IDM4YzMtMyA3LTMgOS0ybTExIDFxNi0xIDggNG0wIDNxMyAyIDIgNSIgc3Ryb2tlPSIjNzc3MTdiIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgICAgPHBhdGggZD0iTTI0OCA2MmM0LTYgMTAtNCA5IDJzLTQgMTAtOSA5IiBmaWxsPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0yNTAgNjhxNC01IDUtNCIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICAgICAgPGcgc3Ryb2tlLXdpZHRoPSIxLjU1Ij48cGF0aCBkPSJNMjE2IDU4cTMtMiA4LTFtMyAwcTUtMiAxMS0xbTIgNSA5LTIiLz48cGF0aCBkPSJNMjE1IDYxYzAtMyA4LTQgOS0xIDEgNC0xIDctNSA3LTMgMC00LTMtNC02Wm0xMi0xYzAtNCAxMC01IDExLTEgMCA1LTMgOC03IDctMyAwLTQtMi00LTZabS0zIDAgMy0xIi8+PC9nPgogICAgICA8cGF0aCBkPSJtMjE5IDYxLjUtLjIgMW0xMi4xLTEuOC0uMiAxIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgICA8cGF0aCBkPSJtMjIzIDY4LTEgNCA0IDFtMiA0cTQgMiA4LTEiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgogICAgICA8cGF0aCBkPSJtMjI0IDkxIDExIDktNiA2LTktMTFtMjYtNS0xMSAxMCA0IDUgMTAtMTEiIGZpbGw9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS40NSIvPgogICAgICA8cGF0aCBkPSJNMjAwIDEwOWMtNCA1LTcgMTMtOSAxN2wtMTAtMTMtOSA1YzMgMTIgMTEgMjggMjAgMzEgNSAxIDEzLTggMjEtMjMiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggZD0ibTE4MSAxMTYgNC0zIDQgNW0zIDEwIDQtNSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CiAgICAgIDxwYXRoIGQ9Im0xNzQgMTE5LTQtOGMtMy0yLTctNS05LThsLTYtN2MtMS0yIDEtNCAzLTNsNyA1LTUtMTJjLTEtMyAyLTQgNC0xbDYgOS0zLTEzYzAtMyAyLTQgNC0xbDUgMTJjLTEtNC0yLTktMS0xMSAxLTIgMy0xIDQgMmwzIDE0IDItNWMxLTMgNC0yIDQgMGwtMSAxMGMtMSA1LTQgOC03IDEwbDEgM1oiIGZpbGw9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42NSIvPgogICAgICA8cGF0aCBkPSJtMTY1IDk5IDUgNCAzIDVtOC0xMnEtNCAyLTQgNiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICAgICAgPHBhdGggZD0iTTI2MiAxMDljNSAwIDExIDEzIDE0IDE5bDEwIDctOCAxMWMtMTItNC0yMi0xMi0yNS0yMyIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJtMjc0IDEzNCAzLTVtLTEwIDE0IDUgMiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgICAgPCEtLSBMZWZ0IGNvbGxlYWd1ZSBpbiBwcm9maWxlLCBsZWFuaW5nIGluIHRvIGxpc3Rlbi4gLS0+CiAgICAgIDxwYXRoIGQ9Ik04OSAxMTFjLTgtOC0xMC0yNS00LTM3IDUtMTIgMTUtMTkgMjctMTkgMTQtMSAyNSA1IDI4IDE2bC0zIDI1LTcgMjQtMjQgMTMtMjEtNloiIGZpbGw9IiMyOTI2MmUiLz4KICAgICAgPHBhdGggZD0iTTkyIDgyYzEtOCA4LTE2IDE3LTE5bS0yMCAzNGMwIDggMyAxNCA3IDE5bTktNTBjLTkgNS0xMyAxMi0xNCAxOW0xNy0xOHE2LTQgMTItNCIgc3Ryb2tlPSIjNzI2Yjc3IiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgICA8cGF0aCBkPSJNMTA2IDEwNGMxIDgtMyAxMy05IDE3bDggMTMgMjAtMTMtNC0xMyAyLTEwWiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJNMTA3IDExMXE0IDYgMTMgOCIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICAgICAgPHBhdGggZD0iTTExMCA4OGM1LTQgMTAtMTAgMTQtMTcgMyAwIDggMyAxMyA4bC0xIDkgNSA3cTIgMyAwIDRsLTUgMmMtMSA3LTUgMTMtMTIgMTMtNyAwLTEzLTUtMTYtMTEtNCAwLTgtNC04LTlzNS04IDktNFoiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggZD0iTTEyNyA4NXE0LTIgNyAwbS0zIDUgMSAxbTUgMTNxLTQgMi03IDBtLTI2LTExcTQtMSA0IDQiIHN0cm9rZS13aWR0aD0iMS40NSIvPgogICAgICA8cGF0aCBkPSJNOTggMTE3Yy0xMiA0LTE5IDEwLTIwIDI1bDEgMjYgMjMgMTkgNDEtMTEtNC0xOWMtMi0xMi04LTI1LTE3LTMybC00LTVjLTUgNC0xMiA1LTIwLTNaIiBmaWxsPSIjZmZmIi8+CiAgICAgIDxwYXRoIGQ9Im05NiAxMTkgMTIgMTIgOC05bS0zOCAyOSA4IDEzbS01LTYgMSA5IiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KICAgICAgPHBhdGggZD0iTTg5IDEzN2MxLTUgNi04IDExLTYgNyA0IDExIDE3IDE3IDIzbDIyIDItMSAxNC0zMS0xYy05LTYtMTYtMTgtMTktMjUiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggZD0ibTEyNCAxNTUtMiAxNG03LTEzLTIgMTNtNy0xMy0yIDEzIiBzdHJva2U9IiM2ODYwNmUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICAgIDwhLS0gUmlnaHQgY29sbGVhZ3VlOiBhIHRpZWQgYnVuLCByb2xsZWQgc2xlZXZlcyBhbmQgbWludCBrbml0LiAtLT4KICAgICAgPHBhdGggZD0iTTM5NiA2OGMwLTcgNS0xMiAxMi0xMiAxMC0xIDE4IDcgMTUgMTctMiA3LTEwIDEzLTE3IDEwbC0xMS03WiIgZmlsbD0iIzI5MjYyZSIvPgogICAgICA8cGF0aCBkPSJNNDA4IDYxcTggMiA5IDhtLTE0IDdxMyA0IDggMyIgc3Ryb2tlPSIjODA3Nzg1IiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgICA8cGF0aCBkPSJtMzk2IDcyIDggNS0zIDUtOC01WiIgZmlsbD0iIzk2NzBmNyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgICAgPHBhdGggZD0iTTM3MCA2OGMtOSA0LTE0IDEyLTEzIDIzbC0zIDEwYy0xIDIgMCA0IDMgNGwzIDFjMiA3IDYgMTMgMTMgMTIgNy0xIDEyLTYgMTctMTJsNi0xNS05LTE4WiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJNMzYzIDgzYzUtMiA5LTcgMTEtMTEgMyA2IDggMTIgMTggMTdsLTIgMTAgNS0xYzEwLTkgMTItMjQgNC0zNC03LTExLTI2LTEyLTM3LTEtNiA3LTYgMTQtMyAyMVoiIGZpbGw9IiMyOTI2MmUiLz4KICAgICAgPHBhdGggZD0iTTM3MyA2NWM1LTMgMTItMyAxNyAwbS02IDFxNSAxIDkgNW0tOCAwYzMgNSA3IDggMTIgMTEiIHN0cm9rZT0iIzdmNzY4NSIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICAgICAgPHBhdGggZD0iTTM4NyA5NGM0LTYgMTAtNCAxMCAxLTEgNi00IDktOSA5IiBmaWxsPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgICA8cGF0aCBkPSJNMzkwIDk5cTItNCA0LTNtLTM1LTdxNC0yIDcgMG0tNSA0djFtMyAxNnE0IDIgNy0xIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KICAgICAgPHBhdGggZD0iTTM4OCAxMDVjLTEgNiAyIDEzIDggMTZsLTEyIDktMTUtOSA0LTciIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggZD0iTTM3MSAxMThjLTggMi0xNiA2LTIwIDEzbC0xMCAyOSA0OSAyMSAyMy0xNS0yLTI4Yy0yLTEwLTctMTctMTctMjEtNSA1LTE1IDYtMjMgMVoiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggZD0ibTM2OSAxMjAgMTAgMTAgMTMtMTEgNyAxYy01IDExLTQgMjIgNSAyOWwtMSAxOS0xMiA3LTQyLTE0IDQtMjhjNy0zIDEwLTggMTEtMTJaIiBmaWxsPSIjYzBmN2Q4Ii8+CiAgICAgIDxwYXRoIGQ9Im0zNjcgMTI0IDEyIDEyIDE0LTEybS0xNyAyOC0xIDEwbTIzLTI1cTEgNiA2IDEwIiBzdHJva2U9IiM0Mzc0NWQiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgogICAgICA8cGF0aCBkPSJNNDA3IDEzMWM1IDQgOCAxNiA4IDI1bC0zIDEwLTEyLTMgMS0xNSIgZmlsbD0iI2ZmZiIvPgogICAgICA8IS0tIFRoZSB3b3JraW5nIHN1cmZhY2UgaXMgaW4gZnJvbnQgb2YgdGhlIGJvZGllczsgdGhlIGZvcmVhcm1zIG92ZXJsYXAgaXRzIHJlYXIgZWRnZS4gLS0+CiAgICAgIDxwYXRoIGQ9Im05MyAxNjkgMTkxLTM3cTYtMSAxMiAxbDEyNSAzOXE3IDIgNyA2bC0xIDQtMjExIDQzcS03IDEtMTMtMUw4MSAxODRxLTUtMi00LTZsMS0yWiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJtNzggMTc2IDEyNCA0MXE3IDIgMTQgMWwyMTAtNDJtLTIxMyA0NHY0IiBzdHJva2Utd2lkdGg9IjEuNTUiLz4KICAgICAgPHBhdGggZD0ibTkxIDE4NyA1IDQ0IDUtMS0xLTQwbTkyIDMwIDEgMjcgNSAyIDMtMjZtLTQgMi0xIDIxbTIwNC01Ny0yIDMwIDUtMSA1LTMxIiBmaWxsPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgICA8cGF0aCBkPSJtMTAwIDE5NCAxIDI0bTI5OS0zMCA2LTEiIHN0cm9rZT0iI2EyOWRhOCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICAgIDwhLS0gQSBmZXcgcmVhbCBvYmplY3RzIGdyb3VuZCB0aGUgY29udmVyc2F0aW9uLiAtLT4KICAgICAgPHBhdGggZD0ibTEzNSAxNjcgMzItNyAyNSA4LTMxIDgtMjYtOFoiIGZpbGw9IiNmNGVmZmYiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICAgIDxwYXRoIGQ9Im0xMzUgMTYzIDMyLTYgMjQgOC0zMSA3WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjQ1Ii8+CiAgICAgIDxwYXRoIGQ9Im0xNDUgMTYyIDEyLTJtLTYgNiAyMy01bS0xOCA3IDEyLTMiIHN0cm9rZT0iIzhkODc5NyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICAgIDxwYXRoIGQ9Im0xODkgMTc3IDI5LTYgMjIgOC0zMCA4LTIyLThaIiBmaWxsPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNDUiLz4KICAgICAgPHBhdGggZD0ibTE4OSAxNzQgMzAtNiAyMiA4LTMwIDdaIiBmaWxsPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNDUiLz4KICAgICAgPHBhdGggZD0ibTE5OSAxNzQgOS0ybS01IDUgMTktNCIgc3Ryb2tlPSIjOGM4NDkzIiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgICA8cGF0aCBkPSJtMjA5IDE3NiAyIDEgNS00IiBzdHJva2U9IiMxNjg0NTQiIHN0cm9rZS13aWR0aD0iMS40NSIvPgogICAgICA8cGF0aCBkPSJtMjg1IDE0NiA0NC04IDIwIDgtNDQgMTBaIiBmaWxsPSIjZGRkOWUzIiBzdHJva2Utd2lkdGg9IjEuNyIvPgogICAgICA8cGF0aCBkPSJtMjg3IDE0NS02LTM0cTAtMiAyLTJsNDAtNnEyIDAgMyAybDYgMzJaIiBmaWxsPSIjZWVlZWYwIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgICA8cGF0aCBkPSJtMjg0IDEwOCA0MS02cTIgMCAzIDNsNiAzMi0yIDFtLTI3IDE2IDQxLTgiIHN0cm9rZS13aWR0aD0iMS4xNSIvPgogICAgICA8cGF0aCBkPSJtMzAzIDEyNiA0LTMgNCAyLTQgM1oiIGZpbGw9IiM5YzgzZWUiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgICA8cGF0aCBkPSJtMzM2IDE2NCAzMC02IDE4IDUtMzAgOFoiIGZpbGw9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS40NSIvPgogICAgICA8cGF0aCBkPSJtMzQzIDE2NCAxNS0zbS0xMCA1IDE1LTMiIHN0cm9rZT0iIzk2OTA5YyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICAgIDwhLS0gSGFuZHMgb24gdGhlIHNoYXJlZCBwYXBlcnM6IHBvaW50aW5nLCBtb3ZpbmcgYSBwYWdlLCBob2xkaW5nIGEgcGVuY2lsLiAtLT4KICAgICAgPHBhdGggZD0ibTEzOCAxNTcgMTAtM2M0LTEgOCAwIDEyIDNsOSAzYzIgMSAyIDMtMSAzbC05LTIgNyA0YzIgMiAwIDMtMiAybC04LTMgNSA0YzIgMiAwIDMtMiAybC0xMS01LTEwIDNaIiBmaWxsPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNDUiLz4KICAgICAgPHBhdGggZD0ibTI3NyAxMzIgNS0yYzMtMSA2LTEgOSAybDMgMyA4IDNjMiAxIDIgMyAwIDNsLTExLTIgNiA0YzIgMSAxIDMtMSAybC05LTMgNCAzYzIgMiAwIDMtMiAybC0xMS02LTMtM1oiIGZpbGw9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MDAgMTUxYy0xIDQtNCA4LTcgMTBsLTIyLTYtNCA4IDI2IDljNSAyIDE0LTEgMTgtOGwzLTYiIGZpbGw9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS43NSIvPgogICAgICA8cGF0aCBkPSJtNDAyIDE1MiAxMCA1bS0zOC0yLTMgOCIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CiAgICAgIDxwYXRoIGQ9Im0zNTMgMTY4IDQtOCAxNC0xNyAzIDItMTQgMTgtNiA2WiIgZmlsbD0iIzljNzZmZiIgc3Ryb2tlLXdpZHRoPSIxLjMiLz48cGF0aCBkPSJtMzUzIDE2OCA0LTggMyAzWiIgZmlsbD0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIuOTUiLz4KICAgICAgPHBhdGggZD0ibTM3MCAxNTYtNi00Yy0zLTItNS0xLTcgMWwtMyA1Yy0xIDIgMSAzIDIgMmwzLTQgMyAxLTUgNWMtMSAxIDAgMyAyIDJsNS0zIDYgMloiIGZpbGw9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgogICAgICA8IS0tIEEgbGl0dGxlIHRhYmxldG9wIEFnZW50LiBUaGUgY29sbGVhZ3VlcyByZXRhaW4gdGhlIGxhcmdlc3Qgc2lsaG91ZXR0ZXMuIC0tPgogICAgICA8cGF0aCBkPSJNMjQ4IDE4NmM0LTIgMTctNCAyMy0yIDMgMSAyIDMtMiA0bC0xMyAzWiIgZmlsbD0idXJsKCN0ZWFtLWhhdGNoKSIgc3Ryb2tlPSJub25lIi8+CiAgICAgIDxwYXRoIGQ9Ik0yNTIgMTgxdjRsNCAxIDItM205LTR2NGwtNCAxLTEtMyIgZmlsbD0iIzI5MjYyZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgICAgPHBhdGggZD0iTTI0NyAxNjlxMC00IDQtNWwxNC0ycTQtMSA2IDNsMSAxMnEwIDQtNCA1bC0xMyAycS00IDEtNi0yWiIgZmlsbD0iI2M0ZjhkOSIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KICAgICAgPHBhdGggZD0iTTI0NyAxNjlxLTEtMyAzLTRsMTItMnEzLTEgNCAzbDEgMTFxMCAzLTMgNGwtMTIgMXEtMyAwLTQtM1oiIGZpbGw9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICAgIDxwYXRoIGQ9Im0yNTQgMTY0LTEtNW0tNyAxNi0zLTJtMjkgMCAzLTMiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjI1Mi42IiBjeT0iMTU3LjgiIHI9IjEuOCIgZmlsbD0iIzU0ZWI5YiIgc3Ryb2tlLXdpZHRoPSIxLjE1Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNTEgMTczYzAtMSAxLTIgMi0ybDgtMXEyIDAgMiAydjJxMCAyLTIgMmwtOCAxcS0yIDAtMi0yWiIgZmlsbD0iI2I1ZjZkMSIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICAgICAgPHBhdGggZD0iTTI1NC41IDE3My4ydi44bTUtMS41di45IiBzdHJva2Utd2lkdGg9IjEuNjUiLz4KICAgICAgPHBhdGggZD0ibTI0NSAxNTUtMi0ybTE1IDAgMi0yIiBzdHJva2U9IiMzMDhhNWEiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgICAgIDwhLS0gTGlnaHQgZWRpdG9yaWFsIG1hcmtzIGVjaG8gdGhlIHR3byBicmFuZCBhY2NlbnRzLiAtLT4KICAgICAgPHBhdGggZD0ibTI5MCA0OSAyLTYgMiA2IDUgMi01IDEtMiA2LTItNi01LTFaIiBmaWxsPSIjZWZlOGZmIiBzdHJva2U9IiM4NjYwYzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICAgIDxwYXRoIGQ9Im0xNDYgNjEgMi00bTIgOSA0LTIiIHN0cm9rZT0iIzhiNjhjNCIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" alt=""></div><div class="fw-cast-roles">'+Object.entries(people).map(([id,p])=>'<div class="fw-role" data-cast-person="'+id+'">'+av(id,29)+'<span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></div>').join('')+'</div></section>'+
- '<div class="fw-app" data-set="app" data-film-focus="workspace"><aside class="fw-rail"><div class="fw-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" alt=""><b>序间</b><small>LIMU</small></div><div class="fw-switch">'+icon('cube',16)+'产品交付组'+icon('chevs',12)+'</div><small>工作台</small><div data-nav="report">'+icon('layers')+'空间日报</div><div data-nav="private">'+icon('spark')+'我的工作台</div><div data-nav="item">'+icon('items')+'事项中心</div><small>团队频道</small><div data-nav="channel">'+icon('hash')+'版本交付</div><div>'+icon('hash')+'设计协作</div><div>'+icon('hash')+'团队大厅</div><div class="fw-who">'+av('shen',25)+'沈悦<em>在线</em></div></aside>'+
+ '<div class="fw-app" data-set="app" data-film-focus="workspace"><aside class="fw-rail"><div class="fw-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMSU1VIj4KIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiM3OTQ5ZjUiLz4KIDxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im03LjMgMTMuNyAxMi43LTcgMTIuNyA3TDIwIDIwLjh6Ii8+PHBhdGggZD0ibTcuMyAxOS45IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAyN3oiLz48cGF0aCBkPSJtNy4zIDI2IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAzMy4xeiIvPjwvZz4KPC9zdmc+Cg==" alt=""><b>LIMU</b></div><div class="fw-switch">'+icon('cube',16)+'产品交付组'+icon('chevs',12)+'</div><small>工作台</small><div data-nav="report">'+icon('layers')+'空间日报</div><div data-nav="private">'+icon('spark')+'我的工作台</div><div data-nav="item">'+icon('items')+'事项中心</div><small>团队频道</small><div data-nav="channel">'+icon('hash')+'版本交付</div><div>'+icon('hash')+'设计协作</div><div>'+icon('hash')+'团队大厅</div><div class="fw-who">'+av('shen',25)+'沈悦<em>在线</em></div></aside>'+
  '<div class="fw-appbar">'+icon('panel',15)+'<span>产品交付组</span><i>/</i><b data-location>版本交付</b><div class="fw-app-avatars">'+av('shen',21)+av('gu',21)+av('lin',21)+'</div></div>'+
  '<section class="fw-page" data-film-page="channel"><div class="fw-main fw-channel" data-film-focus="channel">'+panelhead('hash','版本交付','团队频道')+'<div class="fw-chat"><div class="fd-history"><b>上次交接</b><span>只说“发了”，结果少了一份资料。</span></div>'+dialogue().markup('shen')+dialogue().markup('gu')+dialogue().markup('lin')+'</div><div class="fw-composer" data-film-focus="command" data-at="15.7"><div data-command-editor><div class="fw-composer-label">'+icon('link',12)+'<span data-command-status>引用频道中的 3 条原话</span></div><div class="fw-input"><span data-typed></span><i data-caret></i><small data-placeholder>发消息，或 @Agent 建立事项…</small></div><div class="fw-sendrow"><span>'+icon('at',14)+' 提及 @Agent</span>'+prop('发送','fw-send-command')+'</div></div>'+pointer('command')+'<div class="fd-command-post" data-command-post hidden>'+av('shen',29)+'<div><header><b>沈悦</b><time>09:05</time><small>'+icon('check',11)+'已发至频道</small></header><p data-command-public></p><span>'+icon('link',11)+'引用 3 条频道原话</span></div></div></div></div>'+
  '<aside class="fw-side fw-context">'+panelhead('layers','协作上下文','版本交付')+'<div class="fw-context-wait" data-until="23"><div class="fw-bubble">'+icon('thread',22)+'</div><b>从原话开始</b><p>项目中的约定可以关联到事项。</p></div><article class="fw-receipt" data-film-focus="receipt" data-at="23">'+label('bot','@Agent · 频道回执','violet')+'<small class="fw-code">SJ-014</small><h3>客户验收资料交接</h3>'+pill('已建项','violet')+'<div class="fw-rule"></div><dl><div><dt>跟进</dt><dd>'+person('shen')+'</dd></div><div><dt>交付</dt><dd>'+person('gu')+'</dd></div><div><dt>验收</dt><dd>'+person('lin')+'</dd></div></dl><div class="fw-receipt-bottom">'+icon('link',14)+'关联 3 条原话 · 仅 3 人可见</div></article></aside></section>'+
@@ -5298,7 +5297,7 @@ host.LimuFilmWorld=Object.freeze({mount});
     const doc=container.ownerDocument,win=doc.defaultView,reduce=win.matchMedia('(prefers-reduced-motion: reduce)');
     const root=doc.createElement('section');root.className='hfp';root.dataset.homeStory='';root.setAttribute('aria-label',title+'，产品短片播放器');
     root.innerHTML='<div class="hfp-screen" data-film-screen role="group" aria-label="产品短片画面">'+
-      '<div class="hfp-screen-head"><div class="hfp-titleline"><i class="hfp-film-mark" aria-hidden="true"></i><span>序间</span><i class="hfp-separator" aria-hidden="true"></i><strong data-fp-title></strong></div><div class="hfp-screen-meta"><span data-fp-shot-index></span><i aria-hidden="true"></i><time data-film-clock></time></div></div>'+
+      '<div class="hfp-screen-head"><div class="hfp-titleline"><i class="hfp-film-mark" aria-hidden="true"></i><span>LIMU</span><i class="hfp-separator" aria-hidden="true"></i><strong data-fp-title></strong></div><div class="hfp-screen-meta"><span data-fp-shot-index></span><i aria-hidden="true"></i><time data-film-clock></time></div></div>'+
       '<div class="hfp-viewport" data-film-stage></div>'+
       '<div class="hfp-caption" data-film-captions><span class="hfp-caption-name" data-fp-shot-title></span><p data-fp-caption></p></div></div>'+
       '<div class="hfp-transport" role="group" aria-label="影片播放控制">'+
@@ -5480,7 +5479,7 @@ host.LimuFilmWorld=Object.freeze({mount});
  function mount(main){
   main.innerHTML=`<div class="hm-page">
    <header class="hm-head"><div class="hm-wrap hm-nav">
-    <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" width="32" height="32" alt=""><b>序间</b><span><strong>LIMU</strong> 旗下产品</span></div>
+    <div class="hm-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMSU1VIj4KIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiM3OTQ5ZjUiLz4KIDxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im03LjMgMTMuNyAxMi43LTcgMTIuNyA3TDIwIDIwLjh6Ii8+PHBhdGggZD0ibTcuMyAxOS45IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAyN3oiLz48cGF0aCBkPSJtNy4zIDI2IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAzMy4xeiIvPjwvZz4KPC9zdmc+Cg==" width="32" height="32" alt=""><b>LIMU</b><span>Agentic 企业协同空间</span></div>
     <nav aria-label="产品首页导航"><button type="button" class="hm-navlink" data-hm-jump="story">78秒短片</button><button type="button" class="hm-navlink" data-hm-jump="roles">隐私与边界</button><div class="hm-nav-actions"><button type="button" class="hm-top-enter" data-page="tour">亲手试一遍</button><button type="button" class="hm-top-primary" data-page="space">登入工作台 ${arrow(false)}</button></div></nav>
    </div></header>
    <div class="hm-wrap">
@@ -5510,7 +5509,7 @@ host.LimuFilmWorld=Object.freeze({mount});
     <section class="hm-roles" id="hm-roles" aria-labelledby="hm-roles-title">
      <div class="hm-role-intro"><div><div class="hm-label"><span></span>边界清晰 · 绝不串话</div>
       <h2 id="hm-roles-title" tabindex="-1">只有一个 @Agent，但在不同场合只看该看的话</h2>
-      <p><strong>你不需要记“个人助手 / 空间助手 / 事项助手”。</strong>在序间里只有一个 <code>@Agent</code>，但在私聊、事项、空间三个场合里看到的资料严格隔开，并通过醒目的可见徽章随时告诉你：这段话谁能看见。</p>
+      <p><strong>你不需要记“个人助手 / 空间助手 / 事项助手”。</strong>在 LIMU 里只有一个 <code>@Agent</code>，但在私聊、事项、空间三个场合里看到的资料严格隔开，并通过醒目的可见徽章随时告诉你：这段话谁能看见。</p>
      </div>${handoffArt}</div>
      <div class="hm-principle" role="note" aria-label="核心协作原则">
       <div class="hm-principle-head"><i aria-hidden="true">${icon('users',19)}</i><div><span class="hm-principle-badge">👥 决策底线 · 始终由人拍板</span><h3>人来拍板，AI 只打下手</h3></div></div>
@@ -5519,10 +5518,10 @@ host.LimuFilmWorld=Object.freeze({mount});
      <ul class="hm-rolelist" role="list">${boundaries.map(([ic,title,action,text,k,scope])=>`<li class="hm-role hm-role-${k}"><h3><span class="hm-role-head"><i aria-hidden="true">${icon(ic,20)}</i><span class="hm-role-title">${title}</span></span><span class="hm-scope-tag">${scope}</span></h3><div class="hm-role-copy"><strong>${action}</strong><p>${text}</p></div></li>`).join('')}</ul>
      <details class="hm-tech-note">
       <summary>${icon('lock',14)}<span>为什么能做到绝不串话？查看底层隔离原理</span>${icon('chev',13)}</summary>
-      <p>序间底层采用 <strong>Router-Worker 权限域隔离架构</strong>：前台统一使用 <code>@Agent</code> 入口，后端由 Router 按数据边界自动分流至完全独立的个人私密、事项内与空间汇总执行单元，上下文物理隔离、互不共享记忆，从机制上保证私聊与未发草稿绝不外泄。</p>
+      <p>LIMU 底层采用 <strong>Router-Worker 权限域隔离架构</strong>：前台统一使用 <code>@Agent</code> 入口，后端由 Router 按数据边界自动分流至完全独立的个人私密、事项内与空间汇总执行单元，上下文物理隔离、互不共享记忆，从机制上保证私聊与未发草稿绝不外泄。</p>
      </details>
     </section>
-    <footer class="hm-foot"><div><b>序间</b><span>LIMU 旗下产品 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入跨部门工作台 ${arrow(true)}</button></div></footer>
+    <footer class="hm-foot"><div><b>LIMU</b><span>Agentic 企业协同空间 · v2 修订版</span></div><div class="hm-foot-actions"><button type="button" data-page="channel" data-chan="delivery">体验自然聊天静默建项 ${arrow(false)}</button><button type="button" data-page="tour">90 秒交互演练 ${arrow(false)}</button><button type="button" data-page="space">进入跨部门工作台 ${arrow(true)}</button></div></footer>
    </div></div>`;
   // Old Base64 MP3 narration stripped (it referenced legacy 3-Agent naming); runs cleanly as silent subtitled film.
   const story=host.LimuHomeStory.mount(main.querySelector('[data-home-story-host]'),{audioSrc:''});
@@ -5574,7 +5573,7 @@ const main=document.querySelector('#main'),side=document.querySelector('#sidebar
 const pages={home:'产品首页',space:'空间日报',tour:'90秒交互演练',solo:'从频道建项走一遍',channel:'频道',personal:'我的工作台',items:'事项中心',brief:'事项动态'};
 const entryPage=document.body.dataset.entry==='tour'?'tour':'home';
 let channel='delivery',page=entryPage,filter='all',focusBack=null,toastTimer=null,homeView=null,workspaceVisit=false;
-const NPC_KEY='xujian.workspace.npcAuto.v2';
+const NPC_KEY='limu.workspace.npcAuto.v2';
 let npcAuto=true;
 try{const saved=localStorage.getItem(NPC_KEY);if(saved==='false')npcAuto=false;}catch(_){}
 const npcTimers=[];
@@ -5753,17 +5752,17 @@ function onWorkspaceAction(act,itemId){
 
 const ctx={main,model:M,icon,esc,av,toast,refresh,navigate,openItem,openSource,openModal,closeModal,switchIdentity,useIdentity,createFromSuggestion,openSuggest,openThread,openMembers:members,restoreDemo,tourPromo,onWorkspaceAction,sendChannelMessage,isNpcAuto:()=>npcAuto,afterSend:r=>{filter='all';refresh();const f=document.getElementById('feed');if(f){f.scrollTop=f.scrollHeight;if(r?.existing&&r.receiptId){const prior=[...f.querySelectorAll('[data-mid]')].find(el=>el.dataset.mid===r.receiptId);prior?.scrollIntoView({block:'nearest'});prior?.classList.add('source-flash')}}document.getElementById('msg')?.focus({preventScroll:true})},getState:()=>({channel,page})};
 function tourPromo(){return '<div class="tour-promo tour-promo-bar"><span class="tour-promo-mark">'+icon('spark',22)+'</span><span class="tour-promo-copy"><b>两种核心体验：自然聊天静默建项 + 自动脱敏拍板</b><small>去 #项目交付与交检 体验「不用 @Agent，聊着聊着被兜住（闲聊不打扰）」，或在「我的工作台」体验仅你可见的脱敏草稿与阻塞核验。</small></span><span class="tour-promo-btns"><button type="button" class="tour-promo-cta is-alt" data-page="channel" data-chan="delivery">'+icon('eye',14)+' 体验静默建项</button><button type="button" class="tour-promo-cta" data-page="personal">'+icon('arrow',14)+' 我的工作台</button></span></div>'}
-function tourSide(){return '<button class="brand" data-page="space" aria-label="离开演练，进入跨部门工作台"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" alt=""><span class="brand-lockup"><strong>序间</strong><small><b>LIMU</b> 旗下产品</small></span></button>'+
+function tourSide(){return '<button class="brand" data-page="space" aria-label="离开演练，进入跨部门工作台"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMSU1VIj4KIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiM3OTQ5ZjUiLz4KIDxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im03LjMgMTMuNyAxMi43LTcgMTIuNyA3TDIwIDIwLjh6Ii8+PHBhdGggZD0ibTcuMyAxOS45IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAyN3oiLz48cGF0aCBkPSJtNy4zIDI2IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAzMy4xeiIvPjwvZz4KPC9zdmc+Cg==" alt=""><span class="brand-lockup"><strong>LIMU</strong><small>Agentic 协同空间</small></span></button>'+
 '<div class="workspace-selector"><span class="team-icon">'+icon('compass',20)+'</span><span><b>90 秒交互演练</b><small>独立沙盒空间</small></span></div>'+
 '<nav aria-label="演练导航"><div class="nav-group"><div class="navcaption">Step 2 · 亲手试一遍</div><button class="navlink '+(page==='tour'?'active':'')+'" '+(page==='tour'?'aria-current="page"':'')+' data-page="tour">'+icon('panel',17)+'双视角脱敏演练</button><button class="navlink '+(page==='solo'?'active':'')+'" '+(page==='solo'?'aria-current="page"':'')+' data-page="solo">'+icon('message',17)+'从频道建项走一遍</button><button class="navlink" data-act="tour-help">'+icon('help',17)+'演练说明</button></div><div class="nav-group"><div class="navcaption">Step 3 · 进工作台</div><button class="navlink" data-page="channel" data-chan="delivery">'+icon('eye',17)+'自然聊天静默建项</button><button class="navlink" data-page="space">'+icon('home',17)+'进入跨部门工作台</button></div></nav>'+
 '<div class="sidebar-bottom"><div class="demo-flag"><i class="status-led"></i> 演练进度独立保存</div><div class="who" data-tour-identity="shen">'+av('shen',35)+'<span><b>沈悦</b><small>对接人 · 演练身份</small></span></div></div>'}
-function tourTop(){return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('compass',16)+'<span class="limu-crumb">LIMU<span class="mobile-product"> 序间</span></span><i>/</i><b>90 秒交互演练</b></div><div class="top-tools"><span class="shortcut" data-tour-identity="shen">'+av('shen',22)+' 沈悦 · 对接人</span><button class="help-trigger quick-tour" data-page="space" aria-label="进入跨部门工作台">'+icon('home',14)+'<span>进入工作台</span></button></div>'}
-function sideHtml(s){if(guided())return tourSide();const me=s.members[s.identity],badgeN=actionBadgeCount(s);return '<button class="brand" data-page="home" aria-label="返回序间产品首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLluo/pl7QiPgogPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iIzc5NDlmNSIvPgogPGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0ibTcuMyAxMy43IDEyLjctNyAxMi43IDdMMjAgMjAuOHoiLz48cGF0aCBkPSJtNy4zIDE5LjkgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDI3eiIvPjxwYXRoIGQ9Im03LjMgMjYgMy41LTIgOS4yIDUuMSA5LjItNS4xIDMuNSAyTDIwIDMzLjF6Ii8+PC9nPgo8L3N2Zz4K" alt=""><span class="brand-lockup"><strong>序间</strong><small><b>LIMU</b> 旗下产品</small></span></button>'+
+function tourTop(){return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('compass',16)+'<span class="limu-crumb">LIMU</span><i>/</i><b>90 秒交互演练</b></div><div class="top-tools"><span class="shortcut" data-tour-identity="shen">'+av('shen',22)+' 沈悦 · 对接人</span><button class="help-trigger quick-tour" data-page="space" aria-label="进入跨部门工作台">'+icon('home',14)+'<span>进入工作台</span></button></div>'}
+function sideHtml(s){if(guided())return tourSide();const me=s.members[s.identity],badgeN=actionBadgeCount(s);return '<button class="brand" data-page="home" aria-label="返回 LIMU 产品首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMSU1VIj4KIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiM3OTQ5ZjUiLz4KIDxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im03LjMgMTMuNyAxMi43LTcgMTIuNyA3TDIwIDIwLjh6Ii8+PHBhdGggZD0ibTcuMyAxOS45IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAyN3oiLz48cGF0aCBkPSJtNy4zIDI2IDMuNS0yIDkuMiA1LjEgOS4yLTUuMSAzLjUgMkwyMCAzMy4xeiIvPjwvZz4KPC9zdmc+Cg==" alt=""><span class="brand-lockup"><strong>LIMU</strong><small>Agentic 协同空间</small></span></button>'+
 '<button class="workspace-selector" data-act="workspace"><span class="team-icon">'+icon('cube',20)+'</span><span><b>'+esc(s.workspace||'跨部门交付示例空间')+'</b><small>'+Object.keys(s.members).length+' 位成员 · 跨部门协同</small></span>'+icon('chevs',15)+'</button>'+
 '<nav aria-label="主导航"><div class="nav-group"><div class="navcaption">工作台</div>'+[['space','layers','空间日报'],['personal','spark','我的工作台'],['items','items','事项中心'],['brief','brief','事项动态']].map(([p,i,name])=>'<button data-page="'+p+'" class="navlink '+(page===p?'active':'')+'" '+(page===p?'aria-current="page"':'')+'>'+icon(i,18)+name+(p==='personal'&&badgeN?'<span class="count">'+badgeN+'</span>':'')+'</button>').join('')+'</div>'+
 '<div class="nav-group"><div class="navcaption">业务频道</div>'+s.channels.map(c=>'<button data-page="channel" data-chan="'+c.id+'" class="navlink '+(page==='channel'&&channel===c.id?'active':'')+'" '+(page==='channel'&&channel===c.id?'aria-current="page"':'')+'>'+icon('hash',17)+esc(c.name)+'</button>').join('')+'</div></nav>'+
 '<div class="sidebar-bottom"><button class="npc-switch '+(npcAuto?'is-on':'')+'" data-act="toggle-npc" aria-pressed="'+npcAuto+'" title="单人演示开关：开启后由系统模拟其他 5 位人类同事配合回应；关闭后可手动切换不同同事身份亲自操作"><i class="status-led '+(npcAuto?'':'off')+'"></i><span>演示模拟同事：'+(npcAuto?'开启':'关闭')+'</span></button><button class="navlink tour-nav" data-page="tour">'+icon('play',17)+'90 秒交互演练</button><button class="demo-flag demo-tools" data-act="guide" title="查看使用说明或重置工作区"><i class="status-led"></i> 使用说明 · 重置</button><button class="who" data-act="members" title="切换 6 位跨部门成员身份">'+av(me.id,35)+'<span><b>'+esc(me.name)+'</b><small>'+esc(me.role)+' · 切换视角</small></span>'+icon('chevs',16)+'</button></div>'}
-function topHtml(s){if(guided())return tourTop();return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('panel',16)+'<span class="limu-crumb">LIMU<span class="mobile-product"> 序间</span></span><i>/</i><button data-page="space" class="crumb-home">跨部门示例空间</button><i>/</i>'+(page==='channel'?'<span>业务频道</span><i>/</i>':'')+'<b>'+esc(page==='channel'?ch(s).name:pages[page])+'</b></div><div class="top-tools"><button class="search-trigger" data-act="search" aria-label="搜索工作空间">'+icon('search',15)+'<span>搜索</span><kbd class="key">⌘K</kbd></button><button class="help-trigger quick-tour" data-page="tour" aria-label="90 秒交互演练">'+icon('play',14)+'<span>90秒演练</span></button></div>'}
+function topHtml(s){if(guided())return tourTop();return '<div class="crumbs"><button class="icon-btn mobile-menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" data-act="menu">'+icon('menu')+'</button>'+icon('panel',16)+'<span class="limu-crumb">LIMU</span><i>/</i><button data-page="space" class="crumb-home">跨部门示例空间</button><i>/</i>'+(page==='channel'?'<span>业务频道</span><i>/</i>':'')+'<b>'+esc(page==='channel'?ch(s).name:pages[page])+'</b></div><div class="top-tools"><button class="search-trigger" data-act="search" aria-label="搜索工作空间">'+icon('search',15)+'<span>搜索</span><kbd class="key">⌘K</kbd></button><button class="help-trigger quick-tour" data-page="tour" aria-label="90 秒交互演练">'+icon('play',14)+'<span>90秒演练</span></button></div>'}
 function hero(s){const c=ch(s),memberCount=Object.keys(s.members).length;return '<section class="channel-hero"><img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTQ4IiBmaWxsPSJub25lIj4KIDx0aXRsZT7popHpgZPph4znmoTkuqTmjqXotYTmlpk8L3RpdGxlPgogPGRlZnM+CiAgPHBhdHRlcm4gaWQ9ImxpbmVzIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtLTEgMSAyLTJtLTIgNiA2LTZtLTIgNiAyLTIiIHN0cm9rZT0iI2NiYzNkYSIgc3Ryb2tlLXdpZHRoPSIuNzUiLz48L3BhdHRlcm4+CiA8L2RlZnM+CiA8IS0tIFR3byBtZXNzYWdlcyBtZWV0IGF0IHRoZSBzYW1lIHNoZWFmIG9mIHBhcGVyLiAtLT4KIDxnIHN0cm9rZT0iIzIzMjMyMSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0ibTcxIDEwMCA4OC0yMyA5OSAyNy05NCAzMnoiIGZpbGw9InVybCgjbGluZXMpIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJtODAgOTIgMTE0LTMxIDQzIDM3LTExMCAzMy01Mi0zNHoiIGZpbGw9IiNlZGU0ZmYiLz4KICA8cGF0aCBkPSJtNzUgOTMgMTA4LTMyIDUxIDMyLTEwOSAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzUgOTIgNTIgMzIgMTA4LTMyIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cGF0aCBkPSJtNzQgODUgMTA4LTMxIDUyIDMyLTEwOCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtNzggODAgMTAyLTI5IDUyIDI5LTEwNCAzM3oiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtODYgNzYgNTQtNTYgODEgMjkgMTEgMzMtMTA1IDI4eiIgZmlsbD0iI2JhOTZmZiIvPgogIDxwYXRoIGQ9Ik0xMDUgNzZjMTUtNiAyMC0xOSAzMC0zNWwxMC0xNyA3MCAyM2MyIDE0IDExIDI1IDE3IDMybC05OCAyOGMtOC0xMy0xNi0yNC0yOS0zMVoiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJtMTQyIDM4IDM1IDExbS00MS00IDQ1IDE0bS01MC02IDIzIDciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Im0xMzcgNzIgOC0zIDggOS04IDJ6IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0iI2FjZmZkMCIvPgogIDxwYXRoIGQ9Im0xNDAgNzEgNCAyIDItNyIgc3Ryb2tlPSIjMDg3MDQ5IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Im0xNTQgNzMgMjktOW0tMjYgMTMgMTctNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8cGF0aCBkPSJtMTU5IDIzIDUtN2MzLTUgMTEgMCA4IDVsLTkgMTRjLTIgNC04IDItNi0ybDYtOSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KICA8cGF0aCBkPSJNMzkgNDhjMC02IDQtMTAgMTEtMTBoMjRjNiAwIDEwIDQgOSAxMGwtMSAxMWMwIDUtNCA4LTkgOEg1OWwtMTEgOSAxLTEwYy03IDAtMTEtMy0xMS05WiIgZmlsbD0iI2ZmZiIvPgogIDxnIGZpbGw9IiMyNjI2MjQiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNTEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNjEiIGN5PSI1MyIgcj0iMi4xIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSI1MyIgcj0iMi4xIi8+PC9nPgogIDxwYXRoIGQ9Ik0yNDcgNDRjMTEtOCAxOS02IDIyIDEgMyA3LTIgMTUtOSAxN20tMi03LTIgOCA4IDEiIHN0cm9rZS13aWR0aD0iMS43Ii8+CiAgPHBhdGggZD0ibTIzMSAyNSAzLTggMiA4IDcgMi03IDItMiA3LTItNy03LTJ6IiBmaWxsPSIjZDVmZmU3IiBzdHJva2U9IiMyMTgzNTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><div class="hero-copy"><div class="eyebrow">'+(channelEnglish[channel]||'TEAM CHANNEL')+'</div><h1><span>#</span>'+esc(c.name)+'</h1><p>'+esc(c.description)+'</p><div class="hero-meta"><button data-act="members"><span class="avatar-stack">'+Object.keys(s.members).map(id=>av(id,19)).join('')+'</span>'+memberCount+' 位成员</button><span class="sep"></span><button class="agent-on" data-act="discovery" title="设置 @Agent 对本频道的静默旁听（仅你可见）"><i class="status-led '+(watching(s)?'':'off')+'"></i>静默观察 '+(watching(s)?'已开启':'已暂停')+'</button><button class="mobile-hint" data-act="'+(leads(s).length?'latest':showCue(s)?'suggest':'personal')+'">'+icon('spark',12)+(cueCount(s)?'查看建项线索':'我的工作台')+'</button></div></div></section>'}
 let channelPanel=null;
 function railScanStatus(s){
@@ -5854,10 +5853,10 @@ function refresh(){
  window.LimuComposer.release();
  const isHome=page==='home';
  document.body.classList.toggle('hm-route',isHome);
- if(isHome){workspaceVisit=false;if(!homeView){side.innerHTML='';bar.innerHTML='';document.title='序间 · Agentic 企业协同空间 · LIMU';homeView=window.LimuHome.mount(main);}return;}
+ if(isHome){workspaceVisit=false;if(!homeView){side.innerHTML='';bar.innerHTML='';document.title='LIMU · Agentic 企业协同空间';homeView=window.LimuHome.mount(main);}return;}
  if(homeView){homeView.destroy();homeView=null;}
  if(!guided()&&!workspaceVisit){window.LimuSpace.activate();workspaceVisit=true;}
- const s=M.get(),pos=main.querySelector('.feed')?.scrollTop||0;side.innerHTML=sideHtml(s);bar.innerHTML=topHtml(s);document.title='LIMU 序间 · '+(page==='channel'?ch(s).name:pages[page]);
+ const s=M.get(),pos=main.querySelector('.feed')?.scrollTop||0;side.innerHTML=sideHtml(s);bar.innerHTML=topHtml(s);document.title='LIMU · '+(page==='channel'?ch(s).name:pages[page]);
  if(page==='channel'){main.innerHTML=channelHtml(s);main.querySelector('.feed').scrollTop=pos;window.LimuComposer.mount(ctx)}
  else if(page==='space'){window.LimuSpace.render(ctx)}
  else if(page==='tour'){window.LimuSplitTour.render(ctx)}

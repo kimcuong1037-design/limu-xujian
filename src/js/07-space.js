@@ -1,7 +1,7 @@
 /* Daily reports snapshot only shared item data. The sandbox API never touches the main archive. */
 (function(host){
 'use strict';
-const KEY='xujian.space.daily.v2', VERSION=2;
+const KEY='limu.space.daily.v2', VERSION=2;
 const S=['draft','proposed','active','review','done','cancelled'];
 const labels={draft:'待协商',proposed:'待确认',active:'进行中',review:'待验收',done:'已完成',cancelled:'已取消'};
 const palette={draft:'#bec0c8',proposed:'#a69bc1',active:'var(--ui-action,#7949f5)',review:'#b8a3ef',done:'var(--ui-mint,#54eb9b)',cancelled:'#c9cbd1'};

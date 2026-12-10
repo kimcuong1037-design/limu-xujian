@@ -33,7 +33,7 @@
     const doc=container.ownerDocument,win=doc.defaultView,reduce=win.matchMedia('(prefers-reduced-motion: reduce)');
     const root=doc.createElement('section');root.className='hfp';root.dataset.homeStory='';root.setAttribute('aria-label',title+'，产品短片播放器');
     root.innerHTML='<div class="hfp-screen" data-film-screen role="group" aria-label="产品短片画面">'+
-      '<div class="hfp-screen-head"><div class="hfp-titleline"><i class="hfp-film-mark" aria-hidden="true"></i><span>序间</span><i class="hfp-separator" aria-hidden="true"></i><strong data-fp-title></strong></div><div class="hfp-screen-meta"><span data-fp-shot-index></span><i aria-hidden="true"></i><time data-film-clock></time></div></div>'+
+      '<div class="hfp-screen-head"><div class="hfp-titleline"><i class="hfp-film-mark" aria-hidden="true"></i><span>LIMU</span><i class="hfp-separator" aria-hidden="true"></i><strong data-fp-title></strong></div><div class="hfp-screen-meta"><span data-fp-shot-index></span><i aria-hidden="true"></i><time data-film-clock></time></div></div>'+
       '<div class="hfp-viewport" data-film-stage></div>'+
       '<div class="hfp-caption" data-film-captions><span class="hfp-caption-name" data-fp-shot-title></span><p data-fp-caption></p></div></div>'+
       '<div class="hfp-transport" role="group" aria-label="影片播放控制">'+

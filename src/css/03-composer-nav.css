@@ -71,8 +71,7 @@
 
 @media(max-width:800px){
   .topbar .limu-crumb {display:inline-flex;align-items:center;gap:4px}
-  .topbar .mobile-product {display:inline;font-size:13px;color:#323642}
-  .topbar .limu-crumb+i,.topbar .crumb-home,.topbar .crumb-home+i,.topbar .crumb-home+i+span,.topbar .crumb-home+i+span+i {display:none}
+  .topbar .crumb-home,.topbar .crumb-home+i,.topbar .crumb-home+i+span,.topbar .crumb-home+i+span+i {display:none}
   .quick-tour {padding:5px}
   .quick-tour span {display:block!important;font-size:12px}
   .tour-promo {gap:8px}

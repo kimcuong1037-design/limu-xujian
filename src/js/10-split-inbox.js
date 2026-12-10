@@ -72,7 +72,7 @@ function history(s,workspace=false){const {drafts,reqs}=lookup(s),answered=reqs.
 }
 function html(s,options={}){
  const workspace=options.workspace===true,me=s.identity||'shen',who=s.model?.members?.[me]?.name||'沈悦',role=s.model?.members?.[me]?.role||'成员';
- entryScope(workspace?'xujian.workspace.private-editor.v2.'+me:'xujian.split.solo.private-editor.v2');
+ entryScope(workspace?'limu.workspace.private-editor.v2.'+me:'limu.split.solo.private-editor.v2');
  const {ready,byReq,reqs}=lookup(s);
  if(!reqs.length&&s.phase==='opening'){writing.clear();ownBuffers.clear();batchReview=null;saveOwn();}
  const f=host.document?.activeElement;focusMark=f?.matches?.('#split-private textarea')?{id:f.id,start:f.selectionStart,end:f.selectionEnd,top:f.scrollTop}:null;

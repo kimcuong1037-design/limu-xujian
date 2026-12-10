@@ -13,7 +13,7 @@ function options(){
  [{val:'@Agent',name:'@Agent（统一入口）',caption:'建项并专事跟进，自动按边界隔离',icon:'spark'},...members.map(p=>({val:'@'+p.name,name:p.name,caption:p.role,icon:'users'}))];
 }
 function getSource(){const d=draft(),s=ctx.model.get();return d.source?s.messages[ctx.getState().channel]?.find(m=>m.id===d.source):null}
-function isAgent(t){return /[@＠]\s*(?:(?:我[的]?|个人|空间)\s*)?(?:agent|序间|助手|智能体)/i.test(t)}
+function isAgent(t){return /[@＠]\s*(?:(?:我[的]?|个人|空间)\s*)?(?:agent|limu|助手|智能体)/i.test(t)}
 function commandOnly(t){return /^[\s，,。:：]*$/.test(t)}
 function roleButton(){const d=draft(),m=getSource();const modeLabel=d.roles?.mode==='fast'?'轻量直达':d.roles?.mode==='milestone'?'里程碑':'@Agent 自动推荐';return (m?'<div class="cx-quote">'+icon('link',14)+'<div><b>引用'+esc(m.external?.author||ctx.model.get().members[m.author]?.name||'成员')+'的原话</b><span>'+esc(m.text)+'</span></div><button type="button" data-cx="unquote" aria-label="取消引用">'+icon('close',14)+'</button></div>':'')+(isAgent(d.text)?'<div class="cx-hint">'+icon('users',13)+'<span>模式：'+esc(modeLabel)+' · 仅事项参与人可见</span><button type="button" data-cx="roles">'+(d.roles?'编辑模式与参与人':'设置模式 / 参与人')+'</button></div>':'')}
 function drawQuote(){const el=document.getElementById('cx-context');if(el)el.innerHTML=roleButton()}
